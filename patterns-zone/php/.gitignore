@@ -1,0 +1,35 @@
+# Composer
+/vendor/
+composer.lock
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+/storage/logs/
+/storage/sessions/
+
+# Cache
+.php-cs-fixer.cache
+/storage/cache/
+
+# Environment
+.env
+config.php
+
+# Coverage
+/coverage/
+.phpunit.result.cache
+
+# Temporary files
+*.tmp
+*.temp
