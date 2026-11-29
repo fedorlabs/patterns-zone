@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace PatternsZone\Behavioral\Interpreter;
 
 /**
- * Non-terminal Expression - логическое ИЛИ.
+ * Non-terminal Expression - logical OR.
  *
- * Объединяет результаты обоих подвыражений без дубликатов.
+ * Merges the results of both sub-expressions without duplicates.
  */
 class OrExpression implements Expression
 {

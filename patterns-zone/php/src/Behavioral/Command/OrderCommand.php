@@ -7,11 +7,11 @@ namespace PatternsZone\Behavioral\Command;
 /**
  * Command Pattern - Order Command.
  *
- * Инкапсулирует запросы как объекты, позволяя параметризовать клиентов
- * различными запросами, ставить запросы в очередь и поддерживать отмену операций.
+ * Encapsulates requests as objects, letting you parameterize clients
+ * with different requests, queue them and support undo.
  */
 
-// Интерфейс команды
+// Command interface
 interface Command
 {
     public function execute(): bool;
@@ -21,7 +21,7 @@ interface Command
     public function getDescription(): string;
 }
 
-// Получатель команд - система заказов
+// Command receiver - order system
 class OrderSystem
 {
     private array $orders = [];
@@ -128,7 +128,7 @@ class OrderSystem
             return false;
         }
 
-        // Возвращаем товары на склад
+        // Return products to inventory
         foreach ($this->orders[$orderId]['items'] as $item) {
             $this->inventory[$item['product']] += $item['quantity'];
         }
@@ -150,7 +150,7 @@ class OrderSystem
     }
 }
 
-// Конкретные команды
+// Concrete commands
 class CreateOrderCommand implements Command
 {
     private OrderSystem $orderSystem;
@@ -182,7 +182,7 @@ class CreateOrderCommand implements Command
             return false;
         }
 
-        // В реальном приложении здесь была бы логика удаления заказа
+        // A real application would have order deletion logic here
         echo "Cannot undo order creation - order {$this->orderId} remains in system\n";
 
         return false;
@@ -268,7 +268,7 @@ class ConfirmOrderCommand implements Command
             return false;
         }
 
-        // В реальном приложении здесь была бы логика отмены подтверждения
+        // A real application would have confirmation rollback logic here
         echo "Cannot undo order confirmation - order {$this->orderId} remains confirmed\n";
 
         return false;
@@ -308,7 +308,7 @@ class CancelOrderCommand implements Command
             return false;
         }
 
-        // В реальном приложении здесь была бы логика восстановления заказа
+        // A real application would have order restoration logic here
         echo "Cannot undo order cancellation - order {$this->orderId} remains cancelled\n";
 
         return false;
@@ -320,7 +320,7 @@ class CancelOrderCommand implements Command
     }
 }
 
-// Invoker - объект, который вызывает команды
+// Invoker - the object that invokes commands
 class OrderInvoker
 {
     private array $commandHistory = [];
@@ -379,7 +379,7 @@ class OrderInvoker
     }
 }
 
-// Макрокоманда - выполняет несколько команд как одну
+// Macro command - executes several commands as one
 class MacroCommand implements Command
 {
     private array $commands;
@@ -406,7 +406,7 @@ class MacroCommand implements Command
     {
         $allSuccessful = true;
 
-        // Отменяем команды в обратном порядке
+        // Undo commands in reverse order
         foreach (array_reverse($this->commands) as $command) {
             if (!$command->undo()) {
                 $allSuccessful = false;

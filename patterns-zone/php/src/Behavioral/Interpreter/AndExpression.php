@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace PatternsZone\Behavioral\Interpreter;
 
 /**
- * Non-terminal Expression - логическое И.
+ * Non-terminal Expression - logical AND.
  *
- * Оставляет товары, которые проходят оба подвыражения.
+ * Keeps products that pass both sub-expressions.
  */
 class AndExpression implements Expression
 {

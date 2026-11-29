@@ -26,7 +26,7 @@ class ReportDemo
             ],
         ];
 
-        echo "=== ДЕМОНСТРАЦИЯ ШАБЛОННОГО МЕТОДА ===\n\n";
+        echo "=== TEMPLATE METHOD DEMO ===\n\n";
 
         foreach (ReportFactory::getAvailableTypes() as $type) {
             echo "--- {$type} Report ---\n";

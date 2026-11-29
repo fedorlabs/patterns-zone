@@ -5,17 +5,17 @@ declare(strict_types=1);
 namespace PatternsZone\Behavioral\Interpreter;
 
 /**
- * Парсер поискового языка - строит дерево выражений из строки запроса.
+ * Search language parser - builds an expression tree from a query string.
  *
- * Грамматика:
+ * Grammar:
  *   query    := orExpr
  *   orExpr   := andExpr (OR andExpr)*
  *   andExpr  := term (AND term)*
  *   term     := price OP number | category = word | name ~ word
  *   OP       := < | <= | > | >= | =
  *
- * Пример: "price < 100 AND category = book OR name ~ php"
- * AND имеет приоритет над OR.
+ * Example: "price < 100 AND category = book OR name ~ php"
+ * AND has precedence over OR.
  */
 class SearchQueryParser
 {
@@ -30,13 +30,13 @@ class SearchQueryParser
         $this->position = 0;
 
         if ($this->tokens === [''] || $this->tokens === []) {
-            throw new \InvalidArgumentException('Пустой поисковый запрос');
+            throw new \InvalidArgumentException('Empty search query');
         }
 
         $expression = $this->parseOr();
 
         if ($this->peek() !== null) {
-            throw new \InvalidArgumentException("Неожиданный токен: {$this->tokens[$this->position]}");
+            throw new \InvalidArgumentException("Unexpected token: {$this->tokens[$this->position]}");
         }
 
         return $expression;
@@ -76,22 +76,22 @@ class SearchQueryParser
             'price', 'stock' => $this->createNumericExpression($field, $operator, $value),
             'category' => $operator === '='
                 ? new CategoryExpression($value)
-                : throw new \InvalidArgumentException("category поддерживает только '=', получен '{$operator}'"),
+                : throw new \InvalidArgumentException("category supports only '=', got '{$operator}'"),
             'name' => $operator === '~'
                 ? new NameExpression($value)
-                : throw new \InvalidArgumentException("name поддерживает только '~', получен '{$operator}'"),
-            default => throw new \InvalidArgumentException("Неизвестное поле: {$field}"),
+                : throw new \InvalidArgumentException("name supports only '~', got '{$operator}'"),
+            default => throw new \InvalidArgumentException("Unknown field: {$field}"),
         };
     }
 
     private function createNumericExpression(string $field, string $operator, string $value): Expression
     {
         if (!is_numeric($value)) {
-            throw new \InvalidArgumentException("Значение поля {$field} должно быть числом, получено '{$value}'");
+            throw new \InvalidArgumentException("Field {$field} must be numeric, got '{$value}'");
         }
 
         if ($field !== 'price') {
-            throw new \InvalidArgumentException("Числовые сравнения поддерживаются только для price, получено {$field}");
+            throw new \InvalidArgumentException("Numeric comparisons are only supported for price, got {$field}");
         }
 
         return new PriceExpression($operator, (float) $value);
@@ -107,7 +107,7 @@ class SearchQueryParser
         $token = $this->tokens[$this->position] ?? null;
 
         if ($token === null) {
-            throw new \InvalidArgumentException('Неожиданный конец запроса');
+            throw new \InvalidArgumentException('Unexpected end of query');
         }
 
         $this->position++;

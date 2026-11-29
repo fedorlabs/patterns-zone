@@ -7,11 +7,11 @@ namespace PatternsZone\Behavioral\ChainOfResponsibility;
 /**
  * Chain of Responsibility Pattern - Validation Chain.
  *
- * Позволяет передавать запросы по цепочке обработчиков. Каждый обработчик
- * решает, обрабатывать ли запрос или передать его дальше по цепочке.
+ * Allows passing requests along a chain of handlers. Each handler
+ * decides whether to process the request or pass it along the chain.
  */
 
-// Интерфейс обработчика
+// Handler interface
 interface ValidationHandler
 {
     public function setNext(self $handler): self;
@@ -19,7 +19,7 @@ interface ValidationHandler
     public function handle(array $data): ValidationResult;
 }
 
-// Абстрактный базовый обработчик
+// Abstract base handler
 abstract class BaseValidationHandler implements ValidationHandler
 {
     private ?ValidationHandler $nextHandler = null;
@@ -45,7 +45,7 @@ abstract class BaseValidationHandler implements ValidationHandler
     abstract protected function validate(array $data): ValidationResult;
 }
 
-// Результат валидации
+// Validation result
 class ValidationResult
 {
     private bool $isValid;
@@ -98,7 +98,7 @@ class ValidationResult
     }
 }
 
-// Конкретные обработчики валидации
+// Concrete validation handlers
 class RequiredFieldsValidationHandler extends BaseValidationHandler
 {
     private array $requiredFields;
@@ -294,7 +294,7 @@ class AddressValidationHandler extends BaseValidationHandler
     }
 }
 
-// Построитель цепочки валидации
+// Validation chain builder
 class ValidationChainBuilder
 {
     private ?ValidationHandler $firstHandler = null;
@@ -369,7 +369,7 @@ class ValidationChainBuilder
     }
 }
 
-// Фабрика для создания стандартных цепочек валидации
+// Factory for standard validation chains
 class ValidationChainFactory
 {
     public static function createUserRegistrationChain(): ValidationHandler
@@ -401,4 +401,4 @@ class ValidationChainFactory
     }
 }
 
-// Демонстрационный класс
+// Demo class

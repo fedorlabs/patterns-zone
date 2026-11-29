@@ -9,11 +9,11 @@ use PatternsZone\Creational\Factory\Products\Product;
 /**
  * Proxy Pattern - Product Proxy.
  *
- * Контролирует доступ к объектам продуктов, добавляя дополнительную логику
- * (ленивая загрузка, кэширование, контроль доступа, логирование).
+ * Controls access to product objects by adding extra logic
+ * (lazy loading, caching, access control, logging).
  */
 
-// Интерфейс для продукта
+// Product interface
 interface ProductInterface
 {
     public function getName(): string;
@@ -33,7 +33,7 @@ interface ProductInterface
     public function getDetails(): array;
 }
 
-// Реальный объект продукта
+// Real product object
 class RealProduct implements ProductInterface
 {
     private string $sku;
@@ -104,24 +104,24 @@ class RealProduct implements ProductInterface
     private function loadProduct(): void
     {
         if (!$this->loaded) {
-            // Симуляция загрузки из базы данных
+            // Simulated database loading
             $this->product = $this->loadFromDatabase($this->sku);
             $this->loaded = true;
-            echo "Загружен продукт с SKU: {$this->sku}\n";
+            echo "Loaded product with SKU: {$this->sku}\n";
         }
     }
 
     private function loadFromDatabase(string $sku): Product
     {
-        // Симуляция загрузки из базы данных
-        // В реальном приложении здесь был бы запрос к БД
+        // Simulated database loading
+        // A real application would query the database here
         $products = [
             'BOOK001' => [
                 'type' => 'book',
                 'data' => [
                     'name' => 'PHP Design Patterns',
                     'price' => 29.99,
-                    'description' => 'Полное руководство по паттернам проектирования',
+                    'description' => 'Complete guide to design patterns',
                     'author' => 'John Doe',
                     'isbn' => '978-1234567890',
                     'pages' => 350,
@@ -132,7 +132,7 @@ class RealProduct implements ProductInterface
                 'data' => [
                     'name' => 'MacBook Pro',
                     'price' => 1999.99,
-                    'description' => 'Профессиональный ноутбук',
+                    'description' => 'Professional laptop',
                     'brand' => 'Apple',
                     'model' => 'M2 Pro',
                     'warranty' => 24,
@@ -141,12 +141,12 @@ class RealProduct implements ProductInterface
             'CLOTH001' => [
                 'type' => 'clothing',
                 'data' => [
-                    'name' => 'Футболка',
+                    'name' => 'T-Shirt',
                     'price' => 19.99,
-                    'description' => 'Удобная хлопковая футболка',
+                    'description' => 'Comfortable cotton T-shirt',
                     'size' => 'M',
-                    'color' => 'Черная',
-                    'material' => '100% хлопок',
+                    'color' => 'Black',
+                    'material' => '100% cotton',
                 ],
             ],
         ];
@@ -164,14 +164,14 @@ class RealProduct implements ProductInterface
     }
 }
 
-// Proxy с кэшированием
+// Caching proxy
 class CachedProductProxy implements ProductInterface
 {
     private RealProduct $realProduct;
 
     private array $cache = [];
 
-    private int $cacheExpiry = 300; // 5 минут
+    private int $cacheExpiry = 300; // 5 minutes
 
     public function __construct(string $sku)
     {
@@ -241,7 +241,7 @@ class CachedProductProxy implements ProductInterface
     }
 }
 
-// Proxy с контролем доступа
+// Access control proxy
 class AccessControlProductProxy implements ProductInterface
 {
     private RealProduct $realProduct;
@@ -316,7 +316,7 @@ class AccessControlProductProxy implements ProductInterface
     }
 }
 
-// Proxy с логированием
+// Logging proxy
 class LoggingProductProxy implements ProductInterface
 {
     private RealProduct $realProduct;

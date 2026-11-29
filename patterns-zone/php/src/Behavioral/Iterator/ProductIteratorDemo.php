@@ -12,15 +12,15 @@ class ProductIteratorDemo
 {
     public function demonstrateIterators(): void
     {
-        echo "=== ДЕМОНСТРАЦИЯ ИТЕРАТОРОВ ===\n\n";
+        echo "=== ITERATOR DEMO ===\n\n";
 
-        // Создаем коллекцию продуктов
+        // Create a product collection
         $collection = new ProductCollection();
 
-        // Добавляем продукты (используем симуляцию)
+        // Add products (simulated)
         $this->addSampleProducts($collection);
 
-        // Демонстрируем различные итераторы
+        // Demonstrate different iterators
         $this->demonstrateDefaultIterator($collection);
         $this->demonstrateTypeIterator($collection);
         $this->demonstratePriceRangeIterator($collection);
@@ -31,7 +31,7 @@ class ProductIteratorDemo
 
     private function addSampleProducts(ProductCollection $collection): void
     {
-        // Создаем тестовые продукты
+        // Create test products
         $products = [
             ['type' => 'book', 'name' => 'PHP Guide', 'price' => 29.99, 'stock' => 10],
             ['type' => 'electronics', 'name' => 'Laptop', 'price' => 999.99, 'stock' => 5],
@@ -43,9 +43,9 @@ class ProductIteratorDemo
 
         foreach ($products as $productData) {
             $product = match ($productData['type']) {
-                'book' => new Book($productData['name'], $productData['price'], 'Описание книги', 'Автор', '978-5-0000-0000-0', 300),
-                'electronics' => new Electronics($productData['name'], $productData['price'], 'Описание электроники', 'Brand', 'Model-1', 24),
-                'clothing' => new Clothing($productData['name'], $productData['price'], 'Описание одежды', 'M', 'Чёрный', 'Хлопок'),
+                'book' => new Book($productData['name'], $productData['price'], 'Book description', 'Author', '978-5-0000-0000-0', 300),
+                'electronics' => new Electronics($productData['name'], $productData['price'], 'Electronics description', 'Brand', 'Model-1', 24),
+                'clothing' => new Clothing($productData['name'], $productData['price'], 'Clothing description', 'M', 'Black', 'Cotton'),
                 default => throw new \InvalidArgumentException("Unknown product type: {$productData['type']}"),
             };
             $product->setStock($productData['stock']);

@@ -7,8 +7,8 @@ namespace PatternsZone\Creational\Singleton;
 /**
  * Singleton Pattern - Database Connection.
  *
- * Обеспечивает единственный экземпляр подключения к базе данных
- * в рамках всего приложения для экономии ресурсов.
+ * Ensures a single database connection instance
+ * across the whole application to save resources.
  */
 class DatabaseConnection
 {
@@ -32,12 +32,12 @@ class DatabaseConnection
         $this->password = $password;
     }
 
-    // Предотвращаем клонирование
+    // Prevent cloning
     private function __clone()
     {
     }
 
-    // Предотвращаем десериализацию
+    // Prevent unserialization
     public function __wakeup()
     {
         throw new \Exception('Cannot unserialize singleton');

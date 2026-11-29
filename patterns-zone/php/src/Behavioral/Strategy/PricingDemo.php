@@ -15,8 +15,8 @@ class PricingDemo
 
     public function demonstratePricing(float $basePrice = 100.0): void
     {
-        echo "=== ДЕМОНСТРАЦИЯ СТРАТЕГИЙ ЦЕНООБРАЗОВАНИЯ ===\n";
-        echo "Базовая цена: {$basePrice}€\n\n";
+        echo "=== PRICING STRATEGIES DEMO ===\n";
+        echo "Base price: {$basePrice}€\n\n";
 
         $strategies = [
             'regular' => [],
@@ -39,7 +39,7 @@ class PricingDemo
             $savings = $basePrice - $finalPrice;
 
             echo \sprintf(
-                "%-20s: %.2f€ (экономия: %.2f€)\n",
+                "%-20s: %.2f€ (savings: %.2f€)\n",
                 $strategy->getStrategyName(),
                 $finalPrice,
                 $savings,

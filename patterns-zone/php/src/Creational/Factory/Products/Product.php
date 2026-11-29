@@ -7,7 +7,7 @@ namespace PatternsZone\Creational\Factory\Products;
 /**
  * Abstract Product Class.
  *
- * Базовый класс для всех продуктов в интернет-магазине.
+ * Base class for all products in the online store.
  */
 abstract class Product
 {

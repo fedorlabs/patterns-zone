@@ -9,8 +9,8 @@ use PatternsZone\Creational\Factory\Products\Product;
 /**
  * Builder Pattern - Order Builder.
  *
- * Пошаговое создание сложного объекта заказа с множеством опций.
- * Позволяет создавать заказы с разными комбинациями параметров.
+ * Step-by-step construction of a complex order object with many options.
+ * Allows creating orders with different parameter combinations.
  */
 class OrderBuilder
 {

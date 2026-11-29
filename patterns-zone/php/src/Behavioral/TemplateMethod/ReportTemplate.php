@@ -7,14 +7,14 @@ namespace PatternsZone\Behavioral\TemplateMethod;
 /**
  * Template Method Pattern - Report Template.
  *
- * Определяет скелет алгоритма в базовом классе, позволяя подклассам
- * переопределять отдельные шаги алгоритма без изменения его структуры.
+ * Defines the skeleton of an algorithm in the base class, letting subclasses
+ * override individual steps without changing the structure.
  */
 
-// Абстрактный класс с шаблонным методом
+// Abstract class with the template method
 abstract class ReportTemplate
 {
-    // Шаблонный метод - определяет структуру алгоритма
+    // Template method - defines the algorithm structure
     final public function generateReport(array $data): string
     {
         $report = $this->createHeader();
@@ -25,7 +25,7 @@ abstract class ReportTemplate
         return $report;
     }
 
-    // Абстрактные методы, которые должны быть реализованы подклассами
+    // Abstract methods that subclasses must implement
     abstract protected function createHeader(): string;
 
     abstract protected function createTitle(): string;
@@ -34,7 +34,7 @@ abstract class ReportTemplate
 
     abstract protected function createFooter(): string;
 
-    // Хук-методы (могут быть переопределены, но не обязательны)
+    // Hook methods (may be overridden, but not required)
     protected function addTimestamp(): bool
     {
         return true;
@@ -45,7 +45,7 @@ abstract class ReportTemplate
         return false;
     }
 
-    // Общие методы
+    // Common methods
     protected function formatDate(\DateTime $date): string
     {
         return $date->format('Y-m-d H:i:s');
@@ -57,7 +57,7 @@ abstract class ReportTemplate
     }
 }
 
-// Конкретная реализация - HTML отчет
+// Concrete implementation - HTML report
 class HTMLReport extends ReportTemplate
 {
     protected function createHeader(): string
@@ -175,7 +175,7 @@ class HTMLReport extends ReportTemplate
     }
 }
 
-// Конкретная реализация - JSON отчет
+// Concrete implementation - JSON report
 class JSONReport extends ReportTemplate
 {
     protected function createHeader(): string
@@ -231,7 +231,7 @@ class JSONReport extends ReportTemplate
     }
 }
 
-// Конкретная реализация - CSV отчет
+// Concrete implementation - CSV report
 class CSVReport extends ReportTemplate
 {
     protected function createHeader(): string
@@ -344,7 +344,7 @@ class CSVReport extends ReportTemplate
     }
 }
 
-// Фабрика отчетов
+// Report factory
 class ReportFactory
 {
     public static function createReport(string $type): ReportTemplate
@@ -363,4 +363,4 @@ class ReportFactory
     }
 }
 
-// Демонстрационный класс
+// Demo class

@@ -7,11 +7,11 @@ namespace PatternsZone\Structural\Bridge;
 /**
  * Bridge Pattern - Notification System.
  *
- * Разделяет абстракцию (типы уведомлений) от реализации (каналы доставки).
- * Позволяет независимо изменять типы уведомлений и способы их доставки.
+ * Separates the abstraction (notification types) from the implementation (delivery channels).
+ * Lets notification types and delivery methods evolve independently.
  */
 
-// Абстракция - типы уведомлений
+// Abstraction - notification types
 abstract class Notification
 {
     protected NotificationChannel $channel;
@@ -26,7 +26,7 @@ abstract class Notification
     abstract public function getNotificationType(): string;
 }
 
-// Конкретные типы уведомлений
+// Concrete notification types
 class OrderNotification extends Notification
 {
     public function send(string $recipient, string $message): bool
@@ -72,7 +72,7 @@ class ShippingNotification extends Notification
     }
 }
 
-// Интерфейс для каналов доставки (реализация)
+// Delivery channel interface (implementation)
 interface NotificationChannel
 {
     public function send(string $recipient, string $message): bool;
@@ -80,12 +80,12 @@ interface NotificationChannel
     public function getChannelName(): string;
 }
 
-// Конкретные реализации каналов
+// Concrete channel implementations
 class EmailChannel implements NotificationChannel
 {
     public function send(string $recipient, string $message): bool
     {
-        // Симуляция отправки email
+        // Simulated email sending
         echo "Sending email to {$recipient}: {$message}\n";
 
         return true;
@@ -101,7 +101,7 @@ class SMSChannel implements NotificationChannel
 {
     public function send(string $recipient, string $message): bool
     {
-        // Симуляция отправки SMS
+        // Simulated SMS sending
         echo "Sending SMS to {$recipient}: {$message}\n";
 
         return true;
@@ -117,7 +117,7 @@ class PushChannel implements NotificationChannel
 {
     public function send(string $recipient, string $message): bool
     {
-        // Симуляция отправки push-уведомления
+        // Simulated push notification
         echo "Sending push notification to {$recipient}: {$message}\n";
 
         return true;
@@ -133,7 +133,7 @@ class SlackChannel implements NotificationChannel
 {
     public function send(string $recipient, string $message): bool
     {
-        // Симуляция отправки в Slack
+        // Simulated Slack sending
         echo "Sending Slack message to {$recipient}: {$message}\n";
 
         return true;
@@ -145,7 +145,7 @@ class SlackChannel implements NotificationChannel
     }
 }
 
-// Фабрика для создания уведомлений
+// Notification factory
 class NotificationFactory
 {
     public static function createNotification(string $type, NotificationChannel $channel): Notification

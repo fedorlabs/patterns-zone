@@ -1,126 +1,122 @@
 # 🎯 PHP Design Patterns - Comprehensive Demo
 
-Полное демонстрационное приложение, показывающее все 23 паттерна проектирования в контексте интернет-магазина с блогом.
+A complete demo application showcasing all 23 Gang of Four design patterns in the context of an e-commerce store with a blog.
 
-## 📋 Содержание
+## 📋 Table of Contents
 
-- [О проекте](#о-проекте)
-- [Установка](#установка)
-- [Структура проекта](#структура-проекта)
-- [Паттерны проектирования](#паттерны-проектирования)
-  - [Creational Patterns (Порождающие)](#creational-patterns)
-  - [Structural Patterns (Структурные)](#structural-patterns)
-  - [Behavioral Patterns (Поведенческие)](#behavioral-patterns)
-- [Запуск демонстрации](#запуск-демонстрации)
-- [Примеры использования](#примеры-использования)
-- [Веб-интерфейс](#веб-интерфейс)
-- [Тестирование](#тестирование)
-- [Вклад в проект](#вклад-в-проект)
+- [About](#about)
+- [Installation](#installation)
+- [Project Structure](#project-structure)
+- [Design Patterns](#design-patterns)
+  - [Creational Patterns](#creational-patterns)
+  - [Structural Patterns](#structural-patterns)
+  - [Behavioral Patterns](#behavioral-patterns)
+- [Running the Demo](#running-the-demo)
+- [Usage Examples](#usage-examples)
+- [Web Interface](#web-interface)
+- [Testing](#testing)
+- [Contributing](#contributing)
 
-## 🎯 О проекте
+## 🎯 About
 
-Этот проект представляет собой комплексное демонстрационное приложение, реализующее все основные паттерны проектирования в PHP. Каждый паттерн показан в контексте реального интернет-магазина с блогом, что делает изучение более практичным и понятным.
+This project is a comprehensive demo application implementing all the major design patterns in PHP. Each pattern is shown in the context of a real-world e-commerce store with a blog, making them easier to learn and understand.
 
-### Особенности проекта:
+### Features
 
-- ✅ **23 паттерна проектирования** - все основные паттерны из GoF
-- 🛒 **Реальный контекст** - интернет-магазин с блогом
-- 📚 **Подробные комментарии** - каждый паттерн объяснен
-- 🎮 **Интерактивные демо** - можно запустить и посмотреть
-- 🌐 **Веб-интерфейс** - удобный просмотр через браузер
-- 🧪 **Тесты** - проверка работоспособности
+- ✅ **23 design patterns** — all the classic GoF patterns
+- 🛒 **Real-world context** — an e-commerce store with a blog
+- 📚 **Detailed comments** — every pattern is explained
+- 🎮 **Interactive demos** — run them and see the output
+- 🌐 **Web interface** — browse demos in your browser
+- 🧪 **Tests** — verify everything works
 
-## 🚀 Установка
+## 🚀 Installation
 
-### Требования
+### Requirements
 
-- PHP 8.0 или выше
+- PHP 8.2 or higher
 - Composer
-- Веб-сервер (Apache/Nginx) для веб-интерфейса
+- A web server (or PHP's built-in server) for the web interface
 
-### Установка зависимостей
+### Install dependencies
 
 ```bash
-# Клонируем репозиторий
-git clone https://github.com/your-username/php-design-patterns.git
-cd php-design-patterns
+# Clone the repository
+git clone https://github.com/fedorlabs/patterns-zone.git
+cd patterns-zone/php
 
-# Устанавливаем зависимости
+# Install dependencies
 composer install
 ```
 
-### Настройка
+### Configuration
 
 ```bash
-# Создаем конфигурационный файл (опционально)
-cp .env.example .env
-
-# Устанавливаем права доступа
-chmod +x examples/DemoRunner.php
+# Create a config file (optional)
+cp config.example.php config.php
 ```
 
-## 📁 Структура проекта
+## 📁 Project Structure
 
 ```
 php/
-├── src/                          # Исходный код паттернов
-│   ├── Creational/              # Порождающие паттерны
-│   │   ├── Singleton/           # Одиночка
-│   │   ├── Factory/             # Фабрика
-│   │   ├── Builder/             # Строитель
-│   │   ├── Prototype/           # Прототип
-│   │   └── AbstractFactory/     # Абстрактная фабрика
-│   ├── Structural/              # Структурные паттерны
-│   │   ├── Adapter/             # Адаптер
-│   │   ├── Bridge/              # Мост
-│   │   ├── Composite/           # Компоновщик
-│   │   ├── Decorator/           # Декоратор
-│   │   ├── Facade/              # Фасад
-│   │   ├── Flyweight/           # Приспособленец
-│   │   └── Proxy/               # Заместитель
-│   └── Behavioral/              # Поведенческие паттерны
-│       ├── Observer/            # Наблюдатель
-│       ├── Strategy/            # Стратегия
-│       ├── Command/             # Команда
-│       ├── State/               # Состояние
-│       ├── TemplateMethod/      # Шаблонный метод
-│       ├── ChainOfResponsibility/ # Цепочка обязанностей
-│       ├── Iterator/            # Итератор
-│       ├── Mediator/            # Посредник
-│       ├── Memento/             # Снимок
-│       └── Visitor/             # Посетитель
-├── examples/                    # Примеры использования
-│   └── DemoRunner.php          # Главный демо-скрипт
-├── public/                      # Веб-интерфейс
-│   ├── index.php               # Главная страница
-│   ├── css/                    # Стили
-│   └── js/                     # JavaScript
-├── tests/                       # Тесты
-├── composer.json               # Зависимости
-└── README.md                   # Документация
+├── src/                          # Pattern source code
+│   ├── Creational/              # Creational patterns
+│   │   ├── Singleton/           # Singleton
+│   │   ├── Factory/             # Factory
+│   │   ├── Builder/             # Builder
+│   │   ├── Prototype/           # Prototype
+│   │   └── AbstractFactory/     # Abstract Factory
+│   ├── Structural/              # Structural patterns
+│   │   ├── Adapter/             # Adapter
+│   │   ├── Bridge/              # Bridge
+│   │   ├── Composite/           # Composite
+│   │   ├── Decorator/           # Decorator
+│   │   ├── Facade/              # Facade
+│   │   ├── Flyweight/           # Flyweight
+│   │   └── Proxy/               # Proxy
+│   └── Behavioral/              # Behavioral patterns
+│       ├── Observer/            # Observer
+│       ├── Strategy/            # Strategy
+│       ├── Command/             # Command
+│       ├── State/               # State
+│       ├── TemplateMethod/      # Template Method
+│       ├── ChainOfResponsibility/ # Chain of Responsibility
+│       ├── Iterator/            # Iterator
+│       ├── Mediator/            # Mediator
+│       ├── Memento/             # Memento
+│       ├── Visitor/             # Visitor
+│       └── Interpreter/         # Interpreter
+├── examples/                    # Usage examples
+│   └── DemoRunner.php          # Main demo script
+├── public/                      # Web interface
+│   └── index.php               # Main page
+├── tests/                       # Tests
+├── composer.json               # Dependencies
+└── README.md                   # Documentation
 ```
 
-## 🎨 Паттерны проектирования
+## 🎨 Design Patterns
 
-### Creational Patterns (Порождающие)
+### Creational Patterns
 
-#### 1. Singleton (Одиночка)
-**Назначение**: Обеспечивает единственный экземпляр класса.
+#### 1. Singleton
+**Purpose**: Ensures a class has only one instance.
 
-**Пример использования**: Подключение к базе данных.
+**Example**: Database connection.
 
 ```php
 $db1 = DatabaseConnection::getInstance();
 $db2 = DatabaseConnection::getInstance();
-// $db1 и $db2 - один и тот же объект
+// $db1 and $db2 are the same object
 ```
 
-**Файл**: `src/Creational/Singleton/DatabaseConnection.php`
+**File**: `src/Creational/Singleton/DatabaseConnection.php`
 
-#### 2. Factory (Фабрика)
-**Назначение**: Создает объекты без указания их конкретных классов.
+#### 2. Factory
+**Purpose**: Creates objects without specifying their concrete classes.
 
-**Пример использования**: Создание различных типов продуктов.
+**Example**: Creating different product types.
 
 ```php
 $book = ProductFactory::createProduct('book', [
@@ -130,12 +126,12 @@ $book = ProductFactory::createProduct('book', [
 ]);
 ```
 
-**Файл**: `src/Creational/Factory/ProductFactory.php`
+**File**: `src/Creational/Factory/ProductFactory.php`
 
-#### 3. Builder (Строитель)
-**Назначение**: Пошаговое создание сложных объектов.
+#### 3. Builder
+**Purpose**: Step-by-step construction of complex objects.
 
-**Пример использования**: Создание заказов с множеством параметров.
+**Example**: Building orders with many parameters.
 
 ```php
 $order = (new OrderBuilder())
@@ -145,24 +141,24 @@ $order = (new OrderBuilder())
     ->build();
 ```
 
-**Файл**: `src/Creational/Builder/OrderBuilder.php`
+**File**: `src/Creational/Builder/OrderBuilder.php`
 
-#### 4. Prototype (Прототип)
-**Назначение**: Создание объектов путем клонирования.
+#### 4. Prototype
+**Purpose**: Creating objects by cloning.
 
-**Пример использования**: Создание пользовательских профилей.
+**Example**: Creating user profiles.
 
 ```php
 $originalProfile = new UserProfile('admin', 'admin@example.com');
 $clonedProfile = $originalProfile->clone();
 ```
 
-**Файл**: `src/Creational/Prototype/UserProfile.php`
+**File**: `src/Creational/Prototype/UserProfile.php`
 
-#### 5. Abstract Factory (Абстрактная фабрика)
-**Назначение**: Создание семейств связанных объектов.
+#### 5. Abstract Factory
+**Purpose**: Creating families of related objects.
 
-**Пример использования**: Платежные системы (Stripe, PayPal, Bank Transfer).
+**Example**: Payment systems (Stripe, PayPal, Bank Transfer).
 
 ```php
 $stripeFactory = PaymentGatewayFactory::createFactory('stripe');
@@ -170,62 +166,62 @@ $gateway = $stripeFactory->createGateway();
 $validator = $stripeFactory->createValidator();
 ```
 
-**Файл**: `src/Creational/AbstractFactory/PaymentGatewayFactory.php`
+**File**: `src/Creational/AbstractFactory/PaymentGatewayFactory.php`
 
-### Structural Patterns (Структурные)
+### Structural Patterns
 
-#### 1. Adapter (Адаптер)
-**Назначение**: Адаптация интерфейсов для совместной работы.
+#### 1. Adapter
+**Purpose**: Adapting interfaces so they can work together.
 
-**Пример использования**: Различные email-сервисы (SendGrid, Mailgun).
+**Example**: Different email services (SendGrid, Mailgun).
 
 ```php
 $sendGridAdapter = EmailServiceFactory::createAdapter('sendgrid');
 $sendGridAdapter->sendEmail('user@example.com', 'Subject', 'Message');
 ```
 
-**Файл**: `src/Structural/Adapter/EmailServiceAdapter.php`
+**File**: `src/Structural/Adapter/EmailServiceAdapter.php`
 
-#### 2. Bridge (Мост)
-**Назначение**: Разделение абстракции и реализации.
+#### 2. Bridge
+**Purpose**: Separating abstraction from implementation.
 
-**Пример использования**: Система уведомлений (типы × каналы).
+**Example**: Notification system (types × channels).
 
 ```php
 $emailChannel = NotificationFactory::createChannel('email');
 $orderNotification = NotificationFactory::createNotification('order', $emailChannel);
 ```
 
-**Файл**: `src/Structural/Bridge/NotificationBridge.php`
+**File**: `src/Structural/Bridge/NotificationBridge.php`
 
-#### 3. Composite (Компоновщик)
-**Назначение**: Композиция объектов в древовидные структуры.
+#### 3. Composite
+**Purpose**: Composing objects into tree structures.
 
-**Пример использования**: Меню сайта.
+**Example**: Website menu.
 
 ```php
 $mainMenu = MenuFactory::createMainMenu();
 echo $mainMenu->render();
 ```
 
-**Файл**: `src/Structural/Composite/MenuComposite.php`
+**File**: `src/Structural/Composite/MenuComposite.php`
 
-#### 4. Decorator (Декоратор)
-**Назначение**: Динамическое добавление функциональности.
+#### 4. Decorator
+**Purpose**: Dynamically adding functionality.
 
-**Пример использования**: Дополнительные услуги для товаров.
+**Example**: Extra services for products.
 
 ```php
 $discountedProduct = DecoratedProductFactory::createDiscountedProduct($product, 15);
 $fastShippingProduct = DecoratedProductFactory::createFastShippingProduct($discountedProduct);
 ```
 
-**Файл**: `src/Structural/Decorator/ProductDecorator.php`
+**File**: `src/Structural/Decorator/ProductDecorator.php`
 
-#### 5. Facade (Фасад)
-**Назначение**: Упрощенный интерфейс для сложной подсистемы.
+#### 5. Facade
+**Purpose**: A simplified interface to a complex subsystem.
 
-**Пример использования**: Упрощенный API интернет-магазина.
+**Example**: Simplified e-commerce API.
 
 ```php
 $facade = new ECommerceFacade();
@@ -233,79 +229,79 @@ $facade->addToCart('book', $productData);
 $order = $facade->placeOrder($customerData, $shippingData);
 ```
 
-**Файл**: `src/Structural/Facade/ECommerceFacade.php`
+**File**: `src/Structural/Facade/ECommerceFacade.php`
 
-#### 6. Flyweight (Приспособленец)
-**Назначение**: Экономия памяти через разделение общих данных.
+#### 6. Flyweight
+**Purpose**: Saving memory by sharing common data.
 
-**Пример использования**: Каталог товаров с общими характеристиками.
+**Example**: Product catalog with shared attributes.
 
 ```php
 $catalog = new ProductCatalog();
 $catalog->addProduct('T-Shirt 1', 19.99, 'TSH1', 10, 'Black', 'M', 'clothing', 'Nike', 'Cotton');
-// Использует общие данные для всех футболок Nike
+// Shared data is reused for all Nike T-shirts
 ```
 
-**Файл**: `src/Structural/Flyweight/ProductFlyweight.php`
+**File**: `src/Structural/Flyweight/ProductFlyweight.php`
 
-#### 7. Proxy (Заместитель)
-**Назначение**: Контроль доступа к объектам.
+#### 7. Proxy
+**Purpose**: Controlling access to objects.
 
-**Пример использования**: Ленивая загрузка, кэширование, логирование.
+**Example**: Lazy loading, caching, logging.
 
 ```php
 $proxy = new LoggingProductProxy('BOOK001');
-$name = $proxy->getName(); // Ленивая загрузка + логирование
+$name = $proxy->getName(); // Lazy loading + logging
 ```
 
-**Файл**: `src/Structural/Proxy/ProductProxy.php`
+**File**: `src/Structural/Proxy/ProductProxy.php`
 
-### Behavioral Patterns (Поведенческие)
+### Behavioral Patterns
 
-#### 1. Observer (Наблюдатель)
-**Назначение**: Уведомления об изменениях состояния.
+#### 1. Observer
+**Purpose**: Notifications about state changes.
 
-**Пример использования**: Уведомления о заказах.
+**Example**: Order notifications.
 
 ```php
 $order = new Order('ORD-001');
 $order->attach(new EmailNotificationObserver());
 $order->attach(new InventoryObserver());
-$order->confirm(); // Отправляет уведомления всем наблюдателям
+$order->confirm(); // Sends notifications to all observers
 ```
 
-**Файл**: `src/Behavioral/Observer/OrderObserver.php`
+**File**: `src/Behavioral/Observer/OrderObserver.php`
 
-#### 2. Strategy (Стратегия)
-**Назначение**: Выбор алгоритма во время выполнения.
+#### 2. Strategy
+**Purpose**: Selecting an algorithm at runtime.
 
-**Пример использования**: Различные стратегии ценообразования.
+**Example**: Different pricing strategies.
 
 ```php
 $pricingContext = new PricingContext(new LoyaltyDiscountStrategy(10));
 $finalPrice = $pricingContext->calculatePrice(100.0);
 ```
 
-**Файл**: `src/Behavioral/Strategy/PricingStrategy.php`
+**File**: `src/Behavioral/Strategy/PricingStrategy.php`
 
-#### 3. Command (Команда)
-**Назначение**: Инкапсуляция запросов как объектов.
+#### 3. Command
+**Purpose**: Encapsulating requests as objects.
 
-**Пример использования**: Система заказов с возможностью отмены.
+**Example**: Order system with undo support.
 
 ```php
 $invoker = new OrderInvoker();
 $createOrderCmd = new CreateOrderCommand($orderSystem, 'ORD-001', 'John Doe');
 $invoker->executeCommand($createOrderCmd);
-$invoker->undoLastCommand(); // Отмена
+$invoker->undoLastCommand(); // Undo
 ```
 
-**Файл**: `src/Behavioral/Command/OrderCommand.php`
+**File**: `src/Behavioral/Command/OrderCommand.php`
 
-#### 4. State (Состояние)
-**Назначение**: Изменение поведения в зависимости от состояния.
+#### 4. State
+**Purpose**: Changing behavior based on state.
 
-**Пример использования**: Жизненный цикл заказа.
+**Example**: Order lifecycle.
 
 ```php
 $order = new Order('ORD-001', 'John Doe');
@@ -314,40 +310,40 @@ $order->shipOrder();    // confirmed -> shipped
 $order->deliverOrder(); // shipped -> delivered
 ```
 
-**Файл**: `src/Behavioral/State/OrderState.php`
+**File**: `src/Behavioral/State/OrderState.php`
 
-#### 5. Template Method (Шаблонный метод)
-**Назначение**: Определение скелета алгоритма.
+#### 5. Template Method
+**Purpose**: Defining the skeleton of an algorithm.
 
-**Пример использования**: Генерация отчетов в разных форматах.
+**Example**: Report generation in different formats.
 
 ```php
 $htmlReport = new HTMLReport();
 $jsonReport = new JSONReport();
 $csvReport = new CSVReport();
 
-$htmlReport->generateReport($data); // HTML формат
-$jsonReport->generateReport($data); // JSON формат
+$htmlReport->generateReport($data); // HTML format
+$jsonReport->generateReport($data); // JSON format
 ```
 
-**Файл**: `src/Behavioral/TemplateMethod/ReportTemplate.php`
+**File**: `src/Behavioral/TemplateMethod/ReportTemplate.php`
 
-#### 6. Chain of Responsibility (Цепочка обязанностей)
-**Назначение**: Передача запросов по цепочке обработчиков.
+#### 6. Chain of Responsibility
+**Purpose**: Passing requests along a chain of handlers.
 
-**Пример использования**: Валидация данных.
+**Example**: Data validation.
 
 ```php
 $validationChain = ValidationChainFactory::createUserRegistrationChain();
 $result = $validationChain->handle($userData);
 ```
 
-**Файл**: `src/Behavioral/ChainOfResponsibility/ValidationChain.php`
+**File**: `src/Behavioral/ChainOfResponsibility/ValidationChain.php`
 
-#### 7. Iterator (Итератор)
-**Назначение**: Последовательный доступ к элементам коллекции.
+#### 7. Iterator
+**Purpose**: Sequential access to collection elements.
 
-**Пример использования**: Различные способы обхода каталога товаров.
+**Example**: Different ways of traversing the product catalog.
 
 ```php
 $iterator = ProductIteratorFactory::createIterator('type', $collection, 'book');
@@ -356,12 +352,12 @@ foreach ($iterator as $product) {
 }
 ```
 
-**Файл**: `src/Behavioral/Iterator/ProductIterator.php`
+**File**: `src/Behavioral/Iterator/ProductIterator.php`
 
-#### 8. Mediator (Посредник)
-**Назначение**: Централизованное взаимодействие объектов.
+#### 8. Mediator
+**Purpose**: Centralized communication between objects.
 
-**Пример использования**: Чат-система.
+**Example**: Chat system.
 
 ```php
 $mediator = new ChatMediator();
@@ -369,68 +365,81 @@ $user1 = new RegularUser('Alice', $mediator);
 $user2 = new Moderator('Bob', $mediator);
 $mediator->addUser($user1);
 $mediator->addUser($user2);
-$user1->sendMessage('Hello!'); // Отправляется через медиатор
+$user1->sendMessage('Hello!'); // Sent through the mediator
 ```
 
-**Файл**: `src/Behavioral/Mediator/ChatMediator.php`
+**File**: `src/Behavioral/Mediator/ChatMediator.php`
 
-#### 9. Memento (Снимок)
-**Назначение**: Сохранение и восстановление состояния.
+#### 9. Memento
+**Purpose**: Saving and restoring state.
 
-**Пример использования**: История изменений заказа.
+**Example**: Order change history.
 
 ```php
 $order = new Order('ORD-001', 'John Doe');
 $caretaker = new OrderCaretaker($order);
 $caretaker->saveSnapshot('Initial state');
 $order->addItem('Laptop', 1, 999.99);
-$caretaker->restoreLastSnapshot(); // Восстановление
+$caretaker->restoreLastSnapshot(); // Restore
 ```
 
-**Файл**: `src/Behavioral/Memento/OrderMemento.php`
+**File**: `src/Behavioral/Memento/OrderMemento.php`
 
-#### 10. Visitor (Посетитель)
-**Назначение**: Добавление операций без изменения классов.
+#### 10. Visitor
+**Purpose**: Adding operations without changing classes.
 
-**Пример использования**: Генерация различных отчетов.
+**Example**: Generating different reports.
 
 ```php
 $inventoryVisitor = new InventoryReportVisitor();
 $priceVisitor = new PriceReportVisitor();
 $jsonVisitor = new JSONReportVisitor();
 
-$product->accept($inventoryVisitor); // Отчет по инвентарю
-$product->accept($priceVisitor);     // Отчет по ценам
-$product->accept($jsonVisitor);      // JSON отчет
+$product->accept($inventoryVisitor); // Inventory report
+$product->accept($priceVisitor);     // Price report
+$product->accept($jsonVisitor);      // JSON report
 ```
 
-**Файл**: `src/Behavioral/Visitor/ReportVisitor.php`
+**File**: `src/Behavioral/Visitor/ReportVisitor.php`
 
-## 🎮 Запуск демонстрации
+#### 11. Interpreter
+**Purpose**: Interpreting expressions in a simple language.
 
-### Командная строка
+**Example**: A search DSL for filtering the product catalog.
+
+```php
+$parser = new SearchQueryParser();
+$expression = $parser->parse('category = book AND price < 35');
+$filtered = array_filter($products, fn ($p) => $expression->interpret($p));
+```
+
+**File**: `src/Behavioral/Interpreter/SearchQueryParser.php`
+
+## 🎮 Running the Demo
+
+### Command line
 
 ```bash
-# Запуск полной демонстрации всех паттернов
+# Run the full demo of all patterns
 php examples/DemoRunner.php
 
-# Запуск конкретного паттерна (пример)
+# Run a specific pattern demo (example)
 php examples/SingletonDemo.php
 ```
 
-### Веб-интерфейс
+### Web interface
 
 ```bash
-# Запуск встроенного сервера PHP
+# Start PHP's built-in server
 php -S localhost:8000 -t public
 
-# Открыть в браузере
+# Open in your browser
 open http://localhost:8000
 ```
 
-## 📖 Примеры использования
+## 📖 Usage Examples
 
-### Базовый пример
+### Basic example
 
 ```php
 <?php
@@ -439,7 +448,7 @@ require_once 'vendor/autoload.php';
 use PatternsZone\Creational\Factory\ProductFactory;
 use PatternsZone\Creational\Builder\OrderBuilder;
 
-// Создаем продукт
+// Create a product
 $product = ProductFactory::createProduct('book', [
     'name' => 'PHP Design Patterns',
     'price' => 29.99,
@@ -449,18 +458,18 @@ $product = ProductFactory::createProduct('book', [
     'pages' => 350
 ]);
 
-// Создаем заказ
+// Create an order
 $order = (new OrderBuilder())
     ->setCustomer('John Doe', 'john@example.com', '+1234567890')
     ->addProduct($product, 1)
     ->setShippingAddress('123 Main St', 'New York', '10001', 'USA')
     ->build();
 
-echo "Заказ создан: {$order->getId()}\n";
-echo "Сумма: {$order->getTotal()}€\n";
+echo "Order created: {$order->getId()}\n";
+echo "Total: {$order->getTotal()}€\n";
 ```
 
-### Интегрированный пример
+### Integrated example
 
 ```php
 <?php
@@ -468,10 +477,10 @@ require_once 'vendor/autoload.php';
 
 use PatternsZone\Structural\Facade\ECommerceFacade;
 
-// Используем фасад для упрощенного взаимодействия
+// Use the facade for simplified interaction
 $facade = new ECommerceFacade();
 
-// Добавляем товары в корзину
+// Add products to the cart
 $facade->addToCart('book', [
     'name' => 'PHP Guide',
     'price' => 29.99,
@@ -484,7 +493,7 @@ $facade->addToCart('electronics', [
     'description' => 'Professional laptop'
 ]);
 
-// Оформляем заказ
+// Place the order
 $order = $facade->placeOrder([
     'name' => 'John Doe',
     'email' => 'john@example.com',
@@ -497,91 +506,77 @@ $order = $facade->placeOrder([
 ]);
 
 if ($order['success']) {
-    echo "Заказ оформлен: {$order['order_id']}\n";
-    echo "Сумма: {$order['total']}€\n";
+    echo "Order placed: {$order['order_id']}\n";
+    echo "Total: {$order['total']}€\n";
 }
 ```
 
-## 🌐 Веб-интерфейс
+## 🌐 Web Interface
 
-Проект включает веб-интерфейс для удобного изучения паттернов:
+The project includes a web interface for exploring the patterns:
 
-- **Главная страница** - обзор всех паттернов
-- **Интерактивные демо** - запуск примеров в браузере
-- **Документация** - подробные объяснения
-- **Код-примеры** - подсветка синтаксиса
+- **Main page** — overview of all patterns
+- **Interactive demos** — run examples in your browser
+- **Documentation** — detailed explanations
+- **Code examples** — with syntax highlighting
 
-### Запуск веб-интерфейса
+### Starting the web interface
 
 ```bash
-# Используя встроенный сервер PHP
+# Using PHP's built-in server
 php -S localhost:8000 -t public
 
-# Или с помощью Docker
-docker run -p 8000:80 -v $(pwd)/public:/var/www/html php:8.0-apache
+# Or with Docker
+docker run -p 8000:80 -v $(pwd)/public:/var/www/html php:8.2-apache
 ```
 
-## 🧪 Тестирование
+## 🧪 Testing
 
 ```bash
-# Запуск всех тестов
+# Run all tests
 composer test
 
-# Запуск тестов конкретного паттерна
-vendor/bin/phpunit tests/Creational/SingletonTest.php
+# Run tests for a specific pattern
+vendor/bin/phpunit tests/SingletonTest.php
 
-# Генерация отчета о покрытии
-vendor/bin/phpunit --coverage-html coverage/
+# Run the full analysis (code style + static analysis + tests)
+composer analyse
 ```
 
-## 🤝 Вклад в проект
+## 🤝 Contributing
 
-Мы приветствуем вклад в развитие проекта! Вот как вы можете помочь:
+Contributions are welcome! Here's how you can help:
 
-### Как внести вклад
+### How to contribute
 
-1. **Fork** репозитория
-2. Создайте **feature branch** (`git checkout -b feature/amazing-feature`)
-3. **Commit** изменения (`git commit -m 'Add amazing feature'`)
-4. **Push** в branch (`git push origin feature/amazing-feature`)
-5. Откройте **Pull Request**
+1. **Fork** the repository
+2. Create a **feature branch** (`git checkout -b feature/amazing-feature`)
+3. **Commit** your changes (`git commit -m 'Add amazing feature'`)
+4. **Push** to the branch (`git push origin feature/amazing-feature`)
+5. Open a **Pull Request**
 
-### Что можно улучшить
+### What can be improved
 
-- 📝 **Документация** - улучшение README, добавление примеров
-- 🧪 **Тесты** - покрытие тестами, edge cases
-- 🎨 **UI/UX** - улучшение веб-интерфейса
-- 🚀 **Производительность** - оптимизация кода
-- 🌍 **Локализация** - переводы на другие языки
-- 📱 **Мобильная версия** - адаптивный дизайн
+- 📝 **Documentation** — improve the README, add examples
+- 🧪 **Tests** — increase coverage, add edge cases
+- 🎨 **UI/UX** — improve the web interface
+- 🚀 **Performance** — optimize the code
+- 🌍 **Localization** — translations into other languages
+- 📱 **Mobile version** — responsive design
 
-### Стандарты кода
+### Code standards
 
-- Следуйте **PSR-12** стандарту
-- Добавляйте **типизацию** где возможно
-- Покрывайте код **тестами**
-- Документируйте **сложную логику**
+- Follow the **PSR-12** standard
+- Add **type declarations** where possible
+- Cover code with **tests**
+- Document **complex logic**
 
-## 📄 Лицензия
+Before submitting, run `composer analyse` to check code style, static analysis, and tests.
 
-Этот проект распространяется под лицензией MIT. См. файл [LICENSE](LICENSE) для подробностей.
+## 📄 License
 
-## 🙏 Благодарности
-
-- **Gang of Four** - за классификацию паттернов
-- **PHP Community** - за вдохновение и поддержку
-- **Contributors** - за вклад в развитие проекта
-
-## 📞 Контакты
-
-- **Автор**: Patterns Zone Team
-- **Email**: info@patterns-zone.com
-- **GitHub**: [@patterns-zone](https://github.com/patterns-zone)
-- **Website**: [patterns-zone.com](https://patterns-zone.com)
+This project is released under the MIT License. See the [LICENSE](LICENSE) file for details.
 
 ---
 
-⭐ **Если проект был полезен, поставьте звезду!** ⭐
-
-
-
+⭐ **If you found this project useful, give it a star!** ⭐

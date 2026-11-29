@@ -24,7 +24,7 @@ class SingletonTest extends TestCase
         $db1 = DatabaseConnection::getInstance();
 
         $this->expectException(\Error::class);
-        // @phpstan-ignore expr.resultUnused (ожидаем Error при клонировании)
+        // @phpstan-ignore expr.resultUnused (expecting an Error when cloning)
         clone $db1;
     }
 }

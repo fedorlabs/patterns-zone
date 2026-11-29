@@ -7,11 +7,11 @@ namespace PatternsZone\Structural\Flyweight;
 /**
  * Flyweight Pattern - Product Flyweight.
  *
- * Экономит память, разделяя общие данные между множеством объектов.
- * Полезно для товаров с одинаковыми характеристиками.
+ * Saves memory by sharing common data between many objects.
+ * Useful for products with identical attributes.
  */
 
-// Внутреннее состояние (разделяемое)
+// Intrinsic state (shared)
 class ProductIntrinsicState
 {
     private string $category;
@@ -56,7 +56,7 @@ class ProductIntrinsicState
     }
 }
 
-// Внешнее состояние (уникальное для каждого объекта)
+// Extrinsic state (unique per object)
 class ProductExtrinsicState
 {
     private string $name;
@@ -117,7 +117,7 @@ class ProductExtrinsicState
     }
 }
 
-// Flyweight объект
+// Flyweight object
 class ProductFlyweight
 {
     private ProductIntrinsicState $intrinsicState;
@@ -130,7 +130,7 @@ class ProductFlyweight
     public function render(ProductExtrinsicState $extrinsicState): string
     {
         return \sprintf(
-            'Товар: %s | Цена: %.2f€ | Бренд: %s | Категория: %s | Цвет: %s | Размер: %s | Материал: %s | SKU: %s | Остаток: %d',
+            'Product: %s | Price: %.2f€ | Brand: %s | Category: %s | Color: %s | Size: %s | Material: %s | SKU: %s | Stock: %d',
             $extrinsicState->getName(),
             $extrinsicState->getPrice(),
             $this->intrinsicState->getBrand(),
@@ -149,7 +149,7 @@ class ProductFlyweight
     }
 }
 
-// Фабрика Flyweight объектов
+// Flyweight factory
 class ProductFlyweightFactory
 {
     private array $flyweights = [];
@@ -177,7 +177,7 @@ class ProductFlyweightFactory
     }
 }
 
-// Контекст - использует Flyweight
+// Context - uses Flyweight
 class ProductContext
 {
     private ProductFlyweight $flyweight;
@@ -206,7 +206,7 @@ class ProductContext
     }
 }
 
-// Демонстрационный класс для создания множества товаров
+// Demo class for creating many products
 class ProductCatalog
 {
     private ProductFlyweightFactory $factory;
@@ -248,9 +248,9 @@ class ProductCatalog
 
     public function renderAllProducts(): string
     {
-        $output = "=== КАТАЛОГ ТОВАРОВ ===\n";
-        $output .= 'Использовано Flyweight объектов: ' . $this->getFlyweightCount() . "\n";
-        $output .= 'Общее количество товаров: ' . \count($this->products) . "\n\n";
+        $output = "=== PRODUCT CATALOG ===\n";
+        $output .= 'Flyweight objects used: ' . $this->getFlyweightCount() . "\n";
+        $output .= 'Total products: ' . \count($this->products) . "\n\n";
 
         foreach ($this->products as $product) {
             $output .= $product->render() . "\n";

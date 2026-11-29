@@ -8,19 +8,19 @@ class OrderMementoDemo
 {
     public function demonstrateMemento(): void
     {
-        echo "=== ДЕМОНСТРАЦИЯ СНИМКА СОСТОЯНИЯ ===\n\n";
+        echo "=== MEMENTO DEMO ===\n\n";
 
-        // Создаем заказ
+        // Create an order
         $order = new Order('ORD-001', 'John Doe');
         $caretaker = new OrderCaretaker($order);
 
         echo "--- Initial Order State ---\n";
         $this->displayOrder($order);
 
-        // Сохраняем начальное состояние
+        // Save the initial state
         $caretaker->saveSnapshot('Initial order created');
 
-        // Добавляем товары
+        // Add products
         echo "\n--- Adding Items ---\n";
         $order->addItem('Laptop', 1, 999.99);
         $order->addItem('Mouse', 2, 25.99);
@@ -28,7 +28,7 @@ class OrderMementoDemo
 
         $this->displayOrder($order);
 
-        // Изменяем статус
+        // Change the status
         echo "\n--- Updating Status ---\n";
         $order->updateStatus('confirmed');
         $order->addNote('Customer confirmed the order');
@@ -36,25 +36,25 @@ class OrderMementoDemo
 
         $this->displayOrder($order);
 
-        // Добавляем еще товар
+        // Add another product
         echo "\n--- Adding More Items ---\n";
         $order->addItem('Keyboard', 1, 75.99);
         $caretaker->saveSnapshot('Keyboard added');
 
         $this->displayOrder($order);
 
-        // Показываем историю снимков
+        // Show snapshot history
         echo "\n--- Snapshot History ---\n";
         $this->displaySnapshots($caretaker);
 
-        // Восстанавливаем предыдущее состояние
+        // Restore the previous state
         echo "\n--- Restoring Previous State ---\n";
         $caretaker->restoreLastSnapshot();
         $this->displayOrder($order);
 
-        // Восстанавливаем конкретный снимок
+        // Restore a specific snapshot
         echo "\n--- Restoring Specific Snapshot ---\n";
-        $caretaker->restoreSnapshot(1); // Восстанавливаем состояние "Items added"
+        $caretaker->restoreSnapshot(1); // Restore the "Items added" state
         $this->displayOrder($order);
     }
 

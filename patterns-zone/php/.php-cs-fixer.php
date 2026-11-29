@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-// Правила адаптированы из labactive/backend/.php-cs-fixer.dist.php:
-// убраны Symfony/Doctrine-пресеты и проектные исключения, добавлен tests/ в Finder.
+// Rules adapted from labactive/backend/.php-cs-fixer.dist.php:
+// Symfony/Doctrine presets and project exclusions removed; tests/ added to Finder.
 
 $finder = (new PhpCsFixer\Finder())
     ->in([__DIR__ . '/src', __DIR__ . '/examples', __DIR__ . '/public', __DIR__ . '/tests'])

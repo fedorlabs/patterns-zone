@@ -7,9 +7,9 @@ namespace PatternsZone\Behavioral\Interpreter;
 /**
  * Interpreter Pattern - Abstract Expression.
  *
- * Определяет операцию interpret() для всех узлов грамматики.
- * Контекст - список товаров; интерпретация выражения возвращает
- * отфильтрованный список.
+ * Defines the interpret() operation for all grammar nodes.
+ * The context is a list of products; interpreting an expression returns
+ * a filtered list.
  */
 interface Expression
 {

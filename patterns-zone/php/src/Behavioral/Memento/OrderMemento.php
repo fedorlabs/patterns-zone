@@ -7,11 +7,11 @@ namespace PatternsZone\Behavioral\Memento;
 /**
  * Memento Pattern - Order Memento.
  *
- * Позволяет сохранять и восстанавливать предыдущие состояния объекта
- * без нарушения инкапсуляции.
+ * Allows saving and restoring previous object states
+ * without violating encapsulation.
  */
 
-// Интерфейс снимка состояния
+// State snapshot interface
 interface MementoInterface
 {
     public function getState(): array;
@@ -21,7 +21,7 @@ interface MementoInterface
     public function getDescription(): string;
 }
 
-// Снимок состояния заказа
+// Order state snapshot
 class OrderMemento implements MementoInterface
 {
     private array $state;
@@ -53,7 +53,7 @@ class OrderMemento implements MementoInterface
     }
 }
 
-// Интерфейс для создания снимков
+// Snapshot creation interface
 interface OriginatorInterface
 {
     public function createMemento(string $description = ''): MementoInterface;
@@ -61,7 +61,7 @@ interface OriginatorInterface
     public function restoreFromMemento(MementoInterface $memento): void;
 }
 
-// Заказ - объект, состояние которого нужно сохранять
+// Order - the object whose state needs saving
 class Order implements OriginatorInterface
 {
     private string $id;
@@ -167,7 +167,7 @@ class Order implements OriginatorInterface
         $this->updatedAt = new \DateTime();
     }
 
-    // Геттеры
+    // Getters
     public function getId(): string
     {
         return $this->id;
@@ -209,7 +209,7 @@ class Order implements OriginatorInterface
     }
 }
 
-// Хранитель снимков
+// Snapshot caretaker
 class OrderCaretaker
 {
     private array $mementos = [];
@@ -253,7 +253,7 @@ class OrderCaretaker
         $memento = $this->mementos[$index];
         $this->order->restoreFromMemento($memento);
 
-        // Удаляем все снимки после восстановленного
+        // Remove all snapshots after the restored one
         $this->mementos = \array_slice($this->mementos, 0, $index);
 
         return true;
@@ -290,7 +290,7 @@ class OrderCaretaker
     }
 }
 
-// Расширенный хранитель с ограничениями
+// Extended caretaker with limits
 class LimitedOrderCaretaker extends OrderCaretaker
 {
     private int $maxSnapshots;
@@ -305,12 +305,12 @@ class LimitedOrderCaretaker extends OrderCaretaker
     {
         parent::saveSnapshot($description);
 
-        // Удаляем старые снимки, если превышен лимит
+        // Remove old snapshots when the limit is exceeded
         if ($this->getSnapshotsCount() > $this->maxSnapshots) {
             $snapshots = $this->getSnapshots();
             $this->clearSnapshots();
 
-            // Оставляем только последние снимки
+            // Keep only the latest snapshots
             $recentSnapshots = \array_slice($snapshots, -$this->maxSnapshots);
             foreach ($recentSnapshots as $snapshot) {
                 parent::saveSnapshot($snapshot->getDescription());
@@ -319,7 +319,7 @@ class LimitedOrderCaretaker extends OrderCaretaker
     }
 }
 
-// Менеджер снимков для множественных заказов
+// Snapshot manager for multiple orders
 class OrderSnapshotManager
 {
     private array $caretakers = [];
@@ -374,4 +374,4 @@ class OrderSnapshotManager
     }
 }
 
-// Демонстрационный класс
+// Demo class

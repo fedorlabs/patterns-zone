@@ -64,8 +64,8 @@ class InterpreterTest extends TestCase
     public function testAndHasPriorityOverOr(): void
     {
         $parser = new SearchQueryParser();
-        // Читается как: category = book AND (price < 35) OR (category = merch)
-        // Приоритет AND выше: (book AND price<35) OR merch
+        // Reads as: category = book AND (price < 35) OR (category = merch)
+        // AND has higher precedence: (book AND price<35) OR merch
         $result = $parser->parse('category = book AND price < 35 OR category = merch')->interpret($this->products);
 
         $this->assertSame(['PHP Guide', 'PHP Mug'], array_column($result, 'name'));

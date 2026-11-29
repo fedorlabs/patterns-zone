@@ -9,11 +9,11 @@ use PatternsZone\Creational\Factory\Products\Product;
 /**
  * Decorator Pattern - Product Decorator.
  *
- * Позволяет динамически добавлять новую функциональность к продуктам
- * без изменения их базовой структуры.
+ * Allows dynamically adding new functionality to products
+ * without changing their base structure.
  */
 
-// Базовый декоратор
+// Base decorator
 abstract class ProductDecorator extends Product
 {
     protected Product $product;
@@ -70,7 +70,7 @@ abstract class ProductDecorator extends Product
     }
 }
 
-// Декоратор для скидки
+// Discount decorator
 class DiscountDecorator extends ProductDecorator
 {
     private float $discountPercent;
@@ -90,7 +90,7 @@ class DiscountDecorator extends ProductDecorator
 
     public function getDescription(): string
     {
-        return parent::getDescription() . " [Скидка {$this->discountPercent}%]";
+        return parent::getDescription() . " [Discount {$this->discountPercent}%]";
     }
 
     public function getOriginalPrice(): float
@@ -104,7 +104,7 @@ class DiscountDecorator extends ProductDecorator
     }
 }
 
-// Декоратор для быстрой доставки
+// Fast shipping decorator
 class FastShippingDecorator extends ProductDecorator
 {
     private float $shippingCost;
@@ -117,7 +117,7 @@ class FastShippingDecorator extends ProductDecorator
 
     public function getDescription(): string
     {
-        return parent::getDescription() . " [Быстрая доставка: {$this->shippingCost}€]";
+        return parent::getDescription() . " [Fast shipping: {$this->shippingCost}€]";
     }
 
     public function getShippingCost(): float
@@ -131,7 +131,7 @@ class FastShippingDecorator extends ProductDecorator
     }
 }
 
-// Декоратор для гарантии
+// Warranty decorator
 class WarrantyDecorator extends ProductDecorator
 {
     private int $warrantyMonths;
@@ -144,7 +144,7 @@ class WarrantyDecorator extends ProductDecorator
 
     public function getDescription(): string
     {
-        return parent::getDescription() . " [Гарантия {$this->warrantyMonths} месяцев]";
+        return parent::getDescription() . " [Warranty {$this->warrantyMonths} months]";
     }
 
     public function getWarrantyMonths(): int
@@ -153,17 +153,17 @@ class WarrantyDecorator extends ProductDecorator
     }
 }
 
-// Декоратор для эксклюзивности
+// Exclusive decorator
 class ExclusiveDecorator extends ProductDecorator
 {
     public function getDescription(): string
     {
-        return parent::getDescription() . ' [ЭКСКЛЮЗИВНЫЙ ТОВАР]';
+        return parent::getDescription() . ' [EXCLUSIVE PRODUCT]';
     }
 
     public function getPrice(): float
     {
-        // Эксклюзивные товары стоят на 20% дороже
+        // Exclusive products cost 20% more
         return round(parent::getPrice() * 1.2, 2);
     }
 
@@ -173,7 +173,7 @@ class ExclusiveDecorator extends ProductDecorator
     }
 }
 
-// Декоратор для ограниченного тиража
+// Limited edition decorator
 class LimitedEditionDecorator extends ProductDecorator
 {
     private int $totalQuantity;
@@ -189,7 +189,7 @@ class LimitedEditionDecorator extends ProductDecorator
 
     public function getDescription(): string
     {
-        return parent::getDescription() . " [Ограниченный тираж: {$this->remainingQuantity}/{$this->totalQuantity}]";
+        return parent::getDescription() . " [Limited edition: {$this->remainingQuantity}/{$this->totalQuantity}]";
     }
 
     public function getTotalQuantity(): int
@@ -219,7 +219,7 @@ class LimitedEditionDecorator extends ProductDecorator
     }
 }
 
-// Фабрика для создания декорированных продуктов
+// Factory for decorated products
 class DecoratedProductFactory
 {
     public static function createDiscountedProduct(Product $product, float $discountPercent): DiscountDecorator

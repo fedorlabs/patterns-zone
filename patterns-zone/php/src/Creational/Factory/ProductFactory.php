@@ -12,8 +12,8 @@ use PatternsZone\Creational\Factory\Products\Product;
 /**
  * Factory Pattern - Product Factory.
  *
- * Создает различные типы продуктов без указания их конкретных классов.
- * Полезно для расширения типов продуктов без изменения существующего кода.
+ * Creates various product types without specifying their concrete classes.
+ * Useful for adding product types without changing existing code.
  */
 class ProductFactory
 {

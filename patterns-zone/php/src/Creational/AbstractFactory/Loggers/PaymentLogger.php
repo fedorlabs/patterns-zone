@@ -54,7 +54,7 @@ class StripeLogger extends PaymentLogger
 
     private function sanitizeData(array $data): array
     {
-        // Удаляем чувствительные данные для Stripe
+        // Remove sensitive data for Stripe
         $sanitized = $data;
         unset($sanitized['card_number'], $sanitized['cvv']);
 
@@ -67,7 +67,7 @@ class StripeLogger extends PaymentLogger
 
     private function writeLog(array $logEntry): void
     {
-        // В реальном приложении здесь была бы запись в файл или базу данных
+        // A real application would write to a file or database here
         error_log('Stripe Payment Log: ' . json_encode($logEntry));
     }
 }
@@ -110,7 +110,7 @@ class PayPalLogger extends PaymentLogger
 
     private function sanitizeData(array $data): array
     {
-        // Удаляем чувствительные данные для PayPal
+        // Remove sensitive data for PayPal
         $sanitized = $data;
         unset($sanitized['password']);
 
@@ -124,7 +124,7 @@ class PayPalLogger extends PaymentLogger
 
     private function writeLog(array $logEntry): void
     {
-        // В реальном приложении здесь была бы запись в файл или базу данных
+        // A real application would write to a file or database here
         error_log('PayPal Payment Log: ' . json_encode($logEntry));
     }
 }
@@ -167,7 +167,7 @@ class BankTransferLogger extends PaymentLogger
 
     private function sanitizeData(array $data): array
     {
-        // Удаляем чувствительные данные для банковского перевода
+        // Remove sensitive data for bank transfer
         $sanitized = $data;
 
         if (isset($sanitized['account_number'])) {
@@ -179,7 +179,7 @@ class BankTransferLogger extends PaymentLogger
 
     private function writeLog(array $logEntry): void
     {
-        // В реальном приложении здесь была бы запись в файл или базу данных
+        // A real application would write to a file or database here
         error_log('Bank Transfer Payment Log: ' . json_encode($logEntry));
     }
 }

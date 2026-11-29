@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace PatternsZone\Behavioral\Interpreter;
 
 /**
- * Terminal Expression - сравнение цены.
+ * Terminal Expression - price comparison.
  *
- * Поддерживает операторы <, <=, >, >=, =.
+ * Supports operators <, <=, >, >=, =.
  */
 class PriceExpression implements Expression
 {
@@ -35,7 +35,7 @@ class PriceExpression implements Expression
             '>' => $price > $this->value,
             '>=' => $price >= $this->value,
             '=' => abs($price - $this->value) < PHP_FLOAT_EPSILON,
-            default => throw new \InvalidArgumentException("Неподдерживаемый оператор цены: {$this->operator}"),
+            default => throw new \InvalidArgumentException("Unsupported price operator: {$this->operator}"),
         };
     }
 }

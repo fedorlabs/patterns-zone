@@ -1,97 +1,92 @@
-# 🚀 Быстрый старт - Patterns Zone
+# 🚀 Quick Start — Patterns Zone
 
-## ⚡ Проблема с портами решена!
+## 🎯 Running the project
 
-У вас заняты порты 3306 (MySQL), 80 (HTTP) и 443 (HTTPS). Мы настроили альтернативные порты.
-
-## 🎯 Запуск проекта
-
-### 1. Проверка портов
+### 1. Check ports
 ```bash
 make check-ports
 ```
 
-### 2. Запуск PHP версии
+### 2. Start the PHP version
 ```bash
-# Полная настройка
+# Full setup
 make dev-setup
 
-# Или пошагово
+# Or step by step
 make build
 make up-php
 make install
 ```
 
-### 3. Доступ к сервисам
+### 3. Access the services
 - **PHP Web**: http://localhost:8000
-- **Database**: localhost:3307 (альтернативный порт)
+- **Database**: localhost:3307 (alternative port)
 - **Redis**: localhost:6379
-- **Nginx**: http://localhost:8080 (альтернативный порт)
+- **Nginx**: http://localhost:8080 (alternative port)
 
-## 🔧 Полезные команды
+## 🔧 Useful commands
 
 ```bash
-# Основные
-make help          # Справка
-make up-php        # Запуск PHP
-make down          # Остановка
-make logs          # Логи
-make status        # Статус
+# Basics
+make help          # Help
+make up-php        # Start PHP
+make down          # Stop
+make logs          # Logs
+make status        # Status
 
-# Разработка
-make demo          # Демонстрация
-make test          # Тесты
-make web           # Открыть браузер
-make shell-php     # Войти в контейнер
+# Development
+make demo          # Demo
+make test          # Tests
+make web           # Open browser
+make shell-php     # Enter the container
 
-# Качество кода
-make cs-check      # Проверка стиля
-make cs-fix        # Исправление стиля
+# Code quality
+make cs-check      # Check code style
+make cs-fix        # Fix code style
 ```
 
-## 🐳 Docker команды
+## 🐳 Docker commands
 
 ```bash
-# Прямые Docker команды
+# Direct Docker commands
 docker-compose -f docker-compose.yml -f docker-compose.local.yml up -d
 docker-compose -f docker-compose.yml -f docker-compose.local.yml down
 docker-compose -f docker-compose.yml -f docker-compose.local.yml logs -f
 ```
 
-## 🎯 Что дальше?
+## 🎯 What's next?
 
-1. **Изучите паттерны** - откройте http://localhost:8000
-2. **Запустите демо** - `make demo`
-3. **Изучите код** - все в папке `php/src/`
-4. **Добавьте другие языки** - Python, Java, Node.js, Go, C#
+1. **Explore the patterns** — open http://localhost:8000
+2. **Run the demo** — `make demo`
+3. **Read the code** — everything is in `php/src/`
 
-## 🆘 Решение проблем
+## 🆘 Troubleshooting
 
-### Порт занят?
+### Port already in use?
 ```bash
-# Проверьте какие порты заняты
+# Check which ports are occupied
 make check-ports
 
-# Используйте альтернативные порты
+# Use alternative ports
 export PHP_PORT=9000
 export DB_PORT=3308
 make up-php
 ```
 
-### Проблемы с Docker?
+### Docker issues?
 ```bash
-# Очистите Docker
+# Clean Docker resources
 make clean
 
-# Пересоберите образы
+# Rebuild the images
 make build
 ```
 
-### Нужна помощь?
-- 📖 README.md - полная документация
-- 🐛 Issues - сообщите о проблемах
-- 💬 Discussions - обсуждения
+### Need help?
+- 📖 README.md — full documentation
+- 🐛 Issues — report problems
+- 💬 Discussions — discussions
 
 ---
 
-**🎉 Готово! Теперь вы можете изучать паттерны проектирования!**
+**🎉 Done! You can now explore the design patterns!**

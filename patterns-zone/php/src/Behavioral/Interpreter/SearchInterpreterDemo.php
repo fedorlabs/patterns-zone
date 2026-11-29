@@ -5,10 +5,10 @@ declare(strict_types=1);
 namespace PatternsZone\Behavioral\Interpreter;
 
 /**
- * Демонстрация Interpreter Pattern.
+ * Interpreter Pattern demonstration.
  *
- * Поисковый язык для каталога товаров: строка запроса разбирается
- * в дерево выражений, которое фильтрует список товаров.
+ * A search language for the product catalog: a query string is parsed
+ * into an expression tree that filters the product list.
  */
 class SearchInterpreterDemo
 {
@@ -31,7 +31,7 @@ class SearchInterpreterDemo
         ];
 
         foreach ($queries as $query) {
-            echo "Запрос: {$query}\n";
+            echo "Query: {$query}\n";
             $result = $parser->parse($query)->interpret($products);
 
             foreach ($result as $product) {
@@ -39,7 +39,7 @@ class SearchInterpreterDemo
             }
 
             if ($result === []) {
-                echo "  (ничего не найдено)\n";
+                echo "  (nothing found)\n";
             }
 
             echo "\n";

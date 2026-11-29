@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace PatternsZone\Behavioral\Interpreter;
 
 /**
- * Terminal Expression - точное совпадение категории.
+ * Terminal Expression - exact category match.
  */
 class CategoryExpression implements Expression
 {

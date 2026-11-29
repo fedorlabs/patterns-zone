@@ -9,11 +9,11 @@ use PatternsZone\Creational\Factory\Products\Product;
 /**
  * Iterator Pattern - Product Iterator.
  *
- * Предоставляет способ последовательного доступа к элементам агрегированного объекта
- * без раскрытия его внутреннего представления.
+ * Provides a way to access elements of an aggregate object sequentially
+ * without exposing its internal representation.
  */
 
-// Интерфейс итератора
+// Iterator interface
 /**
  * @extends \Iterator<int, Product|null>
  */
@@ -30,7 +30,7 @@ interface ProductIteratorInterface extends \Iterator
     public function valid(): bool;
 }
 
-// Интерфейс коллекции
+// Collection interface
 interface ProductCollectionInterface
 {
     public function createIterator(): ProductIteratorInterface;
@@ -44,7 +44,7 @@ interface ProductCollectionInterface
     public function count(): int;
 }
 
-// Конкретная коллекция продуктов
+// Concrete product collection
 class ProductCollection implements ProductCollectionInterface
 {
     private array $products = [];
@@ -59,7 +59,7 @@ class ProductCollection implements ProductCollectionInterface
         $this->products = array_filter($this->products, function ($p) use ($product) {
             return $p !== $product;
         });
-        $this->products = array_values($this->products); // Переиндексация
+        $this->products = array_values($this->products); // Reindex
     }
 
     public function getProduct(int $index): ?Product
@@ -83,7 +83,7 @@ class ProductCollection implements ProductCollectionInterface
     }
 }
 
-// Базовый итератор
+// Base iterator
 class ProductIterator implements ProductIteratorInterface
 {
     private ProductCollection $collection;
@@ -121,7 +121,7 @@ class ProductIterator implements ProductIteratorInterface
     }
 }
 
-// Итератор по типу продукта
+// Iterator by product type
 class ProductTypeIterator implements ProductIteratorInterface
 {
     private ProductCollection $collection;
@@ -174,7 +174,7 @@ class ProductTypeIterator implements ProductIteratorInterface
     }
 }
 
-// Итератор по ценовому диапазону
+// Iterator by price range
 class PriceRangeIterator implements ProductIteratorInterface
 {
     private ProductCollection $collection;
@@ -230,7 +230,7 @@ class PriceRangeIterator implements ProductIteratorInterface
     }
 }
 
-// Итератор по наличию на складе
+// Iterator by stock availability
 class InStockIterator implements ProductIteratorInterface
 {
     private ProductCollection $collection;
@@ -280,7 +280,7 @@ class InStockIterator implements ProductIteratorInterface
     }
 }
 
-// Обратный итератор
+// Reverse iterator
 class ReverseProductIterator implements ProductIteratorInterface
 {
     private ProductCollection $collection;
@@ -322,7 +322,7 @@ class ReverseProductIterator implements ProductIteratorInterface
     }
 }
 
-// Итератор с сортировкой по цене
+// Iterator sorted by price
 class SortedByPriceIterator implements ProductIteratorInterface
 {
     private ProductCollection $collection;
@@ -377,7 +377,7 @@ class SortedByPriceIterator implements ProductIteratorInterface
     }
 }
 
-// Фабрика итераторов
+// Iterator factory
 class ProductIteratorFactory
 {
     public static function createIterator(string $type, ProductCollection $collection, mixed ...$args): ProductIteratorInterface
@@ -394,4 +394,4 @@ class ProductIteratorFactory
     }
 }
 
-// Демонстрационный класс
+// Demo class

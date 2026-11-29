@@ -1,12 +1,12 @@
 <?php
 
 /**
- * Пример конфигурационного файла для PHP Design Patterns Demo
- * Скопируйте этот файл в config.php и настройте под свои нужды
+ * Example configuration file for PHP Design Patterns Demo
+ * Copy this file to config.php and adjust to your needs
  */
 
 return [
-    // Настройки приложения
+    // Application settings
     'app' => [
         'name' => 'PHP Design Patterns Demo',
         'env' => 'development',
@@ -15,7 +15,7 @@ return [
         'timezone' => 'Europe/Moscow',
     ],
 
-    // Настройки базы данных
+    // Database settings
     'database' => [
         'host' => 'localhost',
         'name' => 'ecommerce_demo',
@@ -28,7 +28,7 @@ return [
         ],
     ],
 
-    // Настройки email
+    // Email settings
     'mail' => [
         'driver' => 'smtp',
         'host' => 'smtp.gmail.com',
@@ -42,28 +42,28 @@ return [
         ],
     ],
 
-    // Настройки кэширования
+    // Cache settings
     'cache' => [
         'driver' => 'file',
         'prefix' => 'patterns_demo',
-        'ttl' => 3600, // 1 час
+        'ttl' => 3600, // 1 hour
     ],
 
-    // Настройки логирования
+    // Logging settings
     'logging' => [
         'level' => 'debug',
         'channel' => 'stack',
         'path' => __DIR__ . '/../storage/logs/app.log',
     ],
 
-    // Настройки сессий
+    // Session settings
     'session' => [
         'driver' => 'file',
-        'lifetime' => 120, // 2 часа
+        'lifetime' => 120, // 2 hours
         'path' => __DIR__ . '/../storage/sessions',
     ],
 
-    // Настройки платежных систем
+    // Payment system settings
     'payments' => [
         'stripe' => [
             'public_key' => '',
@@ -73,7 +73,7 @@ return [
         'paypal' => [
             'client_id' => '',
             'client_secret' => '',
-            'mode' => 'sandbox', // sandbox или live
+            'mode' => 'sandbox', // sandbox or live
         ],
         'bank_transfer' => [
             'enabled' => true,
@@ -81,7 +81,7 @@ return [
         ],
     ],
 
-    // Настройки внешних сервисов
+    // External services settings
     'services' => [
         'sendgrid' => [
             'api_key' => '',
@@ -94,9 +94,9 @@ return [
         ],
     ],
 
-    // Настройки безопасности
+    // Security settings
     'security' => [
-        'encryption_key' => '', // Сгенерируйте случайный ключ
+        'encryption_key' => '', // Generate a random key
         'csrf_protection' => true,
         'rate_limiting' => [
             'enabled' => true,
@@ -105,12 +105,12 @@ return [
         ],
     ],
 
-    // Настройки демонстрации
+    // Demo settings
     'demo' => [
         'enabled' => true,
         'sample_data' => true,
         'auto_cleanup' => true,
-        'cleanup_interval' => 3600, // 1 час
+        'cleanup_interval' => 3600, // 1 hour
     ],
 ];
 

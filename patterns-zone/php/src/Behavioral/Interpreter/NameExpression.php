@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace PatternsZone\Behavioral\Interpreter;
 
 /**
- * Terminal Expression - поиск подстроки в названии товара.
+ * Terminal Expression - substring search in product names.
  */
 class NameExpression implements Expression
 {

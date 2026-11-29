@@ -7,11 +7,11 @@ namespace PatternsZone\Behavioral\Strategy;
 /**
  * Strategy Pattern - Pricing Strategy.
  *
- * Позволяет выбирать алгоритм расчета цены во время выполнения программы.
- * Полезно для различных стратегий ценообразования в интернет-магазине.
+ * Allows choosing a price calculation algorithm at runtime.
+ * Useful for various pricing strategies in an online store.
  */
 
-// Интерфейс стратегии ценообразования
+// Pricing strategy interface
 interface PricingStrategy
 {
     public function calculatePrice(float $basePrice, array $context = []): float;
@@ -19,7 +19,7 @@ interface PricingStrategy
     public function getStrategyName(): string;
 }
 
-// Стратегия обычного ценообразования
+// Regular pricing strategy
 class RegularPricingStrategy implements PricingStrategy
 {
     public function calculatePrice(float $basePrice, array $context = []): float
@@ -33,7 +33,7 @@ class RegularPricingStrategy implements PricingStrategy
     }
 }
 
-// Стратегия скидки для постоянных клиентов
+// Loyalty discount strategy
 class LoyaltyDiscountStrategy implements PricingStrategy
 {
     private float $discountPercent;
@@ -56,7 +56,7 @@ class LoyaltyDiscountStrategy implements PricingStrategy
     }
 }
 
-// Стратегия оптовых скидок
+// Bulk discount strategy
 class BulkDiscountStrategy implements PricingStrategy
 {
     private array $tiers;
@@ -64,9 +64,9 @@ class BulkDiscountStrategy implements PricingStrategy
     public function __construct()
     {
         $this->tiers = [
-            10 => 5,   // 5% скидка при покупке от 10 штук
-            50 => 10,  // 10% скидка при покупке от 50 штук
-            100 => 15,  // 15% скидка при покупке от 100 штук
+            10 => 5,   // 5% discount when buying 10+ items
+            50 => 10,  // 10% discount when buying 50+ items
+            100 => 15,  // 15% discount when buying 100+ items
         ];
     }
 
@@ -92,7 +92,7 @@ class BulkDiscountStrategy implements PricingStrategy
     }
 }
 
-// Стратегия сезонных скидок
+// Seasonal discount strategy
 class SeasonalPricingStrategy implements PricingStrategy
 {
     private array $seasonalMultipliers;
@@ -101,9 +101,9 @@ class SeasonalPricingStrategy implements PricingStrategy
     {
         $this->seasonalMultipliers = [
             'spring' => 1.0,
-            'summer' => 1.1,  // +10% летом
-            'autumn' => 0.9,  // -10% осенью
-            'winter' => 1.2,   // +20% зимой
+            'summer' => 1.1,  // +10% in summer
+            'autumn' => 0.9,  // -10% in autumn
+            'winter' => 1.2,   // +20% in winter
         ];
     }
 
@@ -133,22 +133,22 @@ class SeasonalPricingStrategy implements PricingStrategy
     }
 }
 
-// Стратегия динамического ценообразования
+// Dynamic pricing strategy
 class DynamicPricingStrategy implements PricingStrategy
 {
     public function calculatePrice(float $basePrice, array $context = []): float
     {
-        $demand = $context['demand'] ?? 0.5; // 0.0 - низкий спрос, 1.0 - высокий спрос
+        $demand = $context['demand'] ?? 0.5; // 0.0 - low demand, 1.0 - high demand
         $competitorPrice = $context['competitor_price'] ?? $basePrice;
         $inventory = $context['inventory'] ?? 100;
 
-        // Увеличиваем цену при высоком спросе
-        $demandMultiplier = 1 + ($demand - 0.5) * 0.4; // ±20% в зависимости от спроса
+        // Raise the price when demand is high
+        $demandMultiplier = 1 + ($demand - 0.5) * 0.4; // ±20% depending on demand
 
-        // Учитываем цену конкурентов
+        // Factor in competitor pricing
         $competitorMultiplier = $competitorPrice / $basePrice;
 
-        // Увеличиваем цену при низких остатках
+        // Raise the price when stock is low
         $inventoryMultiplier = $inventory < 10 ? 1.1 : 1.0;
 
         return $basePrice * $demandMultiplier * $competitorMultiplier * $inventoryMultiplier;
@@ -160,7 +160,7 @@ class DynamicPricingStrategy implements PricingStrategy
     }
 }
 
-// Стратегия для VIP клиентов
+// VIP customer strategy
 class VIPPricingStrategy implements PricingStrategy
 {
     private float $discountPercent;
@@ -183,7 +183,7 @@ class VIPPricingStrategy implements PricingStrategy
     }
 }
 
-// Контекст - класс, который использует стратегию
+// Context - the class that uses the strategy
 class PricingContext
 {
     private PricingStrategy $strategy;
@@ -209,7 +209,7 @@ class PricingContext
     }
 }
 
-// Фабрика для создания стратегий
+// Factory for creating strategies
 class PricingStrategyFactory
 {
     public static function createStrategy(string $type, array $params = []): PricingStrategy
@@ -231,4 +231,4 @@ class PricingStrategyFactory
     }
 }
 
-// Демонстрационный класс для тестирования стратегий
+// Demo class for testing strategies

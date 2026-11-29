@@ -23,7 +23,7 @@ class StripeGateway extends PaymentGateway
 {
     public function processPayment(float $amount, array $details): PaymentResult
     {
-        // Симуляция обработки платежа через Stripe
+        // Simulated Stripe payment processing
         $transactionId = 'stripe_' . uniqid('', true);
 
         return new PaymentResult(

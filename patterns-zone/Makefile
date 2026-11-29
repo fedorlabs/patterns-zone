@@ -1,140 +1,140 @@
-# Makefile для Patterns Zone - Multi-Language Design Patterns Demo
+# Makefile for Patterns Zone - Design Patterns Demo
 
 .PHONY: help build up down restart logs clean test demo web
 
-# Цвета для вывода
+# Output colors
 RED=\033[0;31m
 GREEN=\033[0;32m
 YELLOW=\033[1;33m
 BLUE=\033[0;34m
 NC=\033[0m # No Color
 
-help: ## Показать справку
+help: ## Show help
 	@echo "$(BLUE)Patterns Zone - Multi-Language Design Patterns Demo$(NC)"
 	@echo ""
-	@echo "$(GREEN)Доступные команды:$(NC)"
+	@echo "$(GREEN)Available commands:$(NC)"
 	@awk 'BEGIN {FS = ":.*?## "} /^[a-zA-Z_-]+:.*?## / {printf "  $(YELLOW)%-15s$(NC) %s\n", $$1, $$2}' $(MAKEFILE_LIST)
 
-check-ports: ## Проверить занятые порты
-	@echo "$(BLUE)Проверка портов...$(NC)"
+check-ports: ## Check occupied ports
+	@echo "$(BLUE)Checking ports...$(NC)"
 	@./scripts/check-ports.sh
 
-build: ## Собрать все Docker образы
-	@echo "$(BLUE)Сборка Docker образов...$(NC)"
+build: ## Build all Docker images
+	@echo "$(BLUE)Building Docker images...$(NC)"
 	docker-compose build
 
-up: ## Запустить все сервисы
-	@echo "$(GREEN)Запуск сервисов...$(NC)"
+up: ## Start all services
+	@echo "$(GREEN)Starting services...$(NC)"
 	docker-compose -f docker-compose.yml -f docker-compose.local.yml up -d
-	@echo "$(GREEN)Сервисы запущены!$(NC)"
+	@echo "$(GREEN)Services are running!$(NC)"
 	@echo "$(YELLOW)PHP: http://localhost:8000$(NC)"
 	@echo "$(YELLOW)Database: localhost:3307$(NC)"
 	@echo "$(YELLOW)Redis: localhost:6379$(NC)"
 	@echo "$(YELLOW)Nginx: http://localhost:8080$(NC)"
 
-up-php: ## Запустить только PHP сервис
-	@echo "$(BLUE)Запуск PHP сервиса...$(NC)"
+up-php: ## Start only the PHP service
+	@echo "$(BLUE)Starting PHP service...$(NC)"
 	docker-compose -f docker-compose.yml -f docker-compose.local.yml up -d php database redis
 
-up-python: ## Запустить Python сервис (будущее)
-	@echo "$(BLUE)Запуск Python сервиса...$(NC)"
+up-python: ## Start Python service (future)
+	@echo "$(BLUE)Starting Python service...$(NC)"
 	docker-compose --profile python up -d python database redis
 
-up-java: ## Запустить Java сервис (будущее)
-	@echo "$(BLUE)Запуск Java сервиса...$(NC)"
+up-java: ## Start Java service (future)
+	@echo "$(BLUE)Starting Java service...$(NC)"
 	docker-compose --profile java up -d java database redis
 
-up-node: ## Запустить Node.js сервис (будущее)
-	@echo "$(BLUE)Запуск Node.js сервиса...$(NC)"
+up-node: ## Start Node.js service (future)
+	@echo "$(BLUE)Starting Node.js service...$(NC)"
 	docker-compose --profile node up -d node database redis
 
-up-go: ## Запустить Go сервис (будущее)
-	@echo "$(BLUE)Запуск Go сервиса...$(NC)"
+up-go: ## Start Go service (future)
+	@echo "$(BLUE)Starting Go service...$(NC)"
 	docker-compose --profile go up -d go database redis
 
-up-csharp: ## Запустить C# сервис (будущее)
-	@echo "$(BLUE)Запуск C# сервиса...$(NC)"
+up-csharp: ## Start C# service (future)
+	@echo "$(BLUE)Starting C# service...$(NC)"
 	docker-compose --profile csharp up -d csharp database redis
 
-down: ## Остановить все сервисы
-	@echo "$(RED)Остановка сервисов...$(NC)"
+down: ## Stop all services
+	@echo "$(RED)Stopping services...$(NC)"
 	docker-compose -f docker-compose.yml -f docker-compose.local.yml down
 
-restart: ## Перезапустить сервисы
-	@echo "$(YELLOW)Перезапуск сервисов...$(NC)"
+restart: ## Restart services
+	@echo "$(YELLOW)Restarting services...$(NC)"
 	docker-compose -f docker-compose.yml -f docker-compose.local.yml restart
 
-logs: ## Показать логи всех сервисов
+logs: ## Show logs of all services
 	docker-compose -f docker-compose.yml -f docker-compose.local.yml logs -f
 
-logs-php: ## Показать логи PHP сервиса
+logs-php: ## Show PHP service logs
 	docker-compose -f docker-compose.yml -f docker-compose.local.yml logs -f php
 
-logs-db: ## Показать логи базы данных
+logs-db: ## Show database logs
 	docker-compose -f docker-compose.yml -f docker-compose.local.yml logs -f database
 
-clean: ## Очистить Docker ресурсы
-	@echo "$(RED)Очистка Docker ресурсов...$(NC)"
+clean: ## Clean Docker resources
+	@echo "$(RED)Cleaning Docker resources...$(NC)"
 	docker-compose -f docker-compose.yml -f docker-compose.local.yml down -v
 	docker system prune -f
 	docker volume prune -f
 
-test: ## Запустить тесты
-	@echo "$(BLUE)Запуск тестов...$(NC)"
+test: ## Run tests
+	@echo "$(BLUE)Running tests...$(NC)"
 	docker-compose -f docker-compose.yml -f docker-compose.local.yml exec php composer test
 
-demo: ## Запустить демонстрацию
-	@echo "$(BLUE)Запуск демонстрации...$(NC)"
+demo: ## Run the demo
+	@echo "$(BLUE)Running demo...$(NC)"
 	docker-compose -f docker-compose.yml -f docker-compose.local.yml exec php composer demo
 
-web: ## Открыть веб-интерфейс
-	@echo "$(GREEN)Веб-интерфейс доступен по адресу: http://localhost:8000$(NC)"
-	@echo "$(YELLOW)Нажмите Ctrl+C для выхода$(NC)"
-	@open http://localhost:8000 || echo "Откройте http://localhost:8000 в браузере"
+web: ## Open the web interface
+	@echo "$(GREEN)Web interface available at: http://localhost:8000$(NC)"
+	@echo "$(YELLOW)Press Ctrl+C to exit$(NC)"
+	@open http://localhost:8000 || echo "Open http://localhost:8000 in your browser"
 
-install: ## Установить зависимости
-	@echo "$(BLUE)Установка зависимостей...$(NC)"
+install: ## Install dependencies
+	@echo "$(BLUE)Installing dependencies...$(NC)"
 	docker-compose -f docker-compose.yml -f docker-compose.local.yml exec php composer install
 
-cs-fix: ## Исправить код стиль
-	@echo "$(BLUE)Исправление стиля кода...$(NC)"
+cs-fix: ## Fix code style
+	@echo "$(BLUE)Fixing code style...$(NC)"
 	docker-compose -f docker-compose.yml -f docker-compose.local.yml exec php composer cs-fix
 
-cs-check: ## Проверить стиль кода
-	@echo "$(BLUE)Проверка стиля кода...$(NC)"
+cs-check: ## Check code style
+	@echo "$(BLUE)Checking code style...$(NC)"
 	docker-compose -f docker-compose.yml -f docker-compose.local.yml exec php composer cs-check
 
-shell-php: ## Войти в контейнер PHP
+shell-php: ## Enter the PHP container
 	docker-compose -f docker-compose.yml -f docker-compose.local.yml exec php bash
 
-shell-db: ## Войти в контейнер базы данных
+shell-db: ## Enter the database container
 	docker-compose -f docker-compose.yml -f docker-compose.local.yml exec database mysql -u patterns -ppatterns123 patterns_zone
 
-status: ## Показать статус сервисов
-	@echo "$(BLUE)Статус сервисов:$(NC)"
+status: ## Show services status
+	@echo "$(BLUE)Services status:$(NC)"
 	docker-compose -f docker-compose.yml -f docker-compose.local.yml ps
 
-# Команды для разработки
-dev-setup: build up install ## Полная настройка для разработки
-	@echo "$(GREEN)Настройка завершена!$(NC)"
-	@echo "$(YELLOW)Доступные URL:$(NC)"
+# Development commands
+dev-setup: build up install ## Full development setup
+	@echo "$(GREEN)Setup complete!$(NC)"
+	@echo "$(YELLOW)Available URLs:$(NC)"
 	@echo "  PHP: http://localhost:8000"
 	@echo "  Database: localhost:3307"
 	@echo "  Redis: localhost:6379"
 	@echo "  Nginx: http://localhost:8080"
 
-# Команды для будущих языков
-setup-python: ## Настройка Python (будущее)
-	@echo "$(YELLOW)Python поддержка будет добавлена в будущем$(NC)"
+# Commands for future languages
+setup-python: ## Python setup (future)
+	@echo "$(YELLOW)Python support will be added in the future$(NC)"
 
-setup-java: ## Настройка Java (будущее)
-	@echo "$(YELLOW)Java поддержка будет добавлена в будущем$(NC)"
+setup-java: ## Java setup (future)
+	@echo "$(YELLOW)Java support will be added in the future$(NC)"
 
-setup-node: ## Настройка Node.js (будущее)
-	@echo "$(YELLOW)Node.js поддержка будет добавлена в будущем$(NC)"
+setup-node: ## Node.js setup (future)
+	@echo "$(YELLOW)Node.js support will be added in the future$(NC)"
 
-setup-go: ## Настройка Go (будущее)
-	@echo "$(YELLOW)Go поддержка будет добавлена в будущем$(NC)"
+setup-go: ## Go setup (future)
+	@echo "$(YELLOW)Go support will be added in the future$(NC)"
 
-setup-csharp: ## Настройка C# (будущее)
-	@echo "$(YELLOW)C# поддержка будет добавлена в будущем$(NC)"
+setup-csharp: ## C# setup (future)
+	@echo "$(YELLOW)C# support will be added in the future$(NC)"

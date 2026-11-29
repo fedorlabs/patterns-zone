@@ -20,8 +20,8 @@ use PatternsZone\Creational\AbstractFactory\Validators\StripeValidator;
 /**
  * Abstract Factory Pattern - Payment Gateway Factory.
  *
- * Создает семейства связанных объектов для различных платежных систем.
- * Каждая фабрика создает полный набор объектов для конкретной платежной системы.
+ * Creates families of related objects for different payment systems.
+ * Each factory creates a complete set of objects for a specific payment system.
  */
 abstract class PaymentGatewayFactory
 {

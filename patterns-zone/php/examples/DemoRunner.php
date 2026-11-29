@@ -34,13 +34,13 @@ use PatternsZone\Structural\Flyweight\ProductCatalog;
 use PatternsZone\Structural\Proxy\LoggingProductProxy;
 
 /**
- * Главный класс для демонстрации всех паттернов проектирования.
+ * Main class demonstrating all design patterns.
  */
 class DemoRunner
 {
     public function runAllDemos(): void
     {
-        echo "🚀 ДЕМОНСТРАЦИЯ ВСЕХ ПАТТЕРНОВ ПРОЕКТИРОВАНИЯ В PHP\n";
+        echo "🚀 DEMONSTRATION OF ALL DESIGN PATTERNS IN PHP\n";
         echo '=' . str_repeat('=', 60) . "\n\n";
 
         $this->runCreationalPatterns();
@@ -51,7 +51,7 @@ class DemoRunner
 
     private function runCreationalPatterns(): void
     {
-        echo "📦 CREATIONAL PATTERNS (Порождающие паттерны)\n";
+        echo "📦 CREATIONAL PATTERNS\n";
         echo str_repeat('-', 50) . "\n\n";
 
         $this->demonstrateSingleton();
@@ -65,7 +65,7 @@ class DemoRunner
 
     private function runStructuralPatterns(): void
     {
-        echo "🏗️  STRUCTURAL PATTERNS (Структурные паттерны)\n";
+        echo "🏗️  STRUCTURAL PATTERNS\n";
         echo str_repeat('-', 50) . "\n\n";
 
         $this->demonstrateAdapter();
@@ -81,7 +81,7 @@ class DemoRunner
 
     private function runBehavioralPatterns(): void
     {
-        echo "🎭 BEHAVIORAL PATTERNS (Поведенческие паттерны)\n";
+        echo "🎭 BEHAVIORAL PATTERNS\n";
         echo str_repeat('-', 50) . "\n\n";
 
         $this->demonstrateObserver();
@@ -102,13 +102,13 @@ class DemoRunner
     private function demonstrateSingleton(): void
     {
         echo "1️⃣  SINGLETON PATTERN\n";
-        echo "Обеспечивает единственный экземпляр класса\n\n";
+        echo "Ensures a single instance of a class\n\n";
 
         $db1 = DatabaseConnection::getInstance();
         $db2 = DatabaseConnection::getInstance();
 
-        echo "Создаем два подключения к БД:\n";
-        echo 'db1 === db2: ' . ($db1 === $db2 ? 'true' : 'false') . " (один и тот же объект)\n";
+        echo "Creating two database connections:\n";
+        echo 'db1 === db2: ' . ($db1 === $db2 ? 'true' : 'false') . " (same object)\n";
         echo 'ID db1: ' . spl_object_id($db1) . "\n";
         echo 'ID db2: ' . spl_object_id($db2) . "\n\n";
     }
@@ -116,7 +116,7 @@ class DemoRunner
     private function demonstrateFactory(): void
     {
         echo "2️⃣  FACTORY PATTERN\n";
-        echo "Создает объекты без указания их конкретных классов\n\n";
+        echo "Creates objects without specifying their concrete classes\n\n";
 
         $book = ProductFactory::createProduct('book', [
             'name' => 'PHP Design Patterns',
@@ -136,7 +136,7 @@ class DemoRunner
             'warranty' => 24,
         ]);
 
-        echo "Созданные продукты:\n";
+        echo "Created products:\n";
         echo "- {$book->getName()} ({$book->getType()}) - {$book->getPrice()}€\n";
         echo "- {$laptop->getName()} ({$laptop->getType()}) - {$laptop->getPrice()}€\n\n";
     }
@@ -144,7 +144,7 @@ class DemoRunner
     private function demonstrateBuilder(): void
     {
         echo "3️⃣  BUILDER PATTERN\n";
-        echo "Пошаговое создание сложных объектов\n\n";
+        echo "Step-by-step construction of complex objects\n\n";
 
         $order = (new OrderBuilder())
             ->setCustomer('John Doe', 'john@example.com', '+1234567890')
@@ -161,17 +161,17 @@ class DemoRunner
             ->setShippingMethod('express', 15.99)
             ->build();
 
-        echo "Создан заказ:\n";
+        echo "Created order:\n";
         echo "- ID: {$order->getId()}\n";
-        echo "- Клиент: {$order->getCustomer()['name']}\n";
-        echo '- Товаров: ' . count($order->getProducts()) . "\n";
-        echo "- Итого: {$order->getTotal()}€\n\n";
+        echo "- Customer: {$order->getCustomer()['name']}\n";
+        echo '- Products: ' . count($order->getProducts()) . "\n";
+        echo "- Total: {$order->getTotal()}€\n\n";
     }
 
     private function demonstratePrototype(): void
     {
         echo "4️⃣  PROTOTYPE PATTERN\n";
-        echo "Создание объектов путем клонирования\n\n";
+        echo "Creating objects by cloning\n\n";
 
         $originalProfile = new UserProfile('admin', 'admin@example.com');
         $originalProfile->setPreferences(['theme' => 'dark', 'language' => 'en']);
@@ -181,16 +181,16 @@ class DemoRunner
         $clonedProfile->updateUsername('user1');
         $clonedProfile->updateEmail('user1@example.com');
 
-        echo "Оригинальный профиль: {$originalProfile->getUsername()}\n";
-        echo "Клонированный профиль: {$clonedProfile->getUsername()}\n";
-        echo "ID оригинального: {$originalProfile->getId()}\n";
-        echo "ID клонированного: {$clonedProfile->getId()}\n\n";
+        echo "Original profile: {$originalProfile->getUsername()}\n";
+        echo "Cloned profile: {$clonedProfile->getUsername()}\n";
+        echo "Original ID: {$originalProfile->getId()}\n";
+        echo "Cloned ID: {$clonedProfile->getId()}\n\n";
     }
 
     private function demonstrateAbstractFactory(): void
     {
         echo "5️⃣  ABSTRACT FACTORY PATTERN\n";
-        echo "Создание семейств связанных объектов\n\n";
+        echo "Creating families of related objects\n\n";
 
         $stripeFactory = PaymentGatewayFactory::createFactory('stripe');
         $stripeGateway = $stripeFactory->createGateway();
@@ -199,7 +199,7 @@ class DemoRunner
 
         $result = $stripeGateway->processPayment(99.99, ['card_number' => '4111111111111111']);
 
-        echo "Stripe платеж:\n";
+        echo "Stripe payment:\n";
         echo "- Gateway: {$stripeGateway->getGatewayName()}\n";
         echo "- Transaction ID: {$result->getTransactionId()}\n";
         echo '- Success: ' . ($result->isSuccess() ? 'Yes' : 'No') . "\n";
@@ -209,15 +209,15 @@ class DemoRunner
     private function demonstrateAdapter(): void
     {
         echo "1️⃣  ADAPTER PATTERN\n";
-        echo "Адаптация интерфейсов для совместной работы\n\n";
+        echo "Adapting interfaces to work together\n\n";
 
         $sendGridAdapter = EmailServiceFactory::createAdapter('sendgrid');
         $mailgunAdapter = EmailServiceFactory::createAdapter('mailgun');
 
-        echo "Отправка email через SendGrid:\n";
+        echo "Sending email via SendGrid:\n";
         $sendGridAdapter->sendEmail('user@example.com', 'Test Subject', 'Test message');
 
-        echo "Отправка email через Mailgun:\n";
+        echo "Sending email via Mailgun:\n";
         $mailgunAdapter->sendEmail('user@example.com', 'Test Subject', 'Test message');
         echo "\n";
     }
@@ -225,7 +225,7 @@ class DemoRunner
     private function demonstrateBridge(): void
     {
         echo "2️⃣  BRIDGE PATTERN\n";
-        echo "Разделение абстракции и реализации\n\n";
+        echo "Separating abstraction from implementation\n\n";
 
         $emailChannel = NotificationFactory::createChannel('email');
         $smsChannel = NotificationFactory::createChannel('sms');
@@ -241,17 +241,17 @@ class DemoRunner
     private function demonstrateComposite(): void
     {
         echo "3️⃣  COMPOSITE PATTERN\n";
-        echo "Композиция объектов в древовидные структуры\n\n";
+        echo "Composing objects into tree structures\n\n";
 
         $mainMenu = MenuFactory::createMainMenu();
-        echo "Сгенерированное меню:\n";
+        echo "Generated menu:\n";
         echo $mainMenu->render() . "\n";
     }
 
     private function demonstrateDecorator(): void
     {
         echo "4️⃣  DECORATOR PATTERN\n";
-        echo "Динамическое добавление функциональности\n\n";
+        echo "Adding functionality dynamically\n\n";
 
         $baseProduct = ProductFactory::createProduct('electronics', [
             'name' => 'iPhone',
@@ -265,19 +265,19 @@ class DemoRunner
         $discountedProduct = DecoratedProductFactory::createDiscountedProduct($baseProduct, 15);
         $fastShippingProduct = DecoratedProductFactory::createFastShippingProduct($discountedProduct, 9.99);
 
-        echo "Базовый продукт: {$baseProduct->getName()} - {$baseProduct->getPrice()}€\n";
-        echo "Со скидкой: {$discountedProduct->getName()} - {$discountedProduct->getPrice()}€\n";
-        echo "С быстрой доставкой: {$fastShippingProduct->getDescription()}\n\n";
+        echo "Base product: {$baseProduct->getName()} - {$baseProduct->getPrice()}€\n";
+        echo "With discount: {$discountedProduct->getName()} - {$discountedProduct->getPrice()}€\n";
+        echo "With fast shipping: {$fastShippingProduct->getDescription()}\n\n";
     }
 
     private function demonstrateFacade(): void
     {
         echo "5️⃣  FACADE PATTERN\n";
-        echo "Упрощенный интерфейс для сложной подсистемы\n\n";
+        echo "Simplified interface to a complex subsystem\n\n";
 
         $facade = new ECommerceFacade();
 
-        // Добавляем товары в корзину
+        // Add products to the cart
         $facade->addToCart('book', [
             'name' => 'PHP Guide',
             'price' => 29.99,
@@ -291,17 +291,17 @@ class DemoRunner
         ], 1);
 
         $cart = $facade->getCart();
-        echo "Корзина содержит {$cart['item_count']} позиций на сумму {$cart['total']}€\n\n";
+        echo "Cart contains {$cart['item_count']} items, total {$cart['total']}€\n\n";
     }
 
     private function demonstrateFlyweight(): void
     {
         echo "6️⃣  FLYWEIGHT PATTERN\n";
-        echo "Экономия памяти через разделение общих данных\n\n";
+        echo "Saving memory by sharing common data\n\n";
 
         $catalog = new ProductCatalog();
 
-        // Добавляем много товаров с похожими характеристиками
+        // Add many products with similar attributes
         for ($i = 1; $i <= 5; $i++) {
             $catalog->addProduct(
                 "T-Shirt {$i}",
@@ -317,30 +317,30 @@ class DemoRunner
             );
         }
 
-        echo 'Создано товаров: ' . count($catalog->getAllProducts()) . "\n";
-        echo 'Использовано Flyweight объектов: ' . $catalog->getFlyweightCount() . "\n\n";
+        echo 'Products created: ' . count($catalog->getAllProducts()) . "\n";
+        echo 'Flyweight objects used: ' . $catalog->getFlyweightCount() . "\n\n";
     }
 
     private function demonstrateProxy(): void
     {
         echo "7️⃣  PROXY PATTERN\n";
-        echo "Контроль доступа к объектам\n\n";
+        echo "Controlling access to objects\n\n";
 
         $proxy = new LoggingProductProxy('BOOK001');
 
-        echo "Получаем информацию о продукте:\n";
-        echo "Название: {$proxy->getName()}\n";
-        echo "Цена: {$proxy->getPrice()}€\n";
-        echo "Описание: {$proxy->getDescription()}\n";
+        echo "Getting product information:\n";
+        echo "Name: {$proxy->getName()}\n";
+        echo "Price: {$proxy->getPrice()}€\n";
+        echo "Description: {$proxy->getDescription()}\n";
 
         $log = $proxy->getAccessLog();
-        echo 'Количество обращений: ' . count($log) . "\n\n";
+        echo 'Number of accesses: ' . count($log) . "\n\n";
     }
 
     private function demonstrateObserver(): void
     {
         echo "1️⃣  OBSERVER PATTERN\n";
-        echo "Уведомления об изменениях состояния\n\n";
+        echo "Notifications about state changes\n\n";
 
         $order = new Order('ORD-001');
 
@@ -358,7 +358,7 @@ class DemoRunner
     private function demonstrateStrategy(): void
     {
         echo "2️⃣  STRATEGY PATTERN\n";
-        echo "Выбор алгоритма во время выполнения\n\n";
+        echo "Selecting an algorithm at runtime\n\n";
 
         $pricingDemo = new PricingDemo();
         $pricingDemo->demonstratePricing(100.0);
@@ -368,7 +368,7 @@ class DemoRunner
     private function demonstrateCommand(): void
     {
         echo "3️⃣  COMMAND PATTERN\n";
-        echo "Инкапсуляция запросов как объектов\n\n";
+        echo "Encapsulating requests as objects\n\n";
 
         $orderSystem = new OrderSystem();
         $invoker = new OrderInvoker();
@@ -384,22 +384,22 @@ class DemoRunner
     private function demonstrateState(): void
     {
         echo "4️⃣  STATE PATTERN\n";
-        echo "Изменение поведения в зависимости от состояния\n\n";
+        echo "Changing behavior depending on state\n\n";
 
         $orderManager = new OrderManager();
         $order = $orderManager->createOrder('John Doe', 99.99);
 
-        echo "Начальное состояние: {$order->getStateName()}\n";
+        echo "Initial state: {$order->getStateName()}\n";
         $order->processOrder();
-        echo "После обработки: {$order->getStateName()}\n";
+        echo "After processing: {$order->getStateName()}\n";
         $order->shipOrder();
-        echo "После отправки: {$order->getStateName()}\n\n";
+        echo "After shipping: {$order->getStateName()}\n\n";
     }
 
     private function demonstrateTemplateMethod(): void
     {
         echo "5️⃣  TEMPLATE METHOD PATTERN\n";
-        echo "Определение скелета алгоритма\n\n";
+        echo "Defining the skeleton of an algorithm\n\n";
 
         $reportDemo = new ReportDemo();
         $reportDemo->demonstrateReports();
@@ -409,7 +409,7 @@ class DemoRunner
     private function demonstrateChainOfResponsibility(): void
     {
         echo "6️⃣  CHAIN OF RESPONSIBILITY PATTERN\n";
-        echo "Передача запросов по цепочке обработчиков\n\n";
+        echo "Passing requests along a chain of handlers\n\n";
 
         $validationDemo = new ValidationDemo();
         $validationDemo->demonstrateValidation();
@@ -419,7 +419,7 @@ class DemoRunner
     private function demonstrateIterator(): void
     {
         echo "7️⃣  ITERATOR PATTERN\n";
-        echo "Последовательный доступ к элементам коллекции\n\n";
+        echo "Sequential access to collection elements\n\n";
 
         $iteratorDemo = new ProductIteratorDemo();
         $iteratorDemo->demonstrateIterators();
@@ -429,7 +429,7 @@ class DemoRunner
     private function demonstrateMediator(): void
     {
         echo "8️⃣  MEDIATOR PATTERN\n";
-        echo "Централизованное взаимодействие объектов\n\n";
+        echo "Centralized object interaction\n\n";
 
         $chatDemo = new ChatDemo();
         $chatDemo->demonstrateChat();
@@ -439,7 +439,7 @@ class DemoRunner
     private function demonstrateMemento(): void
     {
         echo "9️⃣  MEMENTO PATTERN\n";
-        echo "Сохранение и восстановление состояния\n\n";
+        echo "Saving and restoring state\n\n";
 
         $mementoDemo = new OrderMementoDemo();
         $mementoDemo->demonstrateMemento();
@@ -449,7 +449,7 @@ class DemoRunner
     private function demonstrateVisitor(): void
     {
         echo "🔟 VISITOR PATTERN\n";
-        echo "Добавление операций без изменения классов\n\n";
+        echo "Adding operations without changing classes\n\n";
 
         $visitorDemo = new VisitorDemo();
         $visitorDemo->demonstrateVisitor();
@@ -459,7 +459,7 @@ class DemoRunner
     private function demonstrateInterpreter(): void
     {
         echo "1️⃣1️⃣  INTERPRETER PATTERN\n";
-        echo "Интерпретация поискового языка для каталога\n\n";
+        echo "Interpreting a search language for the catalog\n\n";
 
         $interpreterDemo = new SearchInterpreterDemo();
         $interpreterDemo->demonstrateInterpreter();
@@ -468,18 +468,18 @@ class DemoRunner
 
     private function runIntegratedExample(): void
     {
-        echo "🎯 ИНТЕГРИРОВАННЫЙ ПРИМЕР: ИНТЕРНЕТ-МАГАЗИН\n";
+        echo "🎯 INTEGRATED EXAMPLE: ONLINE STORE\n";
         echo str_repeat('-', 50) . "\n\n";
 
-        echo "Демонстрируем работу всех паттернов в контексте интернет-магазина:\n\n";
+        echo "Demonstrating all patterns working together in an e-commerce context:\n\n";
 
-        // 1. Singleton - подключение к БД
-        echo "1. Подключение к базе данных (Singleton)\n";
+        // 1. Singleton - database connection
+        echo "1. Database connection (Singleton)\n";
         $db = DatabaseConnection::getInstance();
-        echo "   ✓ Единственное подключение к БД создано\n\n";
+        echo "   ✓ Single database connection created\n\n";
 
-        // 2. Factory - создание продуктов
-        echo "2. Создание продуктов (Factory)\n";
+        // 2. Factory - creating products
+        echo "2. Creating products (Factory)\n";
         $product = ProductFactory::createProduct('book', [
             'name' => 'PHP Design Patterns',
             'price' => 29.99,
@@ -488,36 +488,36 @@ class DemoRunner
             'isbn' => '978-1234567890',
             'pages' => 350,
         ]);
-        echo "   ✓ Продукт '{$product->getName()}' создан\n\n";
+        echo "   ✓ Product '{$product->getName()}' created\n\n";
 
-        // 3. Builder - создание заказа
-        echo "3. Создание заказа (Builder)\n";
+        // 3. Builder - creating an order
+        echo "3. Creating an order (Builder)\n";
         $order = (new OrderBuilder())
             ->setCustomer('John Doe', 'john@example.com', '+1234567890')
             ->addProduct($product, 1)
             ->setShippingAddress('123 Main St', 'New York', '10001', 'USA')
             ->setPaymentMethod('stripe')
             ->build();
-        echo "   ✓ Заказ {$order->getId()} создан на сумму {$order->getTotal()}€\n\n";
+        echo "   ✓ Order {$order->getId()} created, total {$order->getTotal()}€\n\n";
 
-        // 4. Observer - уведомления
-        echo "4. Система уведомлений (Observer)\n";
+        // 4. Observer - notifications
+        echo "4. Notification system (Observer)\n";
         $orderWithObserver = new Order('ORD-002');
         $orderWithObserver->attach(new EmailNotificationObserver());
         $orderWithObserver->addItem('Laptop', 999.99, 1);
         $orderWithObserver->confirm();
-        echo "   ✓ Уведомления отправлены\n\n";
+        echo "   ✓ Notifications sent\n\n";
 
-        // 5. Strategy - ценообразование
-        echo "5. Стратегия ценообразования (Strategy)\n";
+        // 5. Strategy - pricing
+        echo "5. Pricing strategy (Strategy)\n";
         $pricingContext = new PatternsZone\Behavioral\Strategy\PricingContext(
             new PatternsZone\Behavioral\Strategy\LoyaltyDiscountStrategy(10),
         );
         $finalPrice = $pricingContext->calculatePrice(100.0);
-        echo "   ✓ Цена со скидкой: {$finalPrice}€\n\n";
+        echo "   ✓ Price with discount: {$finalPrice}€\n\n";
 
-        // 6. Facade - упрощенный интерфейс
-        echo "6. Упрощенный интерфейс магазина (Facade)\n";
+        // 6. Facade - simplified interface
+        echo "6. Simplified shop interface (Facade)\n";
         $facade = new ECommerceFacade();
         $facade->addToCart('book', [
             'name' => 'Test Book',
@@ -525,17 +525,17 @@ class DemoRunner
             'description' => 'Test description',
         ]);
         $cart = $facade->getCart();
-        echo "   ✓ Товар добавлен в корзину, итого: {$cart['total']}€\n\n";
+        echo "   ✓ Product added to cart, total: {$cart['total']}€\n\n";
 
-        echo "🎉 Все паттерны успешно продемонстрированы в контексте интернет-магазина!\n";
+        echo "🎉 All patterns successfully demonstrated in the e-commerce context!\n";
     }
 }
 
-// Запуск демонстрации
+// Run the demonstration
 if (PHP_SAPI === 'cli') {
     $demo = new DemoRunner();
     $demo->runAllDemos();
 } else {
-    echo "Этот скрипт предназначен для запуска из командной строки.\n";
-    echo "Используйте: php examples/DemoRunner.php\n";
+    echo "This script is meant to be run from the command line.\n";
+    echo "Use: php examples/DemoRunner.php\n";
 }

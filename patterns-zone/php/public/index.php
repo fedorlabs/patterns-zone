@@ -9,7 +9,7 @@ use PatternsZone\Creational\Factory\ProductFactory;
 use PatternsZone\Creational\Singleton\DatabaseConnection;
 use PatternsZone\Structural\Facade\ECommerceFacade;
 
-// Обработка AJAX запросов
+// Handling AJAX requests
 if (isset($_POST['action'])) {
     header('Content-Type: application/json');
 
@@ -66,7 +66,7 @@ function demonstrateSingleton(): array
             'same_instance' => $db1 === $db2,
             'db1_id' => spl_object_id($db1),
             'db2_id' => spl_object_id($db2),
-            'message' => 'Singleton обеспечивает единственный экземпляр класса',
+            'message' => 'Singleton ensures a single instance of a class',
         ],
     ];
 }
@@ -94,7 +94,7 @@ function demonstrateFactory(): array
     if (!$book instanceof PatternsZone\Creational\Factory\Products\Book
         || !$laptop instanceof PatternsZone\Creational\Factory\Products\Electronics
     ) {
-        throw new RuntimeException('Factory вернула продукт неожиданного типа');
+        throw new RuntimeException('Factory returned a product of an unexpected type');
     }
 
     return [
@@ -114,7 +114,7 @@ function demonstrateFactory(): array
                     'brand' => $laptop->getBrand(),
                 ],
             ],
-            'message' => 'Factory создает объекты без указания их конкретных классов',
+            'message' => 'Factory creates objects without specifying their concrete classes',
         ],
     ];
 }
@@ -145,7 +145,7 @@ function demonstrateBuilder(): array
             'customer' => $order->getCustomer()['name'],
             'total' => $order->getTotal(),
             'items_count' => count($order->getProducts()),
-            'message' => 'Builder пошагово создает сложные объекты',
+            'message' => 'Builder creates complex objects step by step',
         ],
     ];
 }
@@ -154,7 +154,7 @@ function demonstrateFacade(): array
 {
     $facade = new ECommerceFacade();
 
-    // Добавляем товары в корзину
+    // Adding products to the cart
     $facade->addToCart('book', [
         'name' => 'PHP Guide',
         'price' => 29.99,
@@ -173,7 +173,7 @@ function demonstrateFacade(): array
         'success' => true,
         'data' => [
             'cart' => $cart,
-            'message' => 'Facade предоставляет упрощенный интерфейс для сложной подсистемы',
+            'message' => 'Facade provides a simplified interface to a complex subsystem',
         ],
     ];
 }
@@ -192,7 +192,7 @@ function demonstrateObserver(): array
             'order_id' => $order->getId(),
             'status' => 'confirmed',
             'total' => $order->getTotal(),
-            'message' => 'Observer уведомляет о изменениях состояния',
+            'message' => 'Observer notifies about state changes',
         ],
     ];
 }
@@ -204,14 +204,14 @@ function demonstrateStrategy(): array
     return [
         'success' => true,
         'data' => [
-            'message' => 'Strategy позволяет выбирать алгоритм во время выполнения',
-            'note' => 'Запустите демо в консоли: php examples/DemoRunner.php',
+            'message' => 'Strategy lets you choose an algorithm at runtime',
+            'note' => 'Run the demo in the console: php examples/DemoRunner.php',
         ],
     ];
 }
 ?>
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -418,12 +418,12 @@ function demonstrateStrategy(): array
     <div class="container">
         <div class="header">
             <h1>🎯 PHP Design Patterns</h1>
-            <p>Комплексное демонстрационное приложение всех паттернов проектирования</p>
+            <p>A comprehensive demo application of all design patterns</p>
         </div>
 
         <div class="pattern-category">
-            <h2>📦 Creational Patterns (Порождающие)</h2>
-            <p class="pattern-count">5 паттернов - создание объектов</p>
+            <h2>📦 Creational Patterns</h2>
+            <p class="pattern-count">5 patterns - object creation</p>
         </div>
 
         <div class="patterns-grid">
@@ -433,10 +433,10 @@ function demonstrateStrategy(): array
                     <div class="pattern-title">Singleton</div>
                 </div>
                 <div class="pattern-description">
-                    Обеспечивает единственный экземпляр класса. Используется для подключений к БД, логгеров, кэшей.
+                    Ensures a single instance of a class. Used for DB connections, loggers, caches.
                 </div>
                 <button class="demo-button" onclick="runDemo('singleton_demo')">
-                    Запустить демо
+                    Run demo
                 </button>
             </div>
 
@@ -446,10 +446,10 @@ function demonstrateStrategy(): array
                     <div class="pattern-title">Factory</div>
                 </div>
                 <div class="pattern-description">
-                    Создает объекты без указания их конкретных классов. Упрощает добавление новых типов продуктов.
+                    Creates objects without specifying their concrete classes. Makes adding new product types easy.
                 </div>
                 <button class="demo-button" onclick="runDemo('factory_demo')">
-                    Запустить демо
+                    Run demo
                 </button>
             </div>
 
@@ -459,10 +459,10 @@ function demonstrateStrategy(): array
                     <div class="pattern-title">Builder</div>
                 </div>
                 <div class="pattern-description">
-                    Пошаговое создание сложных объектов. Полезен для создания заказов с множеством параметров.
+                    Step-by-step construction of complex objects. Useful for orders with many parameters.
                 </div>
                 <button class="demo-button" onclick="runDemo('builder_demo')">
-                    Запустить демо
+                    Run demo
                 </button>
             </div>
 
@@ -472,10 +472,10 @@ function demonstrateStrategy(): array
                     <div class="pattern-title">Prototype</div>
                 </div>
                 <div class="pattern-description">
-                    Создание объектов путем клонирования. Эффективно для создания похожих объектов.
+                    Creating objects by cloning. Efficient for creating similar objects.
                 </div>
-                <button class="demo-button" onclick="alert('Запустите: php examples/DemoRunner.php')">
-                    См. в консоли
+                <button class="demo-button" onclick="alert('Run: php examples/DemoRunner.php')">
+                    See in console
                 </button>
             </div>
 
@@ -485,17 +485,17 @@ function demonstrateStrategy(): array
                     <div class="pattern-title">Abstract Factory</div>
                 </div>
                 <div class="pattern-description">
-                    Создание семейств связанных объектов. Используется для различных платежных систем.
+                    Creating families of related objects. Used for different payment systems.
                 </div>
-                <button class="demo-button" onclick="alert('Запустите: php examples/DemoRunner.php')">
-                    См. в консоли
+                <button class="demo-button" onclick="alert('Run: php examples/DemoRunner.php')">
+                    See in console
                 </button>
             </div>
         </div>
 
         <div class="pattern-category">
-            <h2>🏗️ Structural Patterns (Структурные)</h2>
-            <p class="pattern-count">7 паттернов - композиция объектов</p>
+            <h2>🏗️ Structural Patterns</h2>
+            <p class="pattern-count">7 patterns - object composition</p>
         </div>
 
         <div class="patterns-grid">
@@ -505,10 +505,10 @@ function demonstrateStrategy(): array
                     <div class="pattern-title">Adapter</div>
                 </div>
                 <div class="pattern-description">
-                    Адаптация интерфейсов для совместной работы. Позволяет использовать несовместимые классы.
+                    Adapting interfaces to work together. Allows using incompatible classes.
                 </div>
-                <button class="demo-button" onclick="alert('Запустите: php examples/DemoRunner.php')">
-                    См. в консоли
+                <button class="demo-button" onclick="alert('Run: php examples/DemoRunner.php')">
+                    See in console
                 </button>
             </div>
 
@@ -518,10 +518,10 @@ function demonstrateStrategy(): array
                     <div class="pattern-title">Bridge</div>
                 </div>
                 <div class="pattern-description">
-                    Разделение абстракции и реализации. Независимое изменение типов уведомлений и каналов.
+                    Separating abstraction from implementation. Notification types and channels evolve independently.
                 </div>
-                <button class="demo-button" onclick="alert('Запустите: php examples/DemoRunner.php')">
-                    См. в консоли
+                <button class="demo-button" onclick="alert('Run: php examples/DemoRunner.php')">
+                    See in console
                 </button>
             </div>
 
@@ -531,10 +531,10 @@ function demonstrateStrategy(): array
                     <div class="pattern-title">Composite</div>
                 </div>
                 <div class="pattern-description">
-                    Композиция объектов в древовидные структуры. Используется для меню, файловых систем.
+                    Composing objects into tree structures. Used for menus, file systems.
                 </div>
-                <button class="demo-button" onclick="alert('Запустите: php examples/DemoRunner.php')">
-                    См. в консоли
+                <button class="demo-button" onclick="alert('Run: php examples/DemoRunner.php')">
+                    See in console
                 </button>
             </div>
 
@@ -544,10 +544,10 @@ function demonstrateStrategy(): array
                     <div class="pattern-title">Decorator</div>
                 </div>
                 <div class="pattern-description">
-                    Динамическое добавление функциональности. Скидки, гарантии, быстрая доставка для товаров.
+                    Adding functionality dynamically. Discounts, warranties, fast shipping for products.
                 </div>
-                <button class="demo-button" onclick="alert('Запустите: php examples/DemoRunner.php')">
-                    См. в консоли
+                <button class="demo-button" onclick="alert('Run: php examples/DemoRunner.php')">
+                    See in console
                 </button>
             </div>
 
@@ -557,10 +557,10 @@ function demonstrateStrategy(): array
                     <div class="pattern-title">Facade</div>
                 </div>
                 <div class="pattern-description">
-                    Упрощенный интерфейс для сложной подсистемы. Скрывает сложность интернет-магазина.
+                    Simplified interface to a complex subsystem. Hides the complexity of an online store.
                 </div>
                 <button class="demo-button" onclick="runDemo('facade_demo')">
-                    Запустить демо
+                    Run demo
                 </button>
             </div>
 
@@ -570,10 +570,10 @@ function demonstrateStrategy(): array
                     <div class="pattern-title">Flyweight</div>
                 </div>
                 <div class="pattern-description">
-                    Экономия памяти через разделение общих данных. Эффективно для каталогов товаров.
+                    Saving memory by sharing common data. Efficient for product catalogs.
                 </div>
-                <button class="demo-button" onclick="alert('Запустите: php examples/DemoRunner.php')">
-                    См. в консоли
+                <button class="demo-button" onclick="alert('Run: php examples/DemoRunner.php')">
+                    See in console
                 </button>
             </div>
 
@@ -583,17 +583,17 @@ function demonstrateStrategy(): array
                     <div class="pattern-title">Proxy</div>
                 </div>
                 <div class="pattern-description">
-                    Контроль доступа к объектам. Ленивая загрузка, кэширование, логирование.
+                    Controlling access to objects. Lazy loading, caching, logging.
                 </div>
-                <button class="demo-button" onclick="alert('Запустите: php examples/DemoRunner.php')">
-                    См. в консоли
+                <button class="demo-button" onclick="alert('Run: php examples/DemoRunner.php')">
+                    See in console
                 </button>
             </div>
         </div>
 
         <div class="pattern-category">
-            <h2>🎭 Behavioral Patterns (Поведенческие)</h2>
-            <p class="pattern-count">11 паттернов - взаимодействие объектов</p>
+            <h2>🎭 Behavioral Patterns</h2>
+            <p class="pattern-count">11 patterns - object interaction</p>
         </div>
 
         <div class="patterns-grid">
@@ -603,10 +603,10 @@ function demonstrateStrategy(): array
                     <div class="pattern-title">Observer</div>
                 </div>
                 <div class="pattern-description">
-                    Уведомления об изменениях состояния. Email уведомления о заказах, обновления инвентаря.
+                    Notifications about state changes. Order emails, inventory updates.
                 </div>
                 <button class="demo-button" onclick="runDemo('observer_demo')">
-                    Запустить демо
+                    Run demo
                 </button>
             </div>
 
@@ -616,10 +616,10 @@ function demonstrateStrategy(): array
                     <div class="pattern-title">Strategy</div>
                 </div>
                 <div class="pattern-description">
-                    Выбор алгоритма во время выполнения. Различные стратегии ценообразования.
+                    Selecting an algorithm at runtime. Various pricing strategies.
                 </div>
                 <button class="demo-button" onclick="runDemo('strategy_demo')">
-                    Запустить демо
+                    Run demo
                 </button>
             </div>
 
@@ -629,10 +629,10 @@ function demonstrateStrategy(): array
                     <div class="pattern-title">Command</div>
                 </div>
                 <div class="pattern-description">
-                    Инкапсуляция запросов как объектов. Система заказов с возможностью отмены.
+                    Encapsulating requests as objects. Order system with undo support.
                 </div>
-                <button class="demo-button" onclick="alert('Запустите: php examples/DemoRunner.php')">
-                    См. в консоли
+                <button class="demo-button" onclick="alert('Run: php examples/DemoRunner.php')">
+                    See in console
                 </button>
             </div>
 
@@ -642,10 +642,10 @@ function demonstrateStrategy(): array
                     <div class="pattern-title">State</div>
                 </div>
                 <div class="pattern-description">
-                    Изменение поведения в зависимости от состояния. Жизненный цикл заказа.
+                    Changing behavior depending on state. Order lifecycle.
                 </div>
-                <button class="demo-button" onclick="alert('Запустите: php examples/DemoRunner.php')">
-                    См. в консоли
+                <button class="demo-button" onclick="alert('Run: php examples/DemoRunner.php')">
+                    See in console
                 </button>
             </div>
 
@@ -655,10 +655,10 @@ function demonstrateStrategy(): array
                     <div class="pattern-title">Template Method</div>
                 </div>
                 <div class="pattern-description">
-                    Определение скелета алгоритма. Генерация отчетов в разных форматах.
+                    Defining the skeleton of an algorithm. Report generation in different formats.
                 </div>
-                <button class="demo-button" onclick="alert('Запустите: php examples/DemoRunner.php')">
-                    См. в консоли
+                <button class="demo-button" onclick="alert('Run: php examples/DemoRunner.php')">
+                    See in console
                 </button>
             </div>
 
@@ -668,10 +668,10 @@ function demonstrateStrategy(): array
                     <div class="pattern-title">Chain of Responsibility</div>
                 </div>
                 <div class="pattern-description">
-                    Передача запросов по цепочке обработчиков. Валидация данных пользователя.
+                    Passing requests along a chain of handlers. User data validation.
                 </div>
-                <button class="demo-button" onclick="alert('Запустите: php examples/DemoRunner.php')">
-                    См. в консоли
+                <button class="demo-button" onclick="alert('Run: php examples/DemoRunner.php')">
+                    See in console
                 </button>
             </div>
 
@@ -681,10 +681,10 @@ function demonstrateStrategy(): array
                     <div class="pattern-title">Iterator</div>
                 </div>
                 <div class="pattern-description">
-                    Последовательный доступ к элементам коллекции. Различные способы обхода каталога.
+                    Sequential access to collection elements. Different ways to traverse the catalog.
                 </div>
-                <button class="demo-button" onclick="alert('Запустите: php examples/DemoRunner.php')">
-                    См. в консоли
+                <button class="demo-button" onclick="alert('Run: php examples/DemoRunner.php')">
+                    See in console
                 </button>
             </div>
 
@@ -694,10 +694,10 @@ function demonstrateStrategy(): array
                     <div class="pattern-title">Mediator</div>
                 </div>
                 <div class="pattern-description">
-                    Централизованное взаимодействие объектов. Чат-система с модераторами.
+                    Centralized object interaction. Chat system with moderators.
                 </div>
-                <button class="demo-button" onclick="alert('Запустите: php examples/DemoRunner.php')">
-                    См. в консоли
+                <button class="demo-button" onclick="alert('Run: php examples/DemoRunner.php')">
+                    See in console
                 </button>
             </div>
 
@@ -707,10 +707,10 @@ function demonstrateStrategy(): array
                     <div class="pattern-title">Memento</div>
                 </div>
                 <div class="pattern-description">
-                    Сохранение и восстановление состояния. История изменений заказа.
+                    Saving and restoring state. Order change history.
                 </div>
-                <button class="demo-button" onclick="alert('Запустите: php examples/DemoRunner.php')">
-                    См. в консоли
+                <button class="demo-button" onclick="alert('Run: php examples/DemoRunner.php')">
+                    See in console
                 </button>
             </div>
 
@@ -720,22 +720,22 @@ function demonstrateStrategy(): array
                     <div class="pattern-title">Visitor</div>
                 </div>
                 <div class="pattern-description">
-                    Добавление операций без изменения классов. Генерация различных отчетов.
+                    Adding operations without changing classes. Generating various reports.
                 </div>
-                <button class="demo-button" onclick="alert('Запустите: php examples/DemoRunner.php')">
-                    См. в консоли
+                <button class="demo-button" onclick="alert('Run: php examples/DemoRunner.php')">
+                    See in console
                 </button>
             </div>
         </div>
 
         <div class="result-area" id="resultArea">
-            <div class="result-title">Результат демонстрации</div>
+            <div class="result-title">Demo result</div>
             <div class="result-content" id="resultContent"></div>
         </div>
 
         <div class="footer">
-            <p>🚀 Для полной демонстрации запустите: <code>php examples/DemoRunner.php</code></p>
-            <p>📚 Подробная документация в README.md</p>
+            <p>🚀 For the full demo run: <code>php examples/DemoRunner.php</code></p>
+            <p>📚 Full documentation in README.md</p>
         </div>
     </div>
 
@@ -745,11 +745,11 @@ function demonstrateStrategy(): array
             const resultArea = document.getElementById('resultArea');
             const resultContent = document.getElementById('resultContent');
             
-            // Показываем загрузку
+            // Show loading state
             button.disabled = true;
-            button.textContent = 'Загрузка...';
+            button.textContent = 'Loading...';
             resultArea.classList.add('show');
-            resultContent.innerHTML = '<div class="loading">Выполняется демонстрация...</div>';
+            resultContent.innerHTML = '<div class="loading">Running demo...</div>';
             
             try {
                 const formData = new FormData();
@@ -765,13 +765,13 @@ function demonstrateStrategy(): array
                 if (result.success) {
                     displayResult(result.data, resultContent);
                 } else {
-                    resultContent.innerHTML = `<div class="error">Ошибка: ${result.error}</div>`;
+                    resultContent.innerHTML = `<div class="error">Error: ${result.error}</div>`;
                 }
             } catch (error) {
-                resultContent.innerHTML = `<div class="error">Ошибка: ${error.message}</div>`;
+                resultContent.innerHTML = `<div class="error">Error: ${error.message}</div>`;
             } finally {
                 button.disabled = false;
-                button.textContent = 'Запустить демо';
+                button.textContent = 'Run demo';
             }
         }
         
@@ -779,38 +779,38 @@ function demonstrateStrategy(): array
             let html = `<div class="success">${data.message}</div>`;
             
             if (data.products) {
-                html += '<h4>Созданные продукты:</h4>';
+                html += '<h4>Created products:</h4>';
                 data.products.forEach(product => {
                     html += `<div class="code-block">`;
-                    html += `Название: ${product.name}<br>`;
-                    html += `Тип: ${product.type}<br>`;
-                    html += `Цена: ${product.price}€<br>`;
-                    if (product.author) html += `Автор: ${product.author}<br>`;
-                    if (product.brand) html += `Бренд: ${product.brand}<br>`;
+                    html += `Name: ${product.name}<br>`;
+                    html += `Type: ${product.type}<br>`;
+                    html += `Price: ${product.price}€<br>`;
+                    if (product.author) html += `Author: ${product.author}<br>`;
+                    if (product.brand) html += `Brand: ${product.brand}<br>`;
                     html += `</div>`;
                 });
             }
             
             if (data.order_id) {
-                html += '<h4>Информация о заказе:</h4>';
+                html += '<h4>Order information:</h4>';
                 html += `<div class="code-block">`;
-                html += `ID заказа: ${data.order_id}<br>`;
-                if (data.customer) html += `Клиент: ${data.customer}<br>`;
-                if (data.total) html += `Сумма: ${data.total}€<br>`;
-                if (data.items_count) html += `Количество товаров: ${data.items_count}<br>`;
-                if (data.status) html += `Статус: ${data.status}<br>`;
+                html += `Order ID: ${data.order_id}<br>`;
+                if (data.customer) html += `Customer: ${data.customer}<br>`;
+                if (data.total) html += `Total: ${data.total}€<br>`;
+                if (data.items_count) html += `Items count: ${data.items_count}<br>`;
+                if (data.status) html += `Status: ${data.status}<br>`;
                 html += `</div>`;
             }
             
             if (data.cart) {
-                html += '<h4>Содержимое корзины:</h4>';
+                html += '<h4>Cart contents:</h4>';
                 html += `<div class="code-block">`;
-                html += `Количество позиций: ${data.cart.item_count}<br>`;
-                html += `Общая сумма: ${data.cart.total}€<br>`;
+                html += `Item count: ${data.cart.item_count}<br>`;
+                html += `Total amount: ${data.cart.total}€<br>`;
                 html += `</div>`;
                 
                 if (data.cart.items && data.cart.items.length > 0) {
-                    html += '<h4>Товары в корзине:</h4>';
+                    html += '<h4>Products in cart:</h4>';
                     data.cart.items.forEach(item => {
                         html += `<div class="code-block">`;
                         html += `${item.name} - ${item.price}€ x ${item.quantity} = ${item.total}€<br>`;
@@ -820,11 +820,11 @@ function demonstrateStrategy(): array
             }
             
             if (data.same_instance !== undefined) {
-                html += '<h4>Результат проверки Singleton:</h4>';
+                html += '<h4>Singleton check result:</h4>';
                 html += `<div class="code-block">`;
-                html += `Один и тот же объект: ${data.same_instance ? 'Да' : 'Нет'}<br>`;
-                html += `ID объекта 1: ${data.db1_id}<br>`;
-                html += `ID объекта 2: ${data.db2_id}<br>`;
+                html += `Same object: ${data.same_instance ? 'Yes' : 'No'}<br>`;
+                html += `Object ID 1: ${data.db1_id}<br>`;
+                html += `Object ID 2: ${data.db2_id}<br>`;
                 html += `</div>`;
             }
             

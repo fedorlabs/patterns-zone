@@ -7,11 +7,11 @@ namespace PatternsZone\Structural\Adapter;
 /**
  * Adapter Pattern - Email Service Adapter.
  *
- * Адаптирует различные внешние email-сервисы к единому интерфейсу.
- * Позволяет легко переключаться между разными провайдерами.
+ * Adapts various external email services to a unified interface.
+ * Makes it easy to switch between providers.
  */
 
-// Интерфейс, который ожидает наше приложение
+// Interface expected by our application
 interface EmailServiceInterface
 {
     public function sendEmail(string $to, string $subject, string $body): bool;
@@ -19,12 +19,12 @@ interface EmailServiceInterface
     public function sendBulkEmail(array $recipients, string $subject, string $body): array;
 }
 
-// Внешний сервис SendGrid (который мы хотим адаптировать)
+// External SendGrid service (the one we adapt)
 class SendGridService
 {
     public function send(string $recipient, string $subject, string $content): array
     {
-        // Симуляция отправки через SendGrid API
+        // Simulated SendGrid API sending
         return [
             'success' => true,
             'message_id' => 'sg_' . uniqid('', true),
@@ -43,12 +43,12 @@ class SendGridService
     }
 }
 
-// Внешний сервис Mailgun
+// External Mailgun service
 class MailgunService
 {
     public function sendMessage(string $to, string $subject, string $text): bool
     {
-        // Симуляция отправки через Mailgun API
+        // Simulated Mailgun API sending
         return true;
     }
 
@@ -63,7 +63,7 @@ class MailgunService
     }
 }
 
-// Адаптер для SendGrid
+// SendGrid adapter
 class SendGridAdapter implements EmailServiceInterface
 {
     private SendGridService $sendGridService;
@@ -88,7 +88,7 @@ class SendGridAdapter implements EmailServiceInterface
     }
 }
 
-// Адаптер для Mailgun
+// Mailgun adapter
 class MailgunAdapter implements EmailServiceInterface
 {
     private MailgunService $mailgunService;
@@ -109,7 +109,7 @@ class MailgunAdapter implements EmailServiceInterface
     }
 }
 
-// Фабрика для создания адаптеров
+// Adapter factory
 class EmailServiceFactory
 {
     public static function createAdapter(string $service): EmailServiceInterface

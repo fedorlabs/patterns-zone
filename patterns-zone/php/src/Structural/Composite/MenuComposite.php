@@ -7,11 +7,11 @@ namespace PatternsZone\Structural\Composite;
 /**
  * Composite Pattern - Menu System.
  *
- * Позволяет создавать древовидные структуры меню, где каждый элемент
- * может быть как листом, так и контейнером для других элементов.
+ * Allows building tree menu structures where each element
+ * can be either a leaf or a container for other elements.
  */
 
-// Базовый компонент
+// Base component
 abstract class MenuComponent
 {
     protected string $name;
@@ -45,7 +45,7 @@ abstract class MenuComponent
     }
 }
 
-// Листовой компонент - пункт меню
+// Leaf component - menu item
 class MenuItem extends MenuComponent
 {
     public function render(): string
@@ -69,7 +69,7 @@ class MenuItem extends MenuComponent
     }
 }
 
-// Композитный компонент - подменю
+// Composite component - submenu
 class MenuGroup extends MenuComponent
 {
     public function render(): string
@@ -105,7 +105,7 @@ class MenuGroup extends MenuComponent
     }
 }
 
-// Главное меню
+// Main menu
 class MainMenu extends MenuComponent
 {
     public function render(): string
@@ -139,40 +139,40 @@ class MainMenu extends MenuComponent
     }
 }
 
-// Фабрика для создания меню
+// Menu factory
 class MenuFactory
 {
     public static function createMainMenu(): MainMenu
     {
         $mainMenu = new MainMenu('Main Menu');
 
-        // Создаем группу "Каталог"
-        $catalogGroup = new MenuGroup('Каталог');
-        $catalogGroup->add(new MenuItem('Книги', '/catalog/books'));
-        $catalogGroup->add(new MenuItem('Электроника', '/catalog/electronics'));
-        $catalogGroup->add(new MenuItem('Одежда', '/catalog/clothing'));
+        // Create the "Catalog" group
+        $catalogGroup = new MenuGroup('Catalog');
+        $catalogGroup->add(new MenuItem('Books', '/catalog/books'));
+        $catalogGroup->add(new MenuItem('Electronics', '/catalog/electronics'));
+        $catalogGroup->add(new MenuItem('Clothing', '/catalog/clothing'));
 
-        // Создаем группу "Аккаунт"
-        $accountGroup = new MenuGroup('Аккаунт');
-        $accountGroup->add(new MenuItem('Профиль', '/account/profile'));
-        $accountGroup->add(new MenuItem('Заказы', '/account/orders'));
-        $accountGroup->add(new MenuItem('Избранное', '/account/wishlist'));
+        // Create the "Account" group
+        $accountGroup = new MenuGroup('Account');
+        $accountGroup->add(new MenuItem('Profile', '/account/profile'));
+        $accountGroup->add(new MenuItem('Orders', '/account/orders'));
+        $accountGroup->add(new MenuItem('Wishlist', '/account/wishlist'));
 
-        // Создаем группу "Поддержка"
-        $supportGroup = new MenuGroup('Поддержка');
+        // Create the "Support" group
+        $supportGroup = new MenuGroup('Support');
         $supportGroup->add(new MenuItem('FAQ', '/support/faq'));
-        $supportGroup->add(new MenuItem('Контакты', '/support/contact'));
-        $supportGroup->add(new MenuItem('Возврат', '/support/returns'));
+        $supportGroup->add(new MenuItem('Contact', '/support/contact'));
+        $supportGroup->add(new MenuItem('Returns', '/support/returns'));
 
-        // Добавляем группы в главное меню
+        // Add groups to the main menu
         $mainMenu->add($catalogGroup);
         $mainMenu->add($accountGroup);
         $mainMenu->add($supportGroup);
 
-        // Добавляем отдельные пункты
-        $mainMenu->add(new MenuItem('Главная', '/'));
-        $mainMenu->add(new MenuItem('О нас', '/about'));
-        $mainMenu->add(new MenuItem('Блог', '/blog'));
+        // Add standalone items
+        $mainMenu->add(new MenuItem('Home', '/'));
+        $mainMenu->add(new MenuItem('About', '/about'));
+        $mainMenu->add(new MenuItem('Blog', '/blog'));
 
         return $mainMenu;
     }

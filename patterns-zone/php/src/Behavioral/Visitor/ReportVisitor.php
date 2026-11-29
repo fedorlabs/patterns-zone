@@ -7,17 +7,17 @@ namespace PatternsZone\Behavioral\Visitor;
 /**
  * Visitor Pattern - Report Visitor.
  *
- * Позволяет добавлять новые операции к объектам без изменения их классов.
- * Полезно для генерации различных отчетов по структуре данных.
+ * Lets you add new operations to objects without changing their classes.
+ * Useful for generating various reports over a data structure.
  */
 
-// Интерфейс элемента, который может принимать посетителей
+// Element interface accepting visitors
 interface ElementInterface
 {
     public function accept(VisitorInterface $visitor): void;
 }
 
-// Интерфейс посетителя
+// Visitor interface
 interface VisitorInterface
 {
     public function visitBook(Book $book): string;
@@ -33,7 +33,7 @@ interface VisitorInterface
     public function clearReport(): void;
 }
 
-// Базовый класс продукта
+// Base product class
 abstract class Product implements ElementInterface
 {
     protected string $name;
@@ -57,7 +57,7 @@ abstract class Product implements ElementInterface
 
     public function accept(VisitorInterface $visitor): void
     {
-        // Будет переопределено в подклассах
+        // Will be overridden in subclasses
     }
 
     public function getName(): string
@@ -101,7 +101,7 @@ abstract class Product implements ElementInterface
     }
 }
 
-// Конкретные классы продуктов
+// Concrete product classes
 class Book extends Product
 {
     private string $author;
@@ -213,7 +213,7 @@ class Clothing extends Product
     }
 }
 
-// Заказ
+// Order
 class Order implements ElementInterface
 {
     private string $id;
@@ -276,7 +276,7 @@ class Order implements ElementInterface
     }
 }
 
-// Конкретные посетители
+// Concrete visitors
 class InventoryReportVisitor implements VisitorInterface
 {
     private array $report = [];
@@ -468,7 +468,7 @@ class JSONReportVisitor implements VisitorInterface
     }
 }
 
-// Менеджер для работы с посетителями
+// Manager for working with visitors
 class ReportManager
 {
     private array $elements = [];
@@ -500,4 +500,4 @@ class ReportManager
     }
 }
 
-// Демонстрационный класс
+// Demo class

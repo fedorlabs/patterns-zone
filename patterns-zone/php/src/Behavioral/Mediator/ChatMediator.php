@@ -7,11 +7,11 @@ namespace PatternsZone\Behavioral\Mediator;
 /**
  * Mediator Pattern - Chat Mediator.
  *
- * Определяет объект, который инкапсулирует способ взаимодействия набора объектов.
- * Позволяет уменьшить связанность между объектами, избегая прямых ссылок друг на друга.
+ * Defines an object that encapsulates how a set of objects interact.
+ * Reduces coupling by avoiding direct references between objects.
  */
 
-// Интерфейс медиатора
+// Mediator interface
 interface ChatMediatorInterface
 {
     public function sendMessage(string $message, User $sender, ?string $recipient = null): void;
@@ -27,7 +27,7 @@ interface ChatMediatorInterface
     public function getMessageHistory(): array;
 }
 
-// Интерфейс пользователя
+// User interface
 interface UserInterface
 {
     public function sendMessage(string $message, ?string $recipient = null): void;
@@ -39,7 +39,7 @@ interface UserInterface
     public function getId(): string;
 }
 
-// Конкретный медиатор - чат-система
+// Concrete mediator - chat system
 class ChatMediator implements ChatMediatorInterface
 {
     private array $users = [];
@@ -60,7 +60,7 @@ class ChatMediator implements ChatMediatorInterface
         $this->messageHistory[] = $messageData;
 
         if ($recipient) {
-            // Приватное сообщение
+            // Private message
             $targetUser = $this->findUserByName($recipient);
             if ($targetUser) {
                 $targetUser->receiveMessage($message, $sender);
@@ -69,7 +69,7 @@ class ChatMediator implements ChatMediatorInterface
                 echo "User {$recipient} not found\n";
             }
         } else {
-            // Широковещательное сообщение
+            // Broadcast message
             $this->broadcastMessage($message, $sender);
         }
     }
@@ -79,7 +79,7 @@ class ChatMediator implements ChatMediatorInterface
         $this->users[$user->getId()] = $user;
         echo "User {$user->getName()} joined the chat\n";
 
-        // Уведомляем всех о новом пользователе
+        // Notify everyone about the new user
         $this->broadcastSystemMessage("User {$user->getName()} has joined the chat", $user);
     }
 
@@ -88,7 +88,7 @@ class ChatMediator implements ChatMediatorInterface
         unset($this->users[$user->getId()]);
         echo "User {$user->getName()} left the chat\n";
 
-        // Уведомляем всех о том, что пользователь покинул чат
+        // Notify everyone that a user left the chat
         $this->broadcastSystemMessage("User {$user->getName()} has left the chat");
     }
 
@@ -142,7 +142,7 @@ class ChatMediator implements ChatMediatorInterface
     }
 }
 
-// Базовый класс пользователя
+// Base user class
 abstract class User implements UserInterface
 {
     protected string $id;
@@ -179,7 +179,7 @@ abstract class User implements UserInterface
     }
 }
 
-// Обычный пользователь
+// Regular user
 class RegularUser extends User
 {
     public function receiveMessage(string $message, User $sender): void
@@ -192,7 +192,7 @@ class RegularUser extends User
     }
 }
 
-// Модератор
+// Moderator
 class Moderator extends User
 {
     public function receiveMessage(string $message, User $sender): void
@@ -234,7 +234,7 @@ class Moderator extends User
     }
 }
 
-// Администратор
+// Administrator
 class Administrator extends User
 {
     public function receiveMessage(string $message, User $sender): void
@@ -261,7 +261,7 @@ class Administrator extends User
     }
 }
 
-// Системный пользователь для системных сообщений
+// System user for system messages
 class SystemUser extends User
 {
     public function __construct()
@@ -272,16 +272,16 @@ class SystemUser extends User
 
     public function sendMessage(string $message, ?string $recipient = null): void
     {
-        // Системные сообщения не отправляются через медиатор
+        // System messages are not sent through the mediator
     }
 
     public function receiveMessage(string $message, User $sender): void
     {
-        // Система не получает сообщения
+        // The system does not receive messages
     }
 }
 
-// Фабрика пользователей
+// User factory
 class UserFactory
 {
     public static function createUser(string $type, string $name, ChatMediatorInterface $mediator): User
@@ -295,4 +295,4 @@ class UserFactory
     }
 }
 
-// Демонстрационный класс
+// Demo class

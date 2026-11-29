@@ -7,11 +7,11 @@ namespace PatternsZone\Behavioral\State;
 /**
  * State Pattern - Order State.
  *
- * Позволяет объекту изменять свое поведение в зависимости от внутреннего состояния.
- * Полезно для управления жизненным циклом заказов.
+ * Lets an object change its behavior depending on its internal state.
+ * Useful for managing the order lifecycle.
  */
 
-// Интерфейс состояния
+// State interface
 interface OrderState
 {
     public function processOrder(Order $order): void;
@@ -25,7 +25,7 @@ interface OrderState
     public function getStateName(): string;
 }
 
-// Конкретные состояния
+// Concrete states
 class PendingState implements OrderState
 {
     public function processOrder(Order $order): void
@@ -171,7 +171,7 @@ class CancelledState implements OrderState
     }
 }
 
-// Контекст - заказ
+// Context - order
 class Order
 {
     private string $id;
@@ -235,7 +235,7 @@ class Order
         $this->total += $price * $quantity;
     }
 
-    // Геттеры
+    // Getters
     public function getId(): string
     {
         return $this->id;
@@ -277,7 +277,7 @@ class Order
     }
 }
 
-// Фабрика состояний
+// State factory
 class OrderStateFactory
 {
     public static function createState(string $stateName): OrderState
@@ -298,7 +298,7 @@ class OrderStateFactory
     }
 }
 
-// Менеджер заказов для демонстрации
+// Order manager for the demo
 class OrderManager
 {
     private array $orders = [];

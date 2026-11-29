@@ -8,18 +8,18 @@ class ChatDemo
 {
     public function demonstrateChat(): void
     {
-        echo "=== ДЕМОНСТРАЦИЯ МЕДИАТОРА (ЧАТ-СИСТЕМА) ===\n\n";
+        echo "=== MEDIATOR DEMO (CHAT SYSTEM) ===\n\n";
 
-        // Создаем медиатор
+        // Create the mediator
         $mediator = new ChatMediator();
 
-        // Создаем пользователей
+        // Create users
         $alice = UserFactory::createUser('regular', 'Alice', $mediator);
         $bob = UserFactory::createUser('regular', 'Bob', $mediator);
         $charlie = UserFactory::createUser('moderator', 'Charlie', $mediator);
         $diana = UserFactory::createUser('admin', 'Diana', $mediator);
 
-        // Добавляем пользователей в чат
+        // Add users to the chat
         $mediator->addUser($alice);
         $mediator->addUser($bob);
         $mediator->addUser($charlie);
@@ -27,7 +27,7 @@ class ChatDemo
 
         echo "\n--- Chat Activity ---\n";
 
-        // Отправляем сообщения
+        // Send messages
         $alice->sendMessage('Hello everyone!');
         $bob->sendMessage('Hi Alice!', 'Alice');
         $charlie->sendMessage('Welcome to our chat!');

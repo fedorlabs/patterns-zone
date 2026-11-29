@@ -13,8 +13,8 @@ use PatternsZone\Structural\Bridge\NotificationFactory;
 /**
  * Facade Pattern - E-Commerce Facade.
  *
- * Предоставляет упрощенный интерфейс для сложной подсистемы интернет-магазина.
- * Скрывает сложность взаимодействия между различными компонентами.
+ * Provides a simplified interface to the complex e-commerce subsystem.
+ * Hides the complexity of interaction between components.
  */
 class ECommerceFacade
 {
@@ -31,13 +31,13 @@ class ECommerceFacade
     }
 
     /**
-     * Упрощенный метод для добавления товара в корзину.
+     * Simplified method for adding a product to the cart.
      */
     public function addToCart(string $productType, array $productData, int $quantity = 1): bool
     {
         try {
             $product = ProductFactory::createProduct($productType, $productData);
-            $product->setStock(100); // Симуляция наличия товара
+            $product->setStock(100); // Simulated stock availability
 
             $this->cart[] = [
                 'product' => $product,
@@ -53,12 +53,12 @@ class ECommerceFacade
     }
 
     /**
-     * Упрощенный метод для оформления заказа.
+     * Simplified checkout method.
      */
     public function placeOrder(array $customerData, array $shippingData, string $paymentMethod = 'stripe'): array
     {
         try {
-            // Создаем заказ с помощью Builder
+            // Create the order with the Builder
             $orderBuilder = new OrderBuilder();
             $order = $orderBuilder
                 ->setCustomer($customerData['name'], $customerData['email'], $customerData['phone'])
@@ -72,19 +72,19 @@ class ECommerceFacade
                 ->setShippingMethod('standard', 9.99)
                 ->build();
 
-            // Добавляем товары из корзины
+            // Add products from the cart
             foreach ($this->cart as $item) {
                 $order->addProduct($item['product'], $item['quantity']);
             }
 
-            // Обрабатываем платеж
+            // Process the payment
             $paymentResult = $this->processPayment($order->getTotal(), $paymentMethod);
 
             if ($paymentResult['success']) {
-                // Отправляем уведомления
+                // Send notifications
                 $this->sendOrderNotifications($customerData['email'], $order);
 
-                // Очищаем корзину
+                // Clear the cart
                 $this->cart = [];
 
                 return [
@@ -108,7 +108,7 @@ class ECommerceFacade
     }
 
     /**
-     * Упрощенный метод для поиска товаров.
+     * Simplified product search method.
      */
     public function searchProducts(string $query, string $category = ''): array
     {
@@ -132,7 +132,7 @@ class ECommerceFacade
     }
 
     /**
-     * Получить содержимое корзины.
+     * Get cart contents.
      */
     public function getCart(): array
     {
@@ -162,7 +162,7 @@ class ECommerceFacade
     }
 
     /**
-     * Очистить корзину.
+     * Clear the cart.
      */
     public function clearCart(): void
     {
@@ -170,7 +170,7 @@ class ECommerceFacade
     }
 
     /**
-     * Получить доступные категории товаров.
+     * Get available product categories.
      */
     public function getCategories(): array
     {
@@ -179,7 +179,7 @@ class ECommerceFacade
 
     private function processPayment(float $amount, string $paymentMethod): array
     {
-        // Симуляция обработки платежа
+        // Simulated payment processing
         return [
             'success' => true,
             'transaction_id' => uniqid('txn_', true),
@@ -191,18 +191,18 @@ class ECommerceFacade
     private function sendOrderNotifications(string $email, array $order): void
     {
         try {
-            // Отправляем email уведомление
+            // Send email notification
             $emailService = EmailServiceFactory::createAdapter('sendgrid');
             $emailService->sendEmail(
                 $email,
-                'Заказ подтвержден',
-                "Ваш заказ #{$order->getId()} на сумму {$order->getTotal()}€ успешно оформлен.",
+                'Order confirmed',
+                "Your order #{$order->getId()} for {$order->getTotal()}€ has been placed successfully.",
             );
 
-            // Отправляем push уведомление
+            // Send push notification
             $pushChannel = NotificationFactory::createChannel('push');
             $orderNotification = NotificationFactory::createNotification('order', $pushChannel);
-            $orderNotification->send($email, "Заказ #{$order->getId()} подтвержден");
+            $orderNotification->send($email, "Order #{$order->getId()} confirmed");
         } catch (\Exception $e) {
             error_log('Error sending notifications: ' . $e->getMessage());
         }
@@ -210,12 +210,12 @@ class ECommerceFacade
 
     private function initializeProducts(): void
     {
-        // Инициализируем несколько товаров для демонстрации
+        // Initialize a few products for the demo
         $this->products = [
             ProductFactory::createProduct('book', [
                 'name' => 'PHP Design Patterns',
                 'price' => 29.99,
-                'description' => 'Полное руководство по паттернам проектирования в PHP',
+                'description' => 'Complete guide to design patterns in PHP',
                 'author' => 'John Doe',
                 'isbn' => '978-1234567890',
                 'pages' => 350,
@@ -223,18 +223,18 @@ class ECommerceFacade
             ProductFactory::createProduct('electronics', [
                 'name' => 'MacBook Pro',
                 'price' => 1999.99,
-                'description' => 'Профессиональный ноутбук для разработчиков',
+                'description' => 'Professional laptop for developers',
                 'brand' => 'Apple',
                 'model' => 'M2 Pro',
                 'warranty' => 24,
             ]),
             ProductFactory::createProduct('clothing', [
-                'name' => 'Футболка с логотипом',
+                'name' => 'Logo T-Shirt',
                 'price' => 19.99,
-                'description' => 'Удобная хлопковая футболка',
+                'description' => 'Comfortable cotton T-shirt',
                 'size' => 'M',
-                'color' => 'Черная',
-                'material' => '100% хлопок',
+                'color' => 'Black',
+                'material' => '100% cotton',
             ]),
         ];
     }

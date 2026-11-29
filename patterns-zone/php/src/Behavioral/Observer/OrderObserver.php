@@ -7,17 +7,17 @@ namespace PatternsZone\Behavioral\Observer;
 /**
  * Observer Pattern - Order Observer.
  *
- * Позволяет объектам подписываться на события и получать уведомления
- * при изменении состояния заказа.
+ * Lets objects subscribe to events and receive notifications
+ * when the order state changes.
  */
 
-// Интерфейс наблюдателя
+// Observer interface
 interface Observer
 {
     public function update(Subject $subject, string $event, array $data = []): void;
 }
 
-// Интерфейс субъекта
+// Subject interface
 interface Subject
 {
     public function attach(Observer $observer): void;
@@ -27,7 +27,7 @@ interface Subject
     public function notify(string $event, array $data = []): void;
 }
 
-// Конкретный субъект - заказ
+// Concrete subject - order
 class Order implements Subject
 {
     private array $observers = [];
@@ -130,7 +130,7 @@ class Order implements Subject
         ]);
     }
 
-    // Геттеры
+    // Getters
     public function getId(): string
     {
         return $this->id;
@@ -167,7 +167,7 @@ class Order implements Subject
     }
 }
 
-// Конкретные наблюдатели
+// Concrete observers
 class EmailNotificationObserver implements Observer
 {
     private string $adminEmail;
@@ -213,7 +213,7 @@ class InventoryObserver implements Observer
 
     public function __construct()
     {
-        // Инициализируем склад
+        // Initialize inventory
         $this->inventory = [
             'Laptop' => 10,
             'Mouse' => 50,

@@ -7,8 +7,8 @@ namespace PatternsZone\Creational\Prototype;
 /**
  * Prototype Pattern - User Profile.
  *
- * Позволяет клонировать сложные объекты профилей пользователей
- * для создания новых профилей с похожими настройками.
+ * Allows cloning complex user profile objects
+ * to create new profiles with similar settings.
  */
 class UserProfile
 {

@@ -8,9 +8,9 @@ class VisitorDemo
 {
     public function demonstrateVisitor(): void
     {
-        echo "=== ДЕМОНСТРАЦИЯ ПОСЕТИТЕЛЯ ===\n\n";
+        echo "=== VISITOR DEMO ===\n\n";
 
-        // Создаем продукты
+        // Create products
         $book = new Book('PHP Design Patterns', 29.99, 'Complete guide to design patterns', 'John Doe', '978-1234567890', 350);
         $book->setStock(10);
 
@@ -20,19 +20,19 @@ class VisitorDemo
         $shirt = new Clothing('T-Shirt', 19.99, 'Comfortable cotton t-shirt', 'M', 'Black', '100% Cotton');
         $shirt->setStock(20);
 
-        // Создаем заказ
+        // Create an order
         $order = new Order('ORD-001', 'John Doe');
         $order->addItem($book, 1);
         $order->addItem($laptop, 1);
 
-        // Создаем менеджер отчетов
+        // Create the report manager
         $reportManager = new ReportManager();
         $reportManager->addElement($book);
         $reportManager->addElement($laptop);
         $reportManager->addElement($shirt);
         $reportManager->addElement($order);
 
-        // Генерируем различные отчеты
+        // Generate various reports
         echo "--- Inventory Report ---\n";
         $inventoryVisitor = new InventoryReportVisitor();
         $inventoryReport = $reportManager->generateReport($inventoryVisitor);

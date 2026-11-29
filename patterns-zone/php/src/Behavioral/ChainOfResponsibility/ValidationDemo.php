@@ -8,9 +8,9 @@ class ValidationDemo
 {
     public function demonstrateValidation(): void
     {
-        echo "=== ДЕМОНСТРАЦИЯ ЦЕПОЧКИ ОТВЕТСТВЕННОСТИ ===\n\n";
+        echo "=== CHAIN OF RESPONSIBILITY DEMO ===\n\n";
 
-        // Тестовые данные
+        // Test data
         $testData = [
             'name' => 'John Doe',
             'email' => 'john@example.com',
@@ -21,19 +21,19 @@ class ValidationDemo
             'credit_card' => '4532015112830366',
         ];
 
-        // Валидация регистрации пользователя
+        // User registration validation
         echo "--- User Registration Validation ---\n";
         $userChain = ValidationChainFactory::createUserRegistrationChain();
         $userResult = $userChain->handle($testData);
         $this->displayResult($userResult);
 
-        // Валидация заказа
+        // Order validation
         echo "\n--- Order Validation ---\n";
         $orderChain = ValidationChainFactory::createOrderValidationChain();
         $orderResult = $orderChain->handle($testData);
         $this->displayResult($orderResult);
 
-        // Валидация платежа
+        // Payment validation
         echo "\n--- Payment Validation ---\n";
         $paymentChain = ValidationChainFactory::createPaymentValidationChain();
         $paymentResult = $paymentChain->handle($testData);
