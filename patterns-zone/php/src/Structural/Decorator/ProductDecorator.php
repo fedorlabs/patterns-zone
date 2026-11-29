@@ -85,7 +85,7 @@ class DiscountDecorator extends ProductDecorator
     {
         $originalPrice = parent::getPrice();
 
-        return $originalPrice * (1 - $this->discountPercent / 100);
+        return round($originalPrice * (1 - $this->discountPercent / 100), 2);
     }
 
     public function getDescription(): string
@@ -127,7 +127,7 @@ class FastShippingDecorator extends ProductDecorator
 
     public function getTotalPrice(): float
     {
-        return $this->getPrice() + $this->shippingCost;
+        return round($this->getPrice() + $this->shippingCost, 2);
     }
 }
 
@@ -164,7 +164,7 @@ class ExclusiveDecorator extends ProductDecorator
     public function getPrice(): float
     {
         // Эксклюзивные товары стоят на 20% дороже
-        return parent::getPrice() * 1.2;
+        return round(parent::getPrice() * 1.2, 2);
     }
 
     public function isExclusive(): bool
