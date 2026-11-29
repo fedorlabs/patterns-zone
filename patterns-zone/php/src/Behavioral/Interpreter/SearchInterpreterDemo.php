@@ -35,7 +35,13 @@ class SearchInterpreterDemo
             $result = $parser->parse($query)->interpret($products);
 
             foreach ($result as $product) {
-                echo "  - {$product['name']} ({$product['category']}), {$product['price']}€\n";
+                $name = $product['name'] ?? '';
+                $category = $product['category'] ?? '';
+                $price = $product['price'] ?? 0;
+
+                if (\is_scalar($name) && \is_scalar($category) && \is_scalar($price)) {
+                    echo "  - {$name} ({$category}), {$price}€\n";
+                }
             }
 
             if ($result === []) {

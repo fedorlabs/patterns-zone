@@ -384,13 +384,55 @@ class ProductIteratorFactory
     {
         return match ($type) {
             'default' => new ProductIterator($collection),
-            'type' => new ProductTypeIterator($collection, $args[0]),
-            'price_range' => new PriceRangeIterator($collection, $args[0], $args[1]),
+            'type' => new ProductTypeIterator($collection, self::stringArg($args, 0)),
+            'price_range' => new PriceRangeIterator($collection, self::floatArg($args, 0), self::floatArg($args, 1)),
             'in_stock' => new InStockIterator($collection),
             'reverse' => new ReverseProductIterator($collection),
-            'sorted_by_price' => new SortedByPriceIterator($collection, $args[0] ?? true),
+            'sorted_by_price' => new SortedByPriceIterator($collection, self::boolArg($args, 0, true)),
             default => throw new \InvalidArgumentException("Unknown iterator type: {$type}")
         };
+    }
+
+    /**
+     * @param array<int|string, mixed> $args
+     */
+    private static function stringArg(array $args, int $index): string
+    {
+        $value = $args[$index] ?? null;
+
+        if (!\is_string($value)) {
+            throw new \InvalidArgumentException("Iterator argument #{$index} must be a string");
+        }
+
+        return $value;
+    }
+
+    /**
+     * @param array<int|string, mixed> $args
+     */
+    private static function floatArg(array $args, int $index): float
+    {
+        $value = $args[$index] ?? null;
+
+        if (!\is_int($value) && !\is_float($value)) {
+            throw new \InvalidArgumentException("Iterator argument #{$index} must be a number");
+        }
+
+        return (float) $value;
+    }
+
+    /**
+     * @param array<int|string, mixed> $args
+     */
+    private static function boolArg(array $args, int $index, bool $default): bool
+    {
+        $value = $args[$index] ?? $default;
+
+        if (!\is_bool($value)) {
+            throw new \InvalidArgumentException("Iterator argument #{$index} must be a boolean");
+        }
+
+        return $value;
     }
 }
 

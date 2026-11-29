@@ -19,7 +19,8 @@ class CategoryExpression implements Expression
         return array_values(array_filter(
             $products,
             fn (array $product): bool => isset($product['category'])
-                && mb_strtolower((string) $product['category']) === mb_strtolower($this->category),
+                && \is_string($product['category'])
+                && mb_strtolower($product['category']) === mb_strtolower($this->category),
         ));
     }
 }

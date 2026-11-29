@@ -223,6 +223,13 @@ class CachedProductProxy implements ProductInterface
         $this->cache = [];
     }
 
+    /**
+     * @template T
+     *
+     * @param callable(): T $loader
+     *
+     * @return T
+     */
     private function getCachedValue(string $key, callable $loader): mixed
     {
         if (!isset($this->cache[$key]) || $this->isCacheExpired($key)) {
@@ -232,6 +239,7 @@ class CachedProductProxy implements ProductInterface
             ];
         }
 
+        /** @var T */
         return $this->cache[$key]['value'];
     }
 

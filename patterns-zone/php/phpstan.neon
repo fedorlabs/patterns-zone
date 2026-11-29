@@ -1,5 +1,5 @@
 # Static analysis for patterns-zone.
-# Follows the labactive approach: level 8, baseline included as a layer,
+# Level 9 (strict mixed) with a baseline included as a layer;
 # reportUnmatchedIgnoredErrors catches stale entries.
 
 includes:
@@ -11,7 +11,7 @@ includes:
     - phpstan-baseline.neon
 
 parameters:
-    level: 8
+    level: 9
     paths:
         - src/
         - tests/

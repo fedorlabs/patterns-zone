@@ -19,7 +19,8 @@ class NameExpression implements Expression
         return array_values(array_filter(
             $products,
             fn (array $product): bool => isset($product['name'])
-                && mb_stripos((string) $product['name'], $this->needle) !== false,
+                && \is_string($product['name'])
+                && mb_stripos($product['name'], $this->needle) !== false,
         ));
     }
 }
