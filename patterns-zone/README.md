@@ -42,6 +42,10 @@ composer web       # interactive web demo at http://localhost:8000
 
 ![Web interface](screenshots/web-interface.png)
 
+### Make targets (optional convenience)
+
+The repo root has `make` shortcuts that wrap the same Composer commands: `make local-web` (interactive web demo), `make local-demo`, `make local-test`, `make local-analyse`, `make local-install`. Docker targets (`make up`, `make down`, …) manage the full nginx + MySQL + Redis stack. Run `make help` for the full list.
+
 ### Docker (optional)
 
 Docker is only needed for the full web stack (nginx + MySQL + Redis):

@@ -1,6 +1,7 @@
 # Makefile for Patterns Zone - Design Patterns Demo
 
-.PHONY: help build up down restart logs clean test demo web
+.PHONY: help build up down restart logs clean test demo web install analyse \
+	local-install local-demo local-test local-analyse local-web local-cs-fix
 
 # Output colors
 RED=\033[0;31m
@@ -95,6 +96,35 @@ web: ## Open the web interface
 install: ## Install dependencies
 	@echo "$(BLUE)Installing dependencies...$(NC)"
 	docker-compose -f docker-compose.yml -f docker-compose.local.yml exec php composer install
+
+analyse: ## Run full analysis (cs-check + phpstan + tests) in Docker
+	@echo "$(BLUE)Running analysis...$(NC)"
+	docker-compose -f docker-compose.yml -f docker-compose.local.yml exec php composer analyse
+
+# Local development (no Docker required, PHP 8.2+ and Composer on the host)
+local-install: ## Install PHP dependencies locally
+	@echo "$(BLUE)Installing dependencies...$(NC)"
+	cd php && composer install
+
+local-demo: ## Run the demo of all 23 patterns locally
+	@echo "$(BLUE)Running demo...$(NC)"
+	cd php && composer demo
+
+local-test: ## Run tests locally
+	@echo "$(BLUE)Running tests...$(NC)"
+	cd php && composer test
+
+local-analyse: ## Run full analysis (cs-check + phpstan + tests) locally
+	@echo "$(BLUE)Running analysis...$(NC)"
+	cd php && composer analyse
+
+local-web: ## Start the interactive web demo locally (http://localhost:8000)
+	@echo "$(GREEN)Web demo available at: http://localhost:8000$(NC)"
+	cd php && composer web
+
+local-cs-fix: ## Fix code style locally
+	@echo "$(BLUE)Fixing code style...$(NC)"
+	cd php && composer cs-fix
 
 cs-fix: ## Fix code style
 	@echo "$(BLUE)Fixing code style...$(NC)"

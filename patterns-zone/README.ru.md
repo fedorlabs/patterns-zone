@@ -34,6 +34,10 @@ composer web       # интерактивное веб-демо на http://loca
 
 `composer web` поднимает встроенный сервер PHP с интерактивной страницей на `http://localhost:8000`. На каждой из 23 карточек есть кнопка **Run demo**, которая запускает реальный код демо и показывает живой вывод прямо в карточке, плюс кнопка **Clear** для очистки вывода. Docker нужен только для полного веб-стека (nginx + MySQL + Redis) — сама страница демо работает без него.
 
+### Make-цели (опционально, для удобства)
+
+В корне репозитория есть `make`-шорткаты поверх тех же Composer-команд: `make local-web` (интерактивное веб-демо), `make local-demo`, `make local-test`, `make local-analyse`, `make local-install`. Docker-цели (`make up`, `make down`, …) управляют полным стеком nginx + MySQL + Redis. Полный список — `make help`.
+
 ### Docker (опционально)
 
 Docker нужен только для полного веб-стека (nginx + MySQL + Redis):
