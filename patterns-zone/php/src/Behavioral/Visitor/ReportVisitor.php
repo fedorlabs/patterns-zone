@@ -471,6 +471,7 @@ class JSONReportVisitor implements VisitorInterface
 // Manager for working with visitors
 class ReportManager
 {
+    /** @var array<ElementInterface> */
     private array $elements = [];
 
     public function addElement(ElementInterface $element): void

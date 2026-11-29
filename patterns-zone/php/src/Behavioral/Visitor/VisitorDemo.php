@@ -37,14 +37,18 @@ class VisitorDemo
         $inventoryVisitor = new InventoryReportVisitor();
         $inventoryReport = $reportManager->generateReport($inventoryVisitor);
         foreach ($inventoryReport as $line) {
-            echo $line . "\n";
+            if (\is_string($line)) {
+                echo $line . "\n";
+            }
         }
 
         echo "\n--- Price Report ---\n";
         $priceVisitor = new PriceReportVisitor();
         $priceReport = $reportManager->generateReport($priceVisitor);
         foreach ($priceReport as $line) {
-            echo $line . "\n";
+            if (\is_string($line)) {
+                echo $line . "\n";
+            }
         }
         echo "Total Stock Value: {$priceVisitor->getTotalValue()}€\n";
 

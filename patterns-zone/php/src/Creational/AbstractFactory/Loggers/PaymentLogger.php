@@ -58,7 +58,7 @@ class StripeLogger extends PaymentLogger
         $sanitized = $data;
         unset($sanitized['card_number'], $sanitized['cvv']);
 
-        if (isset($sanitized['card_number'])) {
+        if (isset($data['card_number']) && \is_string($data['card_number'])) {
             $sanitized['card_number'] = '****' . substr($data['card_number'], -4);
         }
 
@@ -114,9 +114,9 @@ class PayPalLogger extends PaymentLogger
         $sanitized = $data;
         unset($sanitized['password']);
 
-        if (isset($sanitized['email'])) {
+        if (isset($data['email']) && \is_string($data['email'])) {
             $parts = explode('@', $data['email']);
-            $sanitized['email'] = substr($parts[0], 0, 2) . '***@' . $parts[1];
+            $sanitized['email'] = substr($parts[0], 0, 2) . '***@' . ($parts[1] ?? '');
         }
 
         return $sanitized;
@@ -170,7 +170,7 @@ class BankTransferLogger extends PaymentLogger
         // Remove sensitive data for bank transfer
         $sanitized = $data;
 
-        if (isset($sanitized['account_number'])) {
+        if (isset($data['account_number']) && \is_string($data['account_number'])) {
             $sanitized['account_number'] = '****' . substr($data['account_number'], -4);
         }
 

@@ -12,6 +12,9 @@ namespace PatternsZone\Behavioral\Mediator;
  */
 
 // Mediator interface
+/**
+ * @phpstan-type MessageData array{id: string, sender: string, recipient: string|null, message: string, timestamp: \DateTime, type: string}
+ */
 interface ChatMediatorInterface
 {
     public function sendMessage(string $message, User $sender, ?string $recipient = null): void;
@@ -22,8 +25,14 @@ interface ChatMediatorInterface
 
     public function broadcastMessage(string $message, User $sender): void;
 
+    /**
+     * @return array<string, User>
+     */
     public function getUsers(): array;
 
+    /**
+     * @phpstan-return array<MessageData>
+     */
     public function getMessageHistory(): array;
 }
 
@@ -40,10 +49,15 @@ interface UserInterface
 }
 
 // Concrete mediator - chat system
+/**
+ * @phpstan-import-type MessageData from ChatMediatorInterface
+ */
 class ChatMediator implements ChatMediatorInterface
 {
+    /** @var array<string, User> */
     private array $users = [];
 
+    /** @phpstan-var array<MessageData> */
     private array $messageHistory = [];
 
     public function sendMessage(string $message, User $sender, ?string $recipient = null): void
@@ -102,16 +116,25 @@ class ChatMediator implements ChatMediatorInterface
         echo "Broadcast message from {$sender->getName()}: {$message}\n";
     }
 
+    /**
+     * @return array<string, User>
+     */
     public function getUsers(): array
     {
         return $this->users;
     }
 
+    /**
+     * @phpstan-return array<MessageData>
+     */
     public function getMessageHistory(): array
     {
         return $this->messageHistory;
     }
 
+    /**
+     * @phpstan-return array<MessageData>
+     */
     public function getMessagesForUser(string $userId, int $limit = 10): array
     {
         $userMessages = array_filter($this->messageHistory, function ($msg) use ($userId) {
@@ -251,6 +274,9 @@ class Administrator extends User
         echo "User {$userName} has been promoted to moderator by admin {$this->name}\n";
     }
 
+    /**
+     * @return array{total_users: int, total_messages: int, online_users: array<string>}
+     */
     public function getSystemStats(): array
     {
         return [

@@ -12,8 +12,16 @@ namespace PatternsZone\Behavioral\Memento;
  */
 
 // State snapshot interface
+/**
+ * @phpstan-type OrderItem array{product: string, quantity: int, price: float, total: float}
+ * @phpstan-type OrderNote array{note: string, timestamp: \DateTime}
+ * @phpstan-type OrderState array{id: string, customer_name: string, status: string, total: float, items: array<OrderItem>, created_at: \DateTime, updated_at: \DateTime, notes: array<OrderNote>}
+ */
 interface MementoInterface
 {
+    /**
+     * @phpstan-return OrderState
+     */
     public function getState(): array;
 
     public function getTimestamp(): \DateTime;
@@ -22,14 +30,21 @@ interface MementoInterface
 }
 
 // Order state snapshot
+/**
+ * @phpstan-import-type OrderState from MementoInterface
+ */
 class OrderMemento implements MementoInterface
 {
+    /** @phpstan-var OrderState */
     private array $state;
 
     private \DateTime $timestamp;
 
     private string $description;
 
+    /**
+     * @phpstan-param OrderState $state
+     */
     public function __construct(array $state, string $description = '')
     {
         $this->state = $state;
@@ -37,6 +52,9 @@ class OrderMemento implements MementoInterface
         $this->description = $description;
     }
 
+    /**
+     * @phpstan-return OrderState
+     */
     public function getState(): array
     {
         return $this->state;
@@ -62,6 +80,10 @@ interface OriginatorInterface
 }
 
 // Order - the object whose state needs saving
+/**
+ * @phpstan-import-type OrderItem from MementoInterface
+ * @phpstan-import-type OrderNote from MementoInterface
+ */
 class Order implements OriginatorInterface
 {
     private string $id;
@@ -72,12 +94,14 @@ class Order implements OriginatorInterface
 
     private float $total;
 
+    /** @phpstan-var array<OrderItem> */
     private array $items;
 
     private \DateTime $createdAt;
 
     private \DateTime $updatedAt;
 
+    /** @phpstan-var array<OrderNote> */
     private array $notes;
 
     public function __construct(string $id, string $customerName)
@@ -188,6 +212,9 @@ class Order implements OriginatorInterface
         return $this->total;
     }
 
+    /**
+     * @phpstan-return array<OrderItem>
+     */
     public function getItems(): array
     {
         return $this->items;
@@ -203,6 +230,9 @@ class Order implements OriginatorInterface
         return $this->updatedAt;
     }
 
+    /**
+     * @phpstan-return array<OrderNote>
+     */
     public function getNotes(): array
     {
         return $this->notes;
@@ -212,6 +242,7 @@ class Order implements OriginatorInterface
 // Snapshot caretaker
 class OrderCaretaker
 {
+    /** @var array<MementoInterface> */
     private array $mementos = [];
 
     private Order $order;
@@ -259,6 +290,9 @@ class OrderCaretaker
         return true;
     }
 
+    /**
+     * @return array<MementoInterface>
+     */
     public function getSnapshots(): array
     {
         return $this->mementos;
@@ -275,6 +309,9 @@ class OrderCaretaker
         echo "All snapshots cleared\n";
     }
 
+    /**
+     * @return array<array{index: int|string, description: string, timestamp: string}>
+     */
     public function getSnapshotInfo(): array
     {
         $info = [];
@@ -322,6 +359,7 @@ class LimitedOrderCaretaker extends OrderCaretaker
 // Snapshot manager for multiple orders
 class OrderSnapshotManager
 {
+    /** @var array<string, OrderCaretaker> */
     private array $caretakers = [];
 
     public function createCaretaker(Order $order, int $maxSnapshots = 10): OrderCaretaker
@@ -363,6 +401,9 @@ class OrderSnapshotManager
         return false;
     }
 
+    /**
+     * @return array<string, array<array{index: int|string, description: string, timestamp: string}>>
+     */
     public function getAllSnapshotsInfo(): array
     {
         $info = [];

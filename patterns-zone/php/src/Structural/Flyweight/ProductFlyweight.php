@@ -152,6 +152,7 @@ class ProductFlyweight
 // Flyweight factory
 class ProductFlyweightFactory
 {
+    /** @var array<string, ProductFlyweight> */
     private array $flyweights = [];
 
     public function getFlyweight(string $category, string $brand, string $material, array $specifications = []): ProductFlyweight
@@ -211,6 +212,7 @@ class ProductCatalog
 {
     private ProductFlyweightFactory $factory;
 
+    /** @var array<ProductContext> */
     private array $products = [];
 
     public function __construct()
@@ -236,6 +238,9 @@ class ProductCatalog
         $this->products[] = new ProductContext($flyweight, $extrinsicState);
     }
 
+    /**
+     * @return array<ProductContext>
+     */
     public function getAllProducts(): array
     {
         return $this->products;

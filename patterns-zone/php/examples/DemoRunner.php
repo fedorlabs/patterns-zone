@@ -163,7 +163,8 @@ class DemoRunner
 
         echo "Created order:\n";
         echo "- ID: {$order->getId()}\n";
-        echo "- Customer: {$order->getCustomer()['name']}\n";
+        $customerName = $order->getCustomer()['name'] ?? 'Unknown';
+        echo "- Customer: {$customerName}\n";
         echo '- Products: ' . count($order->getProducts()) . "\n";
         echo "- Total: {$order->getTotal()}€\n\n";
     }

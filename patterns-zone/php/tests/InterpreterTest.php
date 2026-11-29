@@ -21,6 +21,7 @@ use PHPUnit\Framework\TestCase;
 #[CoversClass(OrExpression::class)]
 class InterpreterTest extends TestCase
 {
+    /** @var array<int, array<string, mixed>> */
     private array $products;
 
     protected function setUp(): void

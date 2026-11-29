@@ -18,6 +18,7 @@ abstract class MenuComponent
 
     protected string $url;
 
+    /** @var array<MenuComponent> */
     protected array $children = [];
 
     public function __construct(string $name, string $url = '#')
@@ -63,6 +64,9 @@ class MenuItem extends MenuComponent
         throw new \Exception('Cannot remove from a menu item');
     }
 
+    /**
+     * @return array<MenuComponent>
+     */
     public function getChildren(): array
     {
         return [];
@@ -99,6 +103,9 @@ class MenuGroup extends MenuComponent
         });
     }
 
+    /**
+     * @return array<MenuComponent>
+     */
     public function getChildren(): array
     {
         return $this->children;
@@ -133,6 +140,9 @@ class MainMenu extends MenuComponent
         });
     }
 
+    /**
+     * @return array<MenuComponent>
+     */
     public function getChildren(): array
     {
         return $this->children;

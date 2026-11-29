@@ -142,7 +142,7 @@ function demonstrateBuilder(): array
         'success' => true,
         'data' => [
             'order_id' => $order->getId(),
-            'customer' => $order->getCustomer()['name'],
+            'customer' => $order->getCustomer()['name'] ?? 'Unknown',
             'total' => $order->getTotal(),
             'items_count' => count($order->getProducts()),
             'message' => 'Builder creates complex objects step by step',

@@ -292,6 +292,9 @@ class OrderStateFactory
         };
     }
 
+    /**
+     * @return array<string>
+     */
     public static function getAvailableStates(): array
     {
         return ['pending', 'confirmed', 'shipped', 'delivered', 'cancelled'];
@@ -301,6 +304,7 @@ class OrderStateFactory
 // Order manager for the demo
 class OrderManager
 {
+    /** @var array<string, Order> */
     private array $orders = [];
 
     public function createOrder(string $customerName, float $total = 0): Order
@@ -319,11 +323,17 @@ class OrderManager
         return $this->orders[$orderId] ?? null;
     }
 
+    /**
+     * @return array<string, Order>
+     */
     public function getAllOrders(): array
     {
         return $this->orders;
     }
 
+    /**
+     * @return array<string, Order>
+     */
     public function getOrdersByState(string $stateName): array
     {
         $state = OrderStateFactory::createState($stateName);
@@ -344,6 +354,9 @@ class OrderManager
         }
     }
 
+    /**
+     * @return array<string, int>
+     */
     public function getOrderStatistics(): array
     {
         $stats = [];

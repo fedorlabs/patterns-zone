@@ -22,10 +22,16 @@ interface Command
 }
 
 // Command receiver - order system
+/**
+ * @phpstan-type OrderItem array{product: string, quantity: int, price: float, total: float}
+ * @phpstan-type OrderData array{id: string, customer: string, items: array<OrderItem>, status: string, total: float, created_at: \DateTime}
+ */
 class OrderSystem
 {
+    /** @var array<string, OrderData> */
     private array $orders = [];
 
+    /** @var array<string, int> */
     private array $inventory = [];
 
     public function __construct()
@@ -49,7 +55,7 @@ class OrderSystem
             'customer' => $customerName,
             'items' => [],
             'status' => 'created',
-            'total' => 0,
+            'total' => 0.0,
             'created_at' => new \DateTime(),
         ];
 
@@ -91,14 +97,17 @@ class OrderSystem
             return false;
         }
 
-        foreach ($this->orders[$orderId]['items'] as $index => $item) {
+        $order = $this->orders[$orderId];
+
+        foreach ($order['items'] as $index => $item) {
             if ($item['product'] === $product) {
                 $quantity = $item['quantity'];
                 $total = $item['total'];
 
-                unset($this->orders[$orderId]['items'][$index]);
-                $this->orders[$orderId]['items'] = array_values($this->orders[$orderId]['items']);
-                $this->orders[$orderId]['total'] -= $total;
+                unset($order['items'][$index]);
+                $order['items'] = array_values($order['items']);
+                $order['total'] -= $total;
+                $this->orders[$orderId] = $order;
                 $this->inventory[$product] += $quantity;
 
                 echo "Removed {$product} from order {$orderId}\n";
@@ -139,11 +148,17 @@ class OrderSystem
         return true;
     }
 
+    /**
+     * @phpstan-return OrderData|null
+     */
     public function getOrder(string $orderId): ?array
     {
         return $this->orders[$orderId] ?? null;
     }
 
+    /**
+     * @return array<string, int>
+     */
     public function getInventory(): array
     {
         return $this->inventory;
@@ -323,8 +338,10 @@ class CancelOrderCommand implements Command
 // Invoker - the object that invokes commands
 class OrderInvoker
 {
+    /** @var array<Command> */
     private array $commandHistory = [];
 
+    /** @var array<Command> */
     private array $undoHistory = [];
 
     public function executeCommand(Command $command): bool
@@ -362,11 +379,17 @@ class OrderInvoker
         return $result;
     }
 
+    /**
+     * @return array<Command>
+     */
     public function getCommandHistory(): array
     {
         return $this->commandHistory;
     }
 
+    /**
+     * @return array<Command>
+     */
     public function getUndoHistory(): array
     {
         return $this->undoHistory;
@@ -382,8 +405,12 @@ class OrderInvoker
 // Macro command - executes several commands as one
 class MacroCommand implements Command
 {
+    /** @var array<Command> */
     private array $commands;
 
+    /**
+     * @param array<Command> $commands
+     */
     public function __construct(array $commands)
     {
         $this->commands = $commands;

@@ -13,18 +13,25 @@ class Order
 {
     private string $id;
 
+    /** @var array{name?: string, email?: string, phone?: string} */
     private array $customer = [];
 
+    /** @var array<array{product: Product, quantity: int, price: float}> */
     private array $products = [];
 
+    /** @var array{address?: string, city?: string, postal_code?: string, country?: string} */
     private array $shippingAddress = [];
 
+    /** @var array<string, mixed> */
     private array $billingAddress = [];
 
+    /** @var array<string, mixed> */
     private array $paymentMethod = [];
 
+    /** @var array<string, mixed> */
     private array $shippingMethod = [];
 
+    /** @var array<array{code: string, amount: float}> */
     private array $discounts = [];
 
     private string $notes = '';
@@ -158,6 +165,9 @@ class Order
         return $this->products;
     }
 
+    /**
+     * @return array{name?: string, email?: string, phone?: string}
+     */
     public function getCustomer(): array
     {
         return $this->customer;

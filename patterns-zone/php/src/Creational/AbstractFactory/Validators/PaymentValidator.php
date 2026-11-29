@@ -23,15 +23,15 @@ class StripeValidator extends PaymentValidator
     {
         $errors = [];
 
-        if (!isset($data['card_number']) || !$this->isValidCardNumber($data['card_number'])) {
+        if (!isset($data['card_number']) || !\is_string($data['card_number']) || !$this->isValidCardNumber($data['card_number'])) {
             $errors[] = 'Invalid card number';
         }
 
-        if (!isset($data['expiry_date']) || !$this->isValidExpiryDate($data['expiry_date'])) {
+        if (!isset($data['expiry_date']) || !\is_string($data['expiry_date']) || !$this->isValidExpiryDate($data['expiry_date'])) {
             $errors[] = 'Invalid expiry date';
         }
 
-        if (!isset($data['cvv']) || !$this->isValidCvv($data['cvv'])) {
+        if (!isset($data['cvv']) || !\is_string($data['cvv']) || !$this->isValidCvv($data['cvv'])) {
             $errors[] = 'Invalid CVV';
         }
 
@@ -82,7 +82,7 @@ class PayPalValidator extends PaymentValidator
             $errors[] = 'Invalid PayPal email';
         }
 
-        if (!isset($data['password']) || \strlen($data['password']) < 6) {
+        if (!isset($data['password']) || !\is_string($data['password']) || \strlen($data['password']) < 6) {
             $errors[] = 'Invalid PayPal password';
         }
 
@@ -110,11 +110,11 @@ class BankTransferValidator extends PaymentValidator
     {
         $errors = [];
 
-        if (!isset($data['account_number']) || !$this->isValidAccountNumber($data['account_number'])) {
+        if (!isset($data['account_number']) || !\is_string($data['account_number']) || !$this->isValidAccountNumber($data['account_number'])) {
             $errors[] = 'Invalid account number';
         }
 
-        if (!isset($data['routing_number']) || !$this->isValidRoutingNumber($data['routing_number'])) {
+        if (!isset($data['routing_number']) || !\is_string($data['routing_number']) || !$this->isValidRoutingNumber($data['routing_number'])) {
             $errors[] = 'Invalid routing number';
         }
 
@@ -150,8 +150,12 @@ class ValidationResult
 {
     private bool $isValid;
 
+    /** @var array<string> */
     private array $errors;
 
+    /**
+     * @param array<string> $errors
+     */
     public function __construct(bool $isValid, array $errors = [])
     {
         $this->isValid = $isValid;
@@ -163,6 +167,9 @@ class ValidationResult
         return $this->isValid;
     }
 
+    /**
+     * @return array<string>
+     */
     public function getErrors(): array
     {
         return $this->errors;

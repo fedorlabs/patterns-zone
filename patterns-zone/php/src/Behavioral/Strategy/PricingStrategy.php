@@ -59,6 +59,7 @@ class LoyaltyDiscountStrategy implements PricingStrategy
 // Bulk discount strategy
 class BulkDiscountStrategy implements PricingStrategy
 {
+    /** @var array<int, float> */
     private array $tiers;
 
     public function __construct()
@@ -95,6 +96,7 @@ class BulkDiscountStrategy implements PricingStrategy
 // Seasonal discount strategy
 class SeasonalPricingStrategy implements PricingStrategy
 {
+    /** @var array<string, float> */
     private array $seasonalMultipliers;
 
     public function __construct()
@@ -109,7 +111,12 @@ class SeasonalPricingStrategy implements PricingStrategy
 
     public function calculatePrice(float $basePrice, array $context = []): float
     {
-        $season = $context['season'] ?? $this->getCurrentSeason();
+        $season = $context['season'] ?? null;
+
+        if (!\is_string($season)) {
+            $season = $this->getCurrentSeason();
+        }
+
         $multiplier = $this->seasonalMultipliers[$season] ?? 1.0;
 
         return $basePrice * $multiplier;
@@ -138,8 +145,10 @@ class DynamicPricingStrategy implements PricingStrategy
 {
     public function calculatePrice(float $basePrice, array $context = []): float
     {
-        $demand = $context['demand'] ?? 0.5; // 0.0 - low demand, 1.0 - high demand
-        $competitorPrice = $context['competitor_price'] ?? $basePrice;
+        $demandRaw = $context['demand'] ?? null; // 0.0 - low demand, 1.0 - high demand
+        $demand = is_numeric($demandRaw) ? (float) $demandRaw : 0.5;
+        $competitorPriceRaw = $context['competitor_price'] ?? null;
+        $competitorPrice = is_numeric($competitorPriceRaw) ? (float) $competitorPriceRaw : $basePrice;
         $inventory = $context['inventory'] ?? 100;
 
         // Raise the price when demand is high
@@ -212,22 +221,38 @@ class PricingContext
 // Factory for creating strategies
 class PricingStrategyFactory
 {
+    /**
+     * @param array<string, mixed> $params
+     */
     public static function createStrategy(string $type, array $params = []): PricingStrategy
     {
         return match ($type) {
             'regular' => new RegularPricingStrategy(),
-            'loyalty' => new LoyaltyDiscountStrategy($params['discount'] ?? 10.0),
+            'loyalty' => new LoyaltyDiscountStrategy(self::floatParam($params, 'discount', 10.0)),
             'bulk' => new BulkDiscountStrategy(),
             'seasonal' => new SeasonalPricingStrategy(),
             'dynamic' => new DynamicPricingStrategy(),
-            'vip' => new VIPPricingStrategy($params['discount'] ?? 20.0),
+            'vip' => new VIPPricingStrategy(self::floatParam($params, 'discount', 20.0)),
             default => throw new \InvalidArgumentException("Unknown pricing strategy: {$type}")
         };
     }
 
+    /**
+     * @return array<string>
+     */
     public static function getAvailableStrategies(): array
     {
         return ['regular', 'loyalty', 'bulk', 'seasonal', 'dynamic', 'vip'];
+    }
+
+    /**
+     * @param array<string, mixed> $params
+     */
+    private static function floatParam(array $params, string $key, float $default): float
+    {
+        $value = $params[$key] ?? null;
+
+        return is_numeric($value) ? (float) $value : $default;
     }
 }
 

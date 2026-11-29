@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 namespace PatternsZone\Structural\Facade;
 
+use PatternsZone\Creational\Builder\Order;
 use PatternsZone\Creational\Builder\OrderBuilder;
 use PatternsZone\Creational\Factory\ProductFactory;
+use PatternsZone\Creational\Factory\Products\Product;
 use PatternsZone\Creational\Singleton\DatabaseConnection;
 use PatternsZone\Structural\Adapter\EmailServiceFactory;
 use PatternsZone\Structural\Bridge\NotificationFactory;
@@ -15,13 +17,22 @@ use PatternsZone\Structural\Bridge\NotificationFactory;
  *
  * Provides a simplified interface to the complex e-commerce subsystem.
  * Hides the complexity of interaction between components.
+ *
+ * @phpstan-type CustomerData array{name: string, email: string, phone: string}
+ * @phpstan-type ShippingData array{address: string, city: string, postal_code: string, country: string}
+ * @phpstan-type PaymentResult array{success: bool, transaction_id: string, amount: float, method: string}
+ * @phpstan-type OrderResult array{success: bool, order_id?: string, total?: float, payment_transaction_id?: string, error?: string}
+ * @phpstan-type SearchResult array{name: string, price: float, type: string, description: string}
+ * @phpstan-type CartItem array{product: Product, quantity: int}
  */
 class ECommerceFacade
 {
     private DatabaseConnection $database;
 
+    /** @var array<CartItem> */
     private array $cart = [];
 
+    /** @var array<Product> */
     private array $products = [];
 
     public function __construct()
@@ -32,6 +43,8 @@ class ECommerceFacade
 
     /**
      * Simplified method for adding a product to the cart.
+     *
+     * @param array<string, mixed> $productData
      */
     public function addToCart(string $productType, array $productData, int $quantity = 1): bool
     {
@@ -54,6 +67,11 @@ class ECommerceFacade
 
     /**
      * Simplified checkout method.
+     *
+     * @phpstan-param CustomerData $customerData
+     * @phpstan-param ShippingData $shippingData
+     *
+     * @phpstan-return OrderResult
      */
     public function placeOrder(array $customerData, array $shippingData, string $paymentMethod = 'stripe'): array
     {
@@ -109,6 +127,8 @@ class ECommerceFacade
 
     /**
      * Simplified product search method.
+     *
+     * @phpstan-return array<SearchResult>
      */
     public function searchProducts(string $query, string $category = ''): array
     {
@@ -133,11 +153,13 @@ class ECommerceFacade
 
     /**
      * Get cart contents.
+     *
+     * @return array{items: array<array{name: string, price: float, quantity: int, total: float}>, total: float, item_count: int}
      */
     public function getCart(): array
     {
         $cartData = [];
-        $total = 0;
+        $total = 0.0;
 
         foreach ($this->cart as $item) {
             $product = $item['product'];
@@ -177,6 +199,9 @@ class ECommerceFacade
         return ProductFactory::getSupportedTypes();
     }
 
+    /**
+     * @phpstan-return PaymentResult
+     */
     private function processPayment(float $amount, string $paymentMethod): array
     {
         // Simulated payment processing
@@ -188,7 +213,7 @@ class ECommerceFacade
         ];
     }
 
-    private function sendOrderNotifications(string $email, array $order): void
+    private function sendOrderNotifications(string $email, Order $order): void
     {
         try {
             // Send email notification

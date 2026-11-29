@@ -47,6 +47,7 @@ interface ProductCollectionInterface
 // Concrete product collection
 class ProductCollection implements ProductCollectionInterface
 {
+    /** @var array<Product> */
     private array $products = [];
 
     public function addProduct(Product $product): void
@@ -77,6 +78,9 @@ class ProductCollection implements ProductCollectionInterface
         return new ProductIterator($this);
     }
 
+    /**
+     * @return array<Product>
+     */
     public function getProducts(): array
     {
         return $this->products;
@@ -130,6 +134,7 @@ class ProductTypeIterator implements ProductIteratorInterface
 
     private int $position = 0;
 
+    /** @var array<Product> */
     private array $filteredProducts = [];
 
     public function __construct(ProductCollection $collection, string $type)
@@ -185,6 +190,7 @@ class PriceRangeIterator implements ProductIteratorInterface
 
     private int $position = 0;
 
+    /** @var array<Product> */
     private array $filteredProducts = [];
 
     public function __construct(ProductCollection $collection, float $minPrice, float $maxPrice)
@@ -237,6 +243,7 @@ class InStockIterator implements ProductIteratorInterface
 
     private int $position = 0;
 
+    /** @var array<Product> */
     private array $filteredProducts = [];
 
     public function __construct(ProductCollection $collection)
@@ -287,6 +294,7 @@ class ReverseProductIterator implements ProductIteratorInterface
 
     private int $position;
 
+    /** @var array<Product> */
     private array $products;
 
     public function __construct(ProductCollection $collection)
@@ -331,6 +339,7 @@ class SortedByPriceIterator implements ProductIteratorInterface
 
     private int $position = 0;
 
+    /** @var array<Product> */
     private array $sortedProducts = [];
 
     public function __construct(ProductCollection $collection, bool $ascending = true)

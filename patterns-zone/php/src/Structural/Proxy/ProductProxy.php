@@ -169,6 +169,7 @@ class CachedProductProxy implements ProductInterface
 {
     private RealProduct $realProduct;
 
+    /** @var array<string, array{value: mixed, timestamp: int}> */
     private array $cache = [];
 
     private int $cacheExpiry = 300; // 5 minutes

@@ -50,10 +50,16 @@ class ValidationResult
 {
     private bool $isValid;
 
+    /** @var array<string> */
     private array $errors;
 
+    /** @var array<string> */
     private array $warnings;
 
+    /**
+     * @param array<string> $errors
+     * @param array<string> $warnings
+     */
     public function __construct(bool $isValid = true, array $errors = [], array $warnings = [])
     {
         $this->isValid = $isValid;
@@ -66,11 +72,17 @@ class ValidationResult
         return $this->isValid;
     }
 
+    /**
+     * @return array<string>
+     */
     public function getErrors(): array
     {
         return $this->errors;
     }
 
+    /**
+     * @return array<string>
+     */
     public function getWarnings(): array
     {
         return $this->warnings;
@@ -101,8 +113,12 @@ class ValidationResult
 // Concrete validation handlers
 class RequiredFieldsValidationHandler extends BaseValidationHandler
 {
+    /** @var array<string> */
     private array $requiredFields;
 
+    /**
+     * @param array<string> $requiredFields
+     */
     public function __construct(array $requiredFields)
     {
         $this->requiredFields = $requiredFields;
@@ -144,8 +160,8 @@ class PhoneValidationHandler extends BaseValidationHandler
     {
         $result = new ValidationResult();
 
-        if (isset($data['phone'])) {
-            $phone = preg_replace('/[^0-9+]/', '', $data['phone']);
+        if (isset($data['phone']) && \is_scalar($data['phone'])) {
+            $phone = preg_replace('/[^0-9+]/', '', (string) $data['phone']) ?? '';
             if (\strlen($phone) < 10) {
                 $result->addError('Phone number must be at least 10 digits');
             }
@@ -168,7 +184,7 @@ class PasswordValidationHandler extends BaseValidationHandler
     {
         $result = new ValidationResult();
 
-        if (isset($data['password'])) {
+        if (isset($data['password']) && \is_string($data['password'])) {
             $password = $data['password'];
 
             if (\strlen($password) < $this->minLength) {
@@ -212,7 +228,7 @@ class AgeValidationHandler extends BaseValidationHandler
     {
         $result = new ValidationResult();
 
-        if (isset($data['age'])) {
+        if (isset($data['age']) && is_numeric($data['age'])) {
             $age = (int) $data['age'];
 
             if ($age < $this->minAge) {
@@ -234,8 +250,8 @@ class CreditCardValidationHandler extends BaseValidationHandler
     {
         $result = new ValidationResult();
 
-        if (isset($data['credit_card'])) {
-            $cardNumber = preg_replace('/[^0-9]/', '', $data['credit_card']);
+        if (isset($data['credit_card']) && \is_scalar($data['credit_card'])) {
+            $cardNumber = preg_replace('/[^0-9]/', '', (string) $data['credit_card']) ?? '';
 
             if (\strlen($cardNumber) < 13 || \strlen($cardNumber) > 19) {
                 $result->addError('Invalid credit card number length');
@@ -278,7 +294,7 @@ class AddressValidationHandler extends BaseValidationHandler
     {
         $result = new ValidationResult();
 
-        if (isset($data['address'])) {
+        if (isset($data['address']) && \is_string($data['address'])) {
             $address = $data['address'];
 
             if (\strlen($address) < 10) {
@@ -301,6 +317,9 @@ class ValidationChainBuilder
 
     private ?ValidationHandler $lastHandler = null;
 
+    /**
+     * @param array<string> $fields
+     */
     public function addRequiredFields(array $fields): self
     {
         $handler = new RequiredFieldsValidationHandler($fields);

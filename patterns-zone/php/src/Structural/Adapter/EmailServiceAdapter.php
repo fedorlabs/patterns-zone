@@ -16,12 +16,20 @@ interface EmailServiceInterface
 {
     public function sendEmail(string $to, string $subject, string $body): bool;
 
+    /**
+     * @param array<string> $recipients
+     *
+     * @return array<bool>
+     */
     public function sendBulkEmail(array $recipients, string $subject, string $body): array;
 }
 
 // External SendGrid service (the one we adapt)
 class SendGridService
 {
+    /**
+     * @return array{success: bool, message_id: string, status: string}
+     */
     public function send(string $recipient, string $subject, string $content): array
     {
         // Simulated SendGrid API sending
@@ -32,6 +40,11 @@ class SendGridService
         ];
     }
 
+    /**
+     * @param array<string> $recipients
+     *
+     * @return array<array{success: bool, message_id: string, status: string}>
+     */
     public function sendMultiple(array $recipients, string $subject, string $content): array
     {
         $results = [];
@@ -52,6 +65,11 @@ class MailgunService
         return true;
     }
 
+    /**
+     * @param array<string> $to
+     *
+     * @return array<bool>
+     */
     public function sendBulkMessages(array $to, string $subject, string $text): array
     {
         $results = [];
@@ -77,14 +95,19 @@ class SendGridAdapter implements EmailServiceInterface
     {
         $result = $this->sendGridService->send($to, $subject, $body);
 
-        return $result['success'] ?? false;
+        return $result['success'];
     }
 
+    /**
+     * @param array<string> $recipients
+     *
+     * @return array<bool>
+     */
     public function sendBulkEmail(array $recipients, string $subject, string $body): array
     {
         $results = $this->sendGridService->sendMultiple($recipients, $subject, $body);
 
-        return array_map(fn ($result) => $result['success'] ?? false, $results);
+        return array_map(fn ($result) => $result['success'], $results);
     }
 }
 
@@ -103,6 +126,11 @@ class MailgunAdapter implements EmailServiceInterface
         return $this->mailgunService->sendMessage($to, $subject, $body);
     }
 
+    /**
+     * @param array<string> $recipients
+     *
+     * @return array<bool>
+     */
     public function sendBulkEmail(array $recipients, string $subject, string $body): array
     {
         return $this->mailgunService->sendBulkMessages($recipients, $subject, $body);

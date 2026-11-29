@@ -17,7 +17,7 @@ Every pattern is executable code you can run, inspect and test — not just slid
 - 🐘 **All 23 GoF patterns** implemented in PHP 8.2+ (tested on PHP 8.5)
 - ▶️ **Runnable demos** — a single `composer demo` walks through every pattern
 - 🧪 **Tests** with PHPUnit 10
-- 🧹 **Code quality tooling** — php-cs-fixer (strict rules) and PHPStan level 9
+- 🧹 **Code quality tooling** — php-cs-fixer (strict rules) and PHPStan level max
 - 🌐 **Optional web demo** — built-in PHP server or Docker (nginx + MySQL + Redis)
 - 🔍 **Interpreter bonus** — a small search-query language for the product catalog
 
@@ -54,7 +54,7 @@ composer demo      # terminal demo of all patterns
 composer test      # PHPUnit
 composer cs-fix    # fix code style (php-cs-fixer)
 composer cs-check  # check code style
-composer phpstan   # static analysis (level 9)
+composer phpstan   # static analysis (level max)
 composer analyse   # cs-check + phpstan + tests
 composer web       # web demo on http://localhost:8000
 ```
@@ -73,7 +73,7 @@ patterns-zone/
     ├── examples/           # DemoRunner — walks through all patterns
     ├── public/             # web demo
     ├── tests/              # PHPUnit tests
-    ├── phpstan.neon        # PHPStan config (level 9 + baseline)
+    ├── phpstan.neon        # PHPStan config (level max + baseline)
     └── .php-cs-fixer.php   # strict code-style rules
 ```
 
@@ -93,7 +93,7 @@ All demos run in the context of an online store: products, orders, pricing, noti
 ## 🧪 Quality gates
 
 - **php-cs-fixer** — strict ruleset (PSR-12, `declare(strict_types=1)`, ordered imports, trailing commas)
-- **PHPStan level 9** with a small baseline for legacy typing debt; new errors fail the gate
+- **PHPStan level max** with a small baseline for legacy typing debt; new errors fail the gate
 - **PHPUnit 10** with strict coverage metadata
 
 Run everything at once: `composer analyse`.

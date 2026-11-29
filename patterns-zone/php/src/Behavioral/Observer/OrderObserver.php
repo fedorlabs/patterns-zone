@@ -14,6 +14,12 @@ namespace PatternsZone\Behavioral\Observer;
 // Observer interface
 interface Observer
 {
+    /**
+     * @param array<string, mixed> $data
+     */
+    /**
+     * @param array<string, mixed> $data
+     */
     public function update(Subject $subject, string $event, array $data = []): void;
 }
 
@@ -24,12 +30,16 @@ interface Subject
 
     public function detach(Observer $observer): void;
 
+    /**
+     * @param array<string, mixed> $data
+     */
     public function notify(string $event, array $data = []): void;
 }
 
 // Concrete subject - order
 class Order implements Subject
 {
+    /** @var array<Observer> */
     private array $observers = [];
 
     private string $id;
@@ -38,6 +48,7 @@ class Order implements Subject
 
     private float $total;
 
+    /** @var array<array{product: string, price: float, quantity: int, total: float}> */
     private array $items = [];
 
     private \DateTime $createdAt;
@@ -146,6 +157,9 @@ class Order implements Subject
         return $this->total;
     }
 
+    /**
+     * @return array<array{product: string, price: float, quantity: int, total: float}>
+     */
     public function getItems(): array
     {
         return $this->items;
@@ -177,6 +191,9 @@ class EmailNotificationObserver implements Observer
         $this->adminEmail = $adminEmail;
     }
 
+    /**
+     * @param array<string, mixed> $data
+     */
     public function update(Subject $subject, string $event, array $data = []): void
     {
         if ($subject instanceof Order) {
@@ -184,6 +201,9 @@ class EmailNotificationObserver implements Observer
         }
     }
 
+    /**
+     * @param array<string, mixed> $data
+     */
     private function sendEmailNotification(Order $order, string $event, array $data): void
     {
         $subject = "Order Update: {$order->getId()}";
@@ -194,21 +214,41 @@ class EmailNotificationObserver implements Observer
         echo "Message: {$message}\n\n";
     }
 
+    /**
+     * @param array<string, mixed> $data
+     */
     private function getMessageForEvent(string $event, Order $order, array $data): string
     {
+        $product = $this->stringValue($data, 'product');
+        $oldStatus = $this->stringValue($data, 'old_status');
+        $newStatus = $this->stringValue($data, 'new_status');
+        $trackingNumber = $this->stringValue($data, 'tracking_number');
+        $reason = $this->stringValue($data, 'reason');
+
         return match ($event) {
-            'item_added' => "Item '{$data['product']}' added to order {$order->getId()}",
-            'status_changed' => "Order {$order->getId()} status changed from {$data['old_status']} to {$data['new_status']}",
+            'item_added' => "Item '{$product}' added to order {$order->getId()}",
+            'status_changed' => "Order {$order->getId()} status changed from {$oldStatus} to {$newStatus}",
             'order_confirmed' => "Order {$order->getId()} confirmed with total {$order->getTotal()}€",
-            'order_shipped' => "Order {$order->getId()} shipped with tracking number {$data['tracking_number']}",
-            'order_cancelled' => "Order {$order->getId()} cancelled. Reason: {$data['reason']}",
+            'order_shipped' => "Order {$order->getId()} shipped with tracking number {$trackingNumber}",
+            'order_cancelled' => "Order {$order->getId()} cancelled. Reason: {$reason}",
             default => "Order {$order->getId()} updated"
         };
+    }
+
+    /**
+     * @param array<string, mixed> $data
+     */
+    private function stringValue(array $data, string $key): string
+    {
+        $value = $data[$key] ?? '';
+
+        return \is_scalar($value) ? (string) $value : '';
     }
 }
 
 class InventoryObserver implements Observer
 {
+    /** @var array<string, int> */
     private array $inventory = [];
 
     public function __construct()
@@ -222,6 +262,9 @@ class InventoryObserver implements Observer
         ];
     }
 
+    /**
+     * @param array<string, mixed> $data
+     */
     public function update(Subject $subject, string $event, array $data = []): void
     {
         if ($subject instanceof Order) {
@@ -229,16 +272,27 @@ class InventoryObserver implements Observer
         }
     }
 
+    /**
+     * @return array<string, int>
+     */
     public function getInventory(): array
     {
         return $this->inventory;
     }
 
+    /**
+     * @param array<string, mixed> $data
+     */
     private function handleInventoryUpdate(Order $order, string $event, array $data): void
     {
         switch ($event) {
             case 'item_added':
-                $this->reserveItem($data['product'], $data['quantity']);
+                $product = $data['product'] ?? null;
+                $quantity = $data['quantity'] ?? null;
+
+                if (\is_string($product) && \is_int($quantity)) {
+                    $this->reserveItem($product, $quantity);
+                }
 
                 break;
 
@@ -280,7 +334,8 @@ class InventoryObserver implements Observer
 
 class AnalyticsObserver implements Observer
 {
-    private array $analytics = [];
+    /** @var array{orders_created: int, orders_confirmed: int, orders_shipped: int, orders_cancelled: int, total_revenue: float} */
+    private array $analytics;
 
     public function __construct()
     {
@@ -289,10 +344,13 @@ class AnalyticsObserver implements Observer
             'orders_confirmed' => 0,
             'orders_shipped' => 0,
             'orders_cancelled' => 0,
-            'total_revenue' => 0,
+            'total_revenue' => 0.0,
         ];
     }
 
+    /**
+     * @param array<string, mixed> $data
+     */
     public function update(Subject $subject, string $event, array $data = []): void
     {
         if ($subject instanceof Order) {
@@ -300,6 +358,9 @@ class AnalyticsObserver implements Observer
         }
     }
 
+    /**
+     * @return array{orders_created: int, orders_confirmed: int, orders_shipped: int, orders_cancelled: int, total_revenue: float}
+     */
     public function getAnalytics(): array
     {
         return $this->analytics;
@@ -331,8 +392,12 @@ class AnalyticsObserver implements Observer
 
 class LoggingObserver implements Observer
 {
+    /** @var array<array{timestamp: string, order_id: string, event: string, data: array<string, mixed>}> */
     private array $logs = [];
 
+    /**
+     * @param array<string, mixed> $data
+     */
     public function update(Subject $subject, string $event, array $data = []): void
     {
         if ($subject instanceof Order) {
@@ -348,6 +413,9 @@ class LoggingObserver implements Observer
         }
     }
 
+    /**
+     * @return array<array{timestamp: string, order_id: string, event: string, data: array<string, mixed>}>
+     */
     public function getLogs(): array
     {
         return $this->logs;

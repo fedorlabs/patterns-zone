@@ -9,12 +9,20 @@ namespace PatternsZone\Behavioral\TemplateMethod;
  *
  * Defines the skeleton of an algorithm in the base class, letting subclasses
  * override individual steps without changing the structure.
+ *
+ * @phpstan-type ReportOrder array{id: string, customer: string, total: float, status: string}
+ * @phpstan-type ReportProduct array{name: string, price: float, stock: int, category: string}
+ * @phpstan-type ReportCustomer array{id: string, name: string, email: string, orders_count: int}
+ * @phpstan-type ReportData array{orders?: array<ReportOrder>, products?: array<ReportProduct>, customers?: array<ReportCustomer>}
  */
 
 // Abstract class with the template method
 abstract class ReportTemplate
 {
     // Template method - defines the algorithm structure
+    /**
+     * @phpstan-param ReportData $data
+     */
     final public function generateReport(array $data): string
     {
         $report = $this->createHeader();
@@ -30,6 +38,9 @@ abstract class ReportTemplate
 
     abstract protected function createTitle(): string;
 
+    /**
+     * @phpstan-param ReportData $data
+     */
     abstract protected function createBody(array $data): string;
 
     abstract protected function createFooter(): string;
@@ -58,6 +69,12 @@ abstract class ReportTemplate
 }
 
 // Concrete implementation - HTML report
+/**
+ * @phpstan-import-type ReportData from ReportTemplate
+ * @phpstan-import-type ReportOrder from ReportTemplate
+ * @phpstan-import-type ReportProduct from ReportTemplate
+ * @phpstan-import-type ReportCustomer from ReportTemplate
+ */
 class HTMLReport extends ReportTemplate
 {
     protected function createHeader(): string
@@ -76,6 +93,9 @@ class HTMLReport extends ReportTemplate
         return $title;
     }
 
+    /**
+     * @phpstan-param ReportData $data
+     */
     protected function createBody(array $data): string
     {
         $body = "<div class='report-content'>\n";
@@ -111,6 +131,9 @@ class HTMLReport extends ReportTemplate
         return $footer;
     }
 
+    /**
+     * @phpstan-param array<ReportOrder> $orders
+     */
     private function createOrdersSection(array $orders): string
     {
         $html = "<h2>Orders Summary</h2>\n";
@@ -132,6 +155,9 @@ class HTMLReport extends ReportTemplate
         return $html;
     }
 
+    /**
+     * @phpstan-param array<ReportProduct> $products
+     */
     private function createProductsSection(array $products): string
     {
         $html = "<h2>Products Summary</h2>\n";
@@ -153,6 +179,9 @@ class HTMLReport extends ReportTemplate
         return $html;
     }
 
+    /**
+     * @phpstan-param array<ReportCustomer> $customers
+     */
     private function createCustomersSection(array $customers): string
     {
         $html = "<h2>Customers Summary</h2>\n";
@@ -176,6 +205,9 @@ class HTMLReport extends ReportTemplate
 }
 
 // Concrete implementation - JSON report
+/**
+ * @phpstan-import-type ReportData from ReportTemplate
+ */
 class JSONReport extends ReportTemplate
 {
     protected function createHeader(): string
@@ -194,6 +226,9 @@ class JSONReport extends ReportTemplate
         return $title;
     }
 
+    /**
+     * @phpstan-param ReportData $data
+     */
     protected function createBody(array $data): string
     {
         $body = '  "data": {' . "\n";
@@ -232,6 +267,12 @@ class JSONReport extends ReportTemplate
 }
 
 // Concrete implementation - CSV report
+/**
+ * @phpstan-import-type ReportData from ReportTemplate
+ * @phpstan-import-type ReportOrder from ReportTemplate
+ * @phpstan-import-type ReportProduct from ReportTemplate
+ * @phpstan-import-type ReportCustomer from ReportTemplate
+ */
 class CSVReport extends ReportTemplate
 {
     protected function createHeader(): string
@@ -252,6 +293,9 @@ class CSVReport extends ReportTemplate
         return $title;
     }
 
+    /**
+     * @phpstan-param ReportData $data
+     */
     protected function createBody(array $data): string
     {
         $body = '';
@@ -283,6 +327,9 @@ class CSVReport extends ReportTemplate
         return $footer;
     }
 
+    /**
+     * @phpstan-param array<ReportOrder> $orders
+     */
     private function createOrdersCSV(array $orders): string
     {
         $csv = "Orders Summary\n";
@@ -303,6 +350,9 @@ class CSVReport extends ReportTemplate
         return $csv;
     }
 
+    /**
+     * @phpstan-param array<ReportProduct> $products
+     */
     private function createProductsCSV(array $products): string
     {
         $csv = "Products Summary\n";
@@ -323,6 +373,9 @@ class CSVReport extends ReportTemplate
         return $csv;
     }
 
+    /**
+     * @phpstan-param array<ReportCustomer> $customers
+     */
     private function createCustomersCSV(array $customers): string
     {
         $csv = "Customers Summary\n";
@@ -357,6 +410,9 @@ class ReportFactory
         };
     }
 
+    /**
+     * @return array<string>
+     */
     public static function getAvailableTypes(): array
     {
         return ['html', 'json', 'csv'];

@@ -11,7 +11,7 @@
 - 🐘 **Все 23 паттерна GoF** на PHP 8.2+ (проверено на PHP 8.5)
 - ▶️ **Запускаемые демо** — одна команда `composer demo` проходит по всем паттернам
 - 🧪 **Тесты** на PHPUnit 10
-- 🧹 **Инструменты качества кода** — php-cs-fixer (строгие правила) и PHPStan level 9
+- 🧹 **Инструменты качества кода** — php-cs-fixer (строгие правила) и PHPStan level max
 - 🌐 **Опциональное веб-демо** — встроенный PHP-сервер или Docker (nginx + MySQL + Redis)
 - 🔍 **Бонус — Interpreter** — небольшой поисковый язык для каталога товаров
 
@@ -46,7 +46,7 @@ composer demo      # терминальное демо всех паттерно
 composer test      # PHPUnit
 composer cs-fix    # исправить стиль кода (php-cs-fixer)
 composer cs-check  # проверить стиль кода
-composer phpstan   # статический анализ (level 9)
+composer phpstan   # статический анализ (level max)
 composer analyse   # cs-check + phpstan + тесты
 composer web       # веб-демо на http://localhost:8000
 ```
@@ -65,7 +65,7 @@ patterns-zone/
     ├── examples/           # DemoRunner — проходит по всем паттернам
     ├── public/             # веб-демо
     ├── tests/              # тесты PHPUnit
-    ├── phpstan.neon        # конфиг PHPStan (level 9 + baseline)
+    ├── phpstan.neon        # конфиг PHPStan (level max + baseline)
     └── .php-cs-fixer.php   # строгие правила стиля
 ```
 
@@ -85,7 +85,7 @@ Observer, Strategy, Command, State, Template Method, Chain of Responsibility, It
 ## 🧪 Гейты качества
 
 - **php-cs-fixer** — строгий набор правил (PSR-12, `declare(strict_types=1)`, ordered imports, trailing commas)
-- **PHPStan level 9** с небольшим baseline под легаси-долг типизации; новые ошибки гейт не пропускает
+- **PHPStan level max** с небольшим baseline под легаси-долг типизации; новые ошибки гейт не пропускает
 - **PHPUnit 10** со строгими метаданными покрытия
 
 Всё сразу: `composer analyse`.
