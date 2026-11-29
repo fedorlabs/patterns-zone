@@ -49,6 +49,43 @@ class DemoRunner
         $this->runIntegratedExample();
     }
 
+    /**
+     * Runs the demo of a single pattern and returns the captured console output.
+     * Used by the web interface (public/index.php).
+     *
+     * @return string|null captured output, or null for an unknown pattern key
+     */
+    public function runPatternDemo(string $pattern): ?string
+    {
+        $method = 'demonstrate' . str_replace(' ', '', ucwords(str_replace('_', ' ', $pattern)));
+
+        if (!method_exists($this, $method)) {
+            return null;
+        }
+
+        ob_start();
+        $this->{$method}();
+        $output = ob_get_clean();
+
+        return is_string($output) ? $output : null;
+    }
+
+    /**
+     * Keys of all patterns available via runPatternDemo().
+     *
+     * @return array<string>
+     */
+    public static function getPatternKeys(): array
+    {
+        return [
+            'singleton', 'factory', 'builder', 'prototype', 'abstract_factory',
+            'adapter', 'bridge', 'composite', 'decorator', 'facade', 'flyweight', 'proxy',
+            'observer', 'strategy', 'command', 'state', 'template_method',
+            'chain_of_responsibility', 'iterator', 'mediator', 'memento',
+            'visitor', 'interpreter',
+        ];
+    }
+
     private function runCreationalPatterns(): void
     {
         echo "📦 CREATIONAL PATTERNS\n";
@@ -532,11 +569,10 @@ class DemoRunner
     }
 }
 
-// Run the demonstration
-if (PHP_SAPI === 'cli') {
-    $demo = new DemoRunner();
-    $demo->runAllDemos();
-} else {
-    echo "This script is meant to be run from the command line.\n";
-    echo "Use: php examples/DemoRunner.php\n";
+// Run the demonstration only when this file is executed directly
+// (not when it is required by the web interface or tests)
+$scriptFilename = $_SERVER['SCRIPT_FILENAME'] ?? '';
+
+if (PHP_SAPI === 'cli' && is_string($scriptFilename) && realpath($scriptFilename) === __FILE__) {
+    (new DemoRunner())->runAllDemos();
 }

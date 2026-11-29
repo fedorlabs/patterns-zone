@@ -1,214 +1,91 @@
 <?php
 require_once __DIR__ . '/../vendor/autoload.php';
 
-use PatternsZone\Behavioral\Observer\EmailNotificationObserver;
-use PatternsZone\Behavioral\Observer\Order;
-use PatternsZone\Behavioral\Strategy\PricingDemo;
-use PatternsZone\Creational\Builder\OrderBuilder;
-use PatternsZone\Creational\Factory\ProductFactory;
-use PatternsZone\Creational\Singleton\DatabaseConnection;
-use PatternsZone\Structural\Facade\ECommerceFacade;
-
-// Handling AJAX requests
-if (isset($_POST['action'])) {
+// AJAX endpoint: runs the demo of a single pattern and returns the captured output
+if (isset($_POST['action']) && $_POST['action'] === 'run_demo') {
     header('Content-Type: application/json');
 
     try {
-        switch ($_POST['action']) {
-            case 'singleton_demo':
-                echo json_encode(demonstrateSingleton());
+        $pattern = $_POST['pattern'] ?? '';
 
-                break;
-
-            case 'factory_demo':
-                echo json_encode(demonstrateFactory());
-
-                break;
-
-            case 'builder_demo':
-                echo json_encode(demonstrateBuilder());
-
-                break;
-
-            case 'facade_demo':
-                echo json_encode(demonstrateFacade());
-
-                break;
-
-            case 'observer_demo':
-                echo json_encode(demonstrateObserver());
-
-                break;
-
-            case 'strategy_demo':
-                echo json_encode(demonstrateStrategy());
-
-                break;
-
-            default:
-                echo json_encode(['error' => 'Unknown action']);
+        if (!is_string($pattern) || $pattern === '') {
+            throw new InvalidArgumentException('Missing pattern key');
         }
-    } catch (Exception $e) {
-        echo json_encode(['error' => $e->getMessage()]);
+
+        require_once __DIR__ . '/../examples/DemoRunner.php';
+
+        $output = (new DemoRunner())->runPatternDemo($pattern);
+
+        if ($output === null) {
+            http_response_code(400);
+            $payload = ['success' => false, 'error' => "Unknown pattern: {$pattern}"];
+        } else {
+            $payload = ['success' => true, 'pattern' => $pattern, 'output' => $output];
+        }
+    } catch (Throwable $e) {
+        http_response_code(500);
+        $payload = ['success' => false, 'error' => $e->getMessage()];
     }
+
+    $json = json_encode($payload, JSON_UNESCAPED_UNICODE);
+
+    if ($json === false) {
+        $json = '{"success":false,"error":"Failed to encode response"}';
+    }
+
+    echo $json;
 
     exit;
 }
 
-function demonstrateSingleton(): array
-{
-    $db1 = DatabaseConnection::getInstance();
-    $db2 = DatabaseConnection::getInstance();
-
-    return [
-        'success' => true,
-        'data' => [
-            'same_instance' => $db1 === $db2,
-            'db1_id' => spl_object_id($db1),
-            'db2_id' => spl_object_id($db2),
-            'message' => 'Singleton ensures a single instance of a class',
+/**
+ * Pattern catalogue used to render the cards.
+ *
+ * @var array<array{title: string, count: string, items: array<array{0: string, 1: string, 2: string, 3: string}>}> $categories
+ */
+$categories = [
+    [
+        'title' => '📦 Creational Patterns',
+        'count' => '5 patterns - object creation',
+        'items' => [
+            ['singleton', '🔒', 'Singleton', 'Ensures a single instance of a class. Used for DB connections, loggers, caches.'],
+            ['factory', '🏭', 'Factory', 'Creates objects without specifying their concrete classes. Makes adding new product types easy.'],
+            ['builder', '🏗️', 'Builder', 'Step-by-step construction of complex objects. Useful for orders with many parameters.'],
+            ['prototype', '📋', 'Prototype', 'Creating objects by cloning. Efficient for creating similar objects.'],
+            ['abstract_factory', '🏢', 'Abstract Factory', 'Creating families of related objects. Used for different payment systems.'],
         ],
-    ];
-}
-
-function demonstrateFactory(): array
-{
-    $book = ProductFactory::createProduct('book', [
-        'name' => 'PHP Design Patterns',
-        'price' => 29.99,
-        'description' => 'Complete guide to design patterns',
-        'author' => 'John Doe',
-        'isbn' => '978-1234567890',
-        'pages' => 350,
-    ]);
-
-    $laptop = ProductFactory::createProduct('electronics', [
-        'name' => 'MacBook Pro',
-        'price' => 1999.99,
-        'description' => 'Professional laptop',
-        'brand' => 'Apple',
-        'model' => 'M2 Pro',
-        'warranty' => 24,
-    ]);
-
-    if (!$book instanceof PatternsZone\Creational\Factory\Products\Book
-        || !$laptop instanceof PatternsZone\Creational\Factory\Products\Electronics
-    ) {
-        throw new RuntimeException('Factory returned a product of an unexpected type');
-    }
-
-    return [
-        'success' => true,
-        'data' => [
-            'products' => [
-                [
-                    'name' => $book->getName(),
-                    'type' => $book->getType(),
-                    'price' => $book->getPrice(),
-                    'author' => $book->getAuthor(),
-                ],
-                [
-                    'name' => $laptop->getName(),
-                    'type' => $laptop->getType(),
-                    'price' => $laptop->getPrice(),
-                    'brand' => $laptop->getBrand(),
-                ],
-            ],
-            'message' => 'Factory creates objects without specifying their concrete classes',
+    ],
+    [
+        'title' => '🏗️ Structural Patterns',
+        'count' => '7 patterns - object composition',
+        'items' => [
+            ['adapter', '🔌', 'Adapter', 'Adapting interfaces to work together. Allows using incompatible classes.'],
+            ['bridge', '🌉', 'Bridge', 'Separating abstraction from implementation. Notification types and channels evolve independently.'],
+            ['composite', '🌳', 'Composite', 'Composing objects into tree structures. Used for menus, file systems.'],
+            ['decorator', '🎨', 'Decorator', 'Adding functionality dynamically. Discounts, warranties, fast shipping for products.'],
+            ['facade', '🏛️', 'Facade', 'Simplified interface to a complex subsystem. Hides the complexity of an online store.'],
+            ['flyweight', '🪶', 'Flyweight', 'Saving memory by sharing common data. Efficient for product catalogs.'],
+            ['proxy', '🛡️', 'Proxy', 'Controlling access to objects. Lazy loading, caching, logging.'],
         ],
-    ];
-}
-
-function demonstrateBuilder(): array
-{
-    $product = ProductFactory::createProduct('book', [
-        'name' => 'PHP Guide',
-        'price' => 29.99,
-        'description' => 'PHP programming guide',
-        'author' => 'Jane Smith',
-        'isbn' => '978-0987654321',
-        'pages' => 400,
-    ]);
-
-    $order = (new OrderBuilder())
-        ->setCustomer('John Doe', 'john@example.com', '+1234567890')
-        ->addProduct($product, 2)
-        ->setShippingAddress('123 Main St', 'New York', '10001', 'USA')
-        ->setPaymentMethod('stripe', ['card' => '****1234'])
-        ->setShippingMethod('express', 15.99)
-        ->build();
-
-    return [
-        'success' => true,
-        'data' => [
-            'order_id' => $order->getId(),
-            'customer' => $order->getCustomer()['name'] ?? 'Unknown',
-            'total' => $order->getTotal(),
-            'items_count' => count($order->getProducts()),
-            'message' => 'Builder creates complex objects step by step',
+    ],
+    [
+        'title' => '🎭 Behavioral Patterns',
+        'count' => '11 patterns - object interaction',
+        'items' => [
+            ['observer', '👁️', 'Observer', 'Notifications about state changes. Order emails, inventory updates.'],
+            ['strategy', '⚡', 'Strategy', 'Selecting an algorithm at runtime. Various pricing strategies.'],
+            ['command', '📝', 'Command', 'Encapsulating requests as objects. Order system with undo support.'],
+            ['state', '🔄', 'State', 'Changing behavior depending on state. Order lifecycle.'],
+            ['template_method', '📐', 'Template Method', 'Defining the skeleton of an algorithm. Report generation in different formats.'],
+            ['chain_of_responsibility', '⛓️', 'Chain of Responsibility', 'Passing requests along a chain of handlers. User data validation.'],
+            ['iterator', '🔍', 'Iterator', 'Sequential access to collection elements. Different ways to traverse the catalog.'],
+            ['mediator', '🤝', 'Mediator', 'Centralized object interaction. Chat system with moderators.'],
+            ['memento', '💾', 'Memento', 'Saving and restoring state. Order change history.'],
+            ['visitor', '👤', 'Visitor', 'Adding operations without changing classes. Generating various reports.'],
+            ['interpreter', '🔤', 'Interpreter', 'Interpreting expressions in a simple language. A search query DSL for the product catalog.'],
         ],
-    ];
-}
-
-function demonstrateFacade(): array
-{
-    $facade = new ECommerceFacade();
-
-    // Adding products to the cart
-    $facade->addToCart('book', [
-        'name' => 'PHP Guide',
-        'price' => 29.99,
-        'description' => 'Programming guide',
-    ], 2);
-
-    $facade->addToCart('electronics', [
-        'name' => 'Laptop',
-        'price' => 999.99,
-        'description' => 'Professional laptop',
-    ], 1);
-
-    $cart = $facade->getCart();
-
-    return [
-        'success' => true,
-        'data' => [
-            'cart' => $cart,
-            'message' => 'Facade provides a simplified interface to a complex subsystem',
-        ],
-    ];
-}
-
-function demonstrateObserver(): array
-{
-    $order = new Order('ORD-001');
-    $order->attach(new EmailNotificationObserver());
-
-    $order->addItem('Laptop', 999.99, 1);
-    $order->confirm();
-
-    return [
-        'success' => true,
-        'data' => [
-            'order_id' => $order->getId(),
-            'status' => 'confirmed',
-            'total' => $order->getTotal(),
-            'message' => 'Observer notifies about state changes',
-        ],
-    ];
-}
-
-function demonstrateStrategy(): array
-{
-    $pricingDemo = new PricingDemo();
-
-    return [
-        'success' => true,
-        'data' => [
-            'message' => 'Strategy lets you choose an algorithm at runtime',
-            'note' => 'Run the demo in the console: php examples/DemoRunner.php',
-        ],
-    ];
-}
+    ],
+];
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -309,88 +186,89 @@ function demonstrateStrategy(): array
             width: 100%;
         }
 
-        .demo-button:hover {
+        .demo-button:hover:not(:disabled) {
             transform: translateY(-2px);
             box-shadow: 0 5px 15px rgba(0,0,0,0.2);
         }
 
         .demo-button:disabled {
-            opacity: 0.6;
-            cursor: not-allowed;
+            opacity: 0.7;
+            cursor: wait;
             transform: none;
         }
 
-        .result-area {
-            background: white;
-            border-radius: 15px;
-            padding: 25px;
-            margin-top: 20px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-            display: none;
+        .demo-button.loading::before {
+            content: '';
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            margin-right: 8px;
+            vertical-align: middle;
+            border: 2px solid rgba(255,255,255,0.35);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.7s linear infinite;
         }
 
-        .result-area.show {
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .card-output {
+            display: none;
+            margin-top: 15px;
+            background: #1e1e2e;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .card-output.show {
             display: block;
-            animation: fadeIn 0.5s ease;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .output-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 12px;
+            background: #2b2b3c;
+            color: #a6adc8;
+            font-size: 0.75rem;
+        }
+
+        .clear-output {
+            background: transparent;
+            border: none;
+            color: #a6adc8;
+            cursor: pointer;
+            font-size: 0.75rem;
+            padding: 2px 8px;
+            border-radius: 4px;
+            transition: all 0.2s ease;
+        }
+
+        .clear-output:hover {
+            color: white;
+            background: rgba(255,255,255,0.12);
+        }
+
+        .output-body {
+            margin: 0;
+            padding: 12px;
+            color: #c9d1d9;
+            font-family: 'SF Mono', 'Courier New', monospace;
+            font-size: 0.78rem;
+            line-height: 1.5;
+            white-space: pre-wrap;
+            word-break: break-word;
+            max-height: 280px;
+            overflow-y: auto;
         }
 
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
+            from { opacity: 0; transform: translateY(10px); }
             to { opacity: 1; transform: translateY(0); }
-        }
-
-        .result-title {
-            font-size: 1.3rem;
-            font-weight: bold;
-            color: #2c3e50;
-            margin-bottom: 15px;
-        }
-
-        .result-content {
-            background: #f8f9fa;
-            padding: 15px;
-            border-radius: 8px;
-            border-left: 4px solid #667eea;
-        }
-
-        .loading {
-            text-align: center;
-            color: #666;
-            font-style: italic;
-        }
-
-        .error {
-            color: #e74c3c;
-            background: #fdf2f2;
-            padding: 10px;
-            border-radius: 5px;
-            border-left: 4px solid #e74c3c;
-        }
-
-        .success {
-            color: #27ae60;
-            background: #f2fdf2;
-            padding: 10px;
-            border-radius: 5px;
-            border-left: 4px solid #27ae60;
-        }
-
-        .footer {
-            text-align: center;
-            color: white;
-            margin-top: 40px;
-            opacity: 0.8;
-        }
-
-        .code-block {
-            background: #2c3e50;
-            color: #ecf0f1;
-            padding: 15px;
-            border-radius: 8px;
-            font-family: 'Courier New', monospace;
-            font-size: 0.9rem;
-            overflow-x: auto;
-            margin: 10px 0;
         }
 
         .pattern-category {
@@ -412,431 +290,105 @@ function demonstrateStrategy(): array
             font-size: 0.9rem;
             opacity: 0.8;
         }
+
+        .footer {
+            text-align: center;
+            color: white;
+            margin-top: 40px;
+            opacity: 0.8;
+        }
+
+        .footer code {
+            background: rgba(255,255,255,0.15);
+            padding: 2px 8px;
+            border-radius: 4px;
+        }
     </style>
 </head>
 <body>
     <div class="container">
         <div class="header">
             <h1>🎯 PHP Design Patterns</h1>
-            <p>A comprehensive demo application of all design patterns</p>
+            <p>All 23 Gang of Four patterns — press a button and watch the demo run</p>
         </div>
 
-        <div class="pattern-category">
-            <h2>📦 Creational Patterns</h2>
-            <p class="pattern-count">5 patterns - object creation</p>
-        </div>
-
-        <div class="patterns-grid">
-            <div class="pattern-card">
-                <div class="pattern-header">
-                    <div class="pattern-icon">🔒</div>
-                    <div class="pattern-title">Singleton</div>
-                </div>
-                <div class="pattern-description">
-                    Ensures a single instance of a class. Used for DB connections, loggers, caches.
-                </div>
-                <button class="demo-button" onclick="runDemo('singleton_demo')">
-                    Run demo
-                </button>
+        <?php foreach ($categories as $category) { ?>
+            <div class="pattern-category">
+                <h2><?php echo $category['title']; ?></h2>
+                <p class="pattern-count"><?php echo $category['count']; ?></p>
             </div>
 
-            <div class="pattern-card">
-                <div class="pattern-header">
-                    <div class="pattern-icon">🏭</div>
-                    <div class="pattern-title">Factory</div>
-                </div>
-                <div class="pattern-description">
-                    Creates objects without specifying their concrete classes. Makes adding new product types easy.
-                </div>
-                <button class="demo-button" onclick="runDemo('factory_demo')">
-                    Run demo
-                </button>
+            <div class="patterns-grid">
+                <?php foreach ($category['items'] as [$key, $icon, $title, $description]) { ?>
+                    <div class="pattern-card">
+                        <div class="pattern-header">
+                            <div class="pattern-icon"><?php echo $icon; ?></div>
+                            <div class="pattern-title"><?php echo $title; ?></div>
+                        </div>
+                        <div class="pattern-description"><?php echo $description; ?></div>
+                        <button class="demo-button" onclick="runDemo(this, '<?php echo $key; ?>', '<?php echo $title; ?>')">▶ Run demo</button>
+                        <div class="card-output">
+                            <div class="output-header">
+                                <span class="output-label"><?php echo $title; ?> — output</span>
+                                <button class="clear-output" onclick="clearDemo(this)" title="Clear output">✕ Clear</button>
+                            </div>
+                            <pre class="output-body"></pre>
+                        </div>
+                    </div>
+                <?php } ?>
             </div>
-
-            <div class="pattern-card">
-                <div class="pattern-header">
-                    <div class="pattern-icon">🏗️</div>
-                    <div class="pattern-title">Builder</div>
-                </div>
-                <div class="pattern-description">
-                    Step-by-step construction of complex objects. Useful for orders with many parameters.
-                </div>
-                <button class="demo-button" onclick="runDemo('builder_demo')">
-                    Run demo
-                </button>
-            </div>
-
-            <div class="pattern-card">
-                <div class="pattern-header">
-                    <div class="pattern-icon">📋</div>
-                    <div class="pattern-title">Prototype</div>
-                </div>
-                <div class="pattern-description">
-                    Creating objects by cloning. Efficient for creating similar objects.
-                </div>
-                <button class="demo-button" onclick="alert('Run: php examples/DemoRunner.php')">
-                    See in console
-                </button>
-            </div>
-
-            <div class="pattern-card">
-                <div class="pattern-header">
-                    <div class="pattern-icon">🏢</div>
-                    <div class="pattern-title">Abstract Factory</div>
-                </div>
-                <div class="pattern-description">
-                    Creating families of related objects. Used for different payment systems.
-                </div>
-                <button class="demo-button" onclick="alert('Run: php examples/DemoRunner.php')">
-                    See in console
-                </button>
-            </div>
-        </div>
-
-        <div class="pattern-category">
-            <h2>🏗️ Structural Patterns</h2>
-            <p class="pattern-count">7 patterns - object composition</p>
-        </div>
-
-        <div class="patterns-grid">
-            <div class="pattern-card">
-                <div class="pattern-header">
-                    <div class="pattern-icon">🔌</div>
-                    <div class="pattern-title">Adapter</div>
-                </div>
-                <div class="pattern-description">
-                    Adapting interfaces to work together. Allows using incompatible classes.
-                </div>
-                <button class="demo-button" onclick="alert('Run: php examples/DemoRunner.php')">
-                    See in console
-                </button>
-            </div>
-
-            <div class="pattern-card">
-                <div class="pattern-header">
-                    <div class="pattern-icon">🌉</div>
-                    <div class="pattern-title">Bridge</div>
-                </div>
-                <div class="pattern-description">
-                    Separating abstraction from implementation. Notification types and channels evolve independently.
-                </div>
-                <button class="demo-button" onclick="alert('Run: php examples/DemoRunner.php')">
-                    See in console
-                </button>
-            </div>
-
-            <div class="pattern-card">
-                <div class="pattern-header">
-                    <div class="pattern-icon">🌳</div>
-                    <div class="pattern-title">Composite</div>
-                </div>
-                <div class="pattern-description">
-                    Composing objects into tree structures. Used for menus, file systems.
-                </div>
-                <button class="demo-button" onclick="alert('Run: php examples/DemoRunner.php')">
-                    See in console
-                </button>
-            </div>
-
-            <div class="pattern-card">
-                <div class="pattern-header">
-                    <div class="pattern-icon">🎨</div>
-                    <div class="pattern-title">Decorator</div>
-                </div>
-                <div class="pattern-description">
-                    Adding functionality dynamically. Discounts, warranties, fast shipping for products.
-                </div>
-                <button class="demo-button" onclick="alert('Run: php examples/DemoRunner.php')">
-                    See in console
-                </button>
-            </div>
-
-            <div class="pattern-card">
-                <div class="pattern-header">
-                    <div class="pattern-icon">🏛️</div>
-                    <div class="pattern-title">Facade</div>
-                </div>
-                <div class="pattern-description">
-                    Simplified interface to a complex subsystem. Hides the complexity of an online store.
-                </div>
-                <button class="demo-button" onclick="runDemo('facade_demo')">
-                    Run demo
-                </button>
-            </div>
-
-            <div class="pattern-card">
-                <div class="pattern-header">
-                    <div class="pattern-icon">🪶</div>
-                    <div class="pattern-title">Flyweight</div>
-                </div>
-                <div class="pattern-description">
-                    Saving memory by sharing common data. Efficient for product catalogs.
-                </div>
-                <button class="demo-button" onclick="alert('Run: php examples/DemoRunner.php')">
-                    See in console
-                </button>
-            </div>
-
-            <div class="pattern-card">
-                <div class="pattern-header">
-                    <div class="pattern-icon">🛡️</div>
-                    <div class="pattern-title">Proxy</div>
-                </div>
-                <div class="pattern-description">
-                    Controlling access to objects. Lazy loading, caching, logging.
-                </div>
-                <button class="demo-button" onclick="alert('Run: php examples/DemoRunner.php')">
-                    See in console
-                </button>
-            </div>
-        </div>
-
-        <div class="pattern-category">
-            <h2>🎭 Behavioral Patterns</h2>
-            <p class="pattern-count">11 patterns - object interaction</p>
-        </div>
-
-        <div class="patterns-grid">
-            <div class="pattern-card">
-                <div class="pattern-header">
-                    <div class="pattern-icon">👁️</div>
-                    <div class="pattern-title">Observer</div>
-                </div>
-                <div class="pattern-description">
-                    Notifications about state changes. Order emails, inventory updates.
-                </div>
-                <button class="demo-button" onclick="runDemo('observer_demo')">
-                    Run demo
-                </button>
-            </div>
-
-            <div class="pattern-card">
-                <div class="pattern-header">
-                    <div class="pattern-icon">⚡</div>
-                    <div class="pattern-title">Strategy</div>
-                </div>
-                <div class="pattern-description">
-                    Selecting an algorithm at runtime. Various pricing strategies.
-                </div>
-                <button class="demo-button" onclick="runDemo('strategy_demo')">
-                    Run demo
-                </button>
-            </div>
-
-            <div class="pattern-card">
-                <div class="pattern-header">
-                    <div class="pattern-icon">📝</div>
-                    <div class="pattern-title">Command</div>
-                </div>
-                <div class="pattern-description">
-                    Encapsulating requests as objects. Order system with undo support.
-                </div>
-                <button class="demo-button" onclick="alert('Run: php examples/DemoRunner.php')">
-                    See in console
-                </button>
-            </div>
-
-            <div class="pattern-card">
-                <div class="pattern-header">
-                    <div class="pattern-icon">🔄</div>
-                    <div class="pattern-title">State</div>
-                </div>
-                <div class="pattern-description">
-                    Changing behavior depending on state. Order lifecycle.
-                </div>
-                <button class="demo-button" onclick="alert('Run: php examples/DemoRunner.php')">
-                    See in console
-                </button>
-            </div>
-
-            <div class="pattern-card">
-                <div class="pattern-header">
-                    <div class="pattern-icon">📋</div>
-                    <div class="pattern-title">Template Method</div>
-                </div>
-                <div class="pattern-description">
-                    Defining the skeleton of an algorithm. Report generation in different formats.
-                </div>
-                <button class="demo-button" onclick="alert('Run: php examples/DemoRunner.php')">
-                    See in console
-                </button>
-            </div>
-
-            <div class="pattern-card">
-                <div class="pattern-header">
-                    <div class="pattern-icon">⛓️</div>
-                    <div class="pattern-title">Chain of Responsibility</div>
-                </div>
-                <div class="pattern-description">
-                    Passing requests along a chain of handlers. User data validation.
-                </div>
-                <button class="demo-button" onclick="alert('Run: php examples/DemoRunner.php')">
-                    See in console
-                </button>
-            </div>
-
-            <div class="pattern-card">
-                <div class="pattern-header">
-                    <div class="pattern-icon">🔍</div>
-                    <div class="pattern-title">Iterator</div>
-                </div>
-                <div class="pattern-description">
-                    Sequential access to collection elements. Different ways to traverse the catalog.
-                </div>
-                <button class="demo-button" onclick="alert('Run: php examples/DemoRunner.php')">
-                    See in console
-                </button>
-            </div>
-
-            <div class="pattern-card">
-                <div class="pattern-header">
-                    <div class="pattern-icon">🤝</div>
-                    <div class="pattern-title">Mediator</div>
-                </div>
-                <div class="pattern-description">
-                    Centralized object interaction. Chat system with moderators.
-                </div>
-                <button class="demo-button" onclick="alert('Run: php examples/DemoRunner.php')">
-                    See in console
-                </button>
-            </div>
-
-            <div class="pattern-card">
-                <div class="pattern-header">
-                    <div class="pattern-icon">💾</div>
-                    <div class="pattern-title">Memento</div>
-                </div>
-                <div class="pattern-description">
-                    Saving and restoring state. Order change history.
-                </div>
-                <button class="demo-button" onclick="alert('Run: php examples/DemoRunner.php')">
-                    See in console
-                </button>
-            </div>
-
-            <div class="pattern-card">
-                <div class="pattern-header">
-                    <div class="pattern-icon">👤</div>
-                    <div class="pattern-title">Visitor</div>
-                </div>
-                <div class="pattern-description">
-                    Adding operations without changing classes. Generating various reports.
-                </div>
-                <button class="demo-button" onclick="alert('Run: php examples/DemoRunner.php')">
-                    See in console
-                </button>
-            </div>
-        </div>
-
-        <div class="result-area" id="resultArea">
-            <div class="result-title">Demo result</div>
-            <div class="result-content" id="resultContent"></div>
-        </div>
+        <?php } ?>
 
         <div class="footer">
-            <p>🚀 For the full demo run: <code>php examples/DemoRunner.php</code></p>
+            <p>🚀 Prefer the terminal? Run the full demo: <code>php examples/DemoRunner.php</code></p>
             <p>📚 Full documentation in README.md</p>
         </div>
     </div>
 
     <script>
-        async function runDemo(action) {
-            const button = event.target;
-            const resultArea = document.getElementById('resultArea');
-            const resultContent = document.getElementById('resultContent');
-            
-            // Show loading state
+        async function runDemo(button, pattern, title) {
+            const card = button.closest('.pattern-card');
+            const output = card.querySelector('.card-output');
+            const body = card.querySelector('.output-body');
+            const label = card.querySelector('.output-label');
+
             button.disabled = true;
-            button.textContent = 'Loading...';
-            resultArea.classList.add('show');
-            resultContent.innerHTML = '<div class="loading">Running demo...</div>';
-            
+            button.classList.add('loading');
+            button.textContent = 'Running…';
+            output.classList.add('show');
+            label.textContent = title + ' — running…';
+            body.textContent = '';
+
             try {
                 const formData = new FormData();
-                formData.append('action', action);
-                
-                const response = await fetch('', {
-                    method: 'POST',
-                    body: formData
-                });
-                
+                formData.append('action', 'run_demo');
+                formData.append('pattern', pattern);
+
+                const response = await fetch('', { method: 'POST', body: formData });
                 const result = await response.json();
-                
+
                 if (result.success) {
-                    displayResult(result.data, resultContent);
+                    body.textContent = result.output || '(no output)';
+                    label.textContent = title + ' — output';
                 } else {
-                    resultContent.innerHTML = `<div class="error">Error: ${result.error}</div>`;
+                    body.textContent = '⚠ ' + (result.error || 'Unknown error');
+                    label.textContent = title + ' — error';
                 }
             } catch (error) {
-                resultContent.innerHTML = `<div class="error">Error: ${error.message}</div>`;
+                body.textContent = '⚠ ' + error.message;
+                label.textContent = title + ' — error';
             } finally {
                 button.disabled = false;
-                button.textContent = 'Run demo';
+                button.classList.remove('loading');
+                button.textContent = '▶ Run demo';
             }
         }
-        
-        function displayResult(data, container) {
-            let html = `<div class="success">${data.message}</div>`;
-            
-            if (data.products) {
-                html += '<h4>Created products:</h4>';
-                data.products.forEach(product => {
-                    html += `<div class="code-block">`;
-                    html += `Name: ${product.name}<br>`;
-                    html += `Type: ${product.type}<br>`;
-                    html += `Price: ${product.price}€<br>`;
-                    if (product.author) html += `Author: ${product.author}<br>`;
-                    if (product.brand) html += `Brand: ${product.brand}<br>`;
-                    html += `</div>`;
-                });
-            }
-            
-            if (data.order_id) {
-                html += '<h4>Order information:</h4>';
-                html += `<div class="code-block">`;
-                html += `Order ID: ${data.order_id}<br>`;
-                if (data.customer) html += `Customer: ${data.customer}<br>`;
-                if (data.total) html += `Total: ${data.total}€<br>`;
-                if (data.items_count) html += `Items count: ${data.items_count}<br>`;
-                if (data.status) html += `Status: ${data.status}<br>`;
-                html += `</div>`;
-            }
-            
-            if (data.cart) {
-                html += '<h4>Cart contents:</h4>';
-                html += `<div class="code-block">`;
-                html += `Item count: ${data.cart.item_count}<br>`;
-                html += `Total amount: ${data.cart.total}€<br>`;
-                html += `</div>`;
-                
-                if (data.cart.items && data.cart.items.length > 0) {
-                    html += '<h4>Products in cart:</h4>';
-                    data.cart.items.forEach(item => {
-                        html += `<div class="code-block">`;
-                        html += `${item.name} - ${item.price}€ x ${item.quantity} = ${item.total}€<br>`;
-                        html += `</div>`;
-                    });
-                }
-            }
-            
-            if (data.same_instance !== undefined) {
-                html += '<h4>Singleton check result:</h4>';
-                html += `<div class="code-block">`;
-                html += `Same object: ${data.same_instance ? 'Yes' : 'No'}<br>`;
-                html += `Object ID 1: ${data.db1_id}<br>`;
-                html += `Object ID 2: ${data.db2_id}<br>`;
-                html += `</div>`;
-            }
-            
-            if (data.note) {
-                html += `<div class="code-block">${data.note}</div>`;
-            }
-            
-            container.innerHTML = html;
+
+        function clearDemo(button) {
+            const card = button.closest('.pattern-card');
+            card.querySelector('.card-output').classList.remove('show');
+            card.querySelector('.output-body').textContent = '';
         }
     </script>
 </body>
 </html>
-
-
-

@@ -27,7 +27,7 @@ This project is a comprehensive demo application implementing all the major desi
 - 🛒 **Real-world context** — an e-commerce store with a blog
 - 📚 **Detailed comments** — every pattern is explained
 - 🎮 **Interactive demos** — run them and see the output
-- 🌐 **Web interface** — browse demos in your browser
+- 🌐 **Interactive web interface** — run all 23 demos in your browser
 - 🧪 **Tests** — verify everything works
 
 ## 🚀 Installation
@@ -513,22 +513,26 @@ if ($order['success']) {
 
 ## 🌐 Web Interface
 
-The project includes a web interface for exploring the patterns:
+The project includes an interactive web interface for exploring the patterns:
 
-- **Main page** — overview of all patterns
-- **Interactive demos** — run examples in your browser
-- **Documentation** — detailed explanations
-- **Code examples** — with syntax highlighting
+- **Main page** — overview of all 23 patterns as cards
+- **Interactive demos** — every card has a **Run demo** button that executes the real demo code and shows the live console output right inside the card
+- **Clear button** — resets the output of a card
 
 ### Starting the web interface
 
 ```bash
-# Using PHP's built-in server
+# Easiest way — PHP's built-in server via Composer
+composer web        # opens at http://localhost:8000
+
+# Or directly
 php -S localhost:8000 -t public
 
 # Or with Docker
 docker run -p 8000:80 -v $(pwd)/public:/var/www/html php:8.2-apache
 ```
+
+No framework or build step is required — plain PHP and vanilla JavaScript.
 
 ## 🧪 Testing
 

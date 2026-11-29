@@ -18,7 +18,7 @@ Every pattern is executable code you can run, inspect and test — not just slid
 - ▶️ **Runnable demos** — a single `composer demo` walks through every pattern
 - 🧪 **Tests** with PHPUnit 10
 - 🧹 **Code quality tooling** — php-cs-fixer (strict rules) and PHPStan level max
-- 🌐 **Optional web demo** — built-in PHP server or Docker (nginx + MySQL + Redis)
+- 🌐 **Interactive web demo** — run all 23 pattern demos in your browser via `composer web`, no Docker needed for the demo itself
 - 🔍 **Interpreter bonus** — a small search-query language for the product catalog
 
 ## 🚀 Quick start
@@ -33,8 +33,12 @@ composer install
 composer demo      # run all 23 pattern demos in the terminal
 composer test      # run the test suite
 composer analyse   # cs-check + phpstan + tests
-composer web       # web demo at http://localhost:8000
+composer web       # interactive web demo at http://localhost:8000
 ```
+
+### Web demo
+
+`composer web` starts PHP's built-in server and opens an interactive demo page at `http://localhost:8000`. Each of the 23 pattern cards has a **Run demo** button that executes the real demo code and shows the live console output right inside the card, plus a **Clear** button to reset the output. Docker is only needed for the full web stack (nginx + MySQL + Redis) — the demo page itself works without it.
 
 ![Web interface](screenshots/web-interface.png)
 

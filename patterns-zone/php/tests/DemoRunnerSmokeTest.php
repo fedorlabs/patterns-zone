@@ -50,15 +50,15 @@ class DemoRunnerSmokeTest extends TestCase
     }
 
     /**
-     * Runs the demo once (the DemoRunner file auto-runs on require
-     * under the CLI SAPI) and caches the captured output.
+     * Runs the full demo once and caches the captured output.
      */
     private function demoOutput(): string
     {
         if (self::$demoOutput === null) {
-            ob_start();
-
             require \dirname(__DIR__) . '/examples/DemoRunner.php';
+
+            ob_start();
+            (new \DemoRunner())->runAllDemos();
             $output = ob_get_clean();
 
             if (!\is_string($output)) {
