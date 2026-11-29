@@ -4,7 +4,7 @@ namespace PatternsZone\Behavioral\Strategy;
 
 /**
  * Strategy Pattern - Pricing Strategy
- * 
+ *
  * Позволяет выбирать алгоритм расчета цены во время выполнения программы.
  * Полезно для различных стратегий ценообразования в интернет-магазине.
  */
@@ -43,6 +43,7 @@ class LoyaltyDiscountStrategy implements PricingStrategy
     public function calculatePrice(float $basePrice, array $context = []): float
     {
         $discount = $basePrice * ($this->discountPercent / 100);
+
         return $basePrice - $discount;
     }
 
@@ -62,14 +63,14 @@ class BulkDiscountStrategy implements PricingStrategy
         $this->tiers = [
             10 => 5,   // 5% скидка при покупке от 10 штук
             50 => 10,  // 10% скидка при покупке от 50 штук
-            100 => 15  // 15% скидка при покупке от 100 штук
+            100 => 15,  // 15% скидка при покупке от 100 штук
         ];
     }
 
     public function calculatePrice(float $basePrice, array $context = []): float
     {
         $quantity = $context['quantity'] ?? 1;
-        
+
         $discountPercent = 0;
         foreach ($this->tiers as $minQuantity => $discount) {
             if ($quantity >= $minQuantity) {
@@ -78,6 +79,7 @@ class BulkDiscountStrategy implements PricingStrategy
         }
 
         $discount = $basePrice * ($discountPercent / 100);
+
         return $basePrice - $discount;
     }
 
@@ -98,7 +100,7 @@ class SeasonalPricingStrategy implements PricingStrategy
             'spring' => 1.0,
             'summer' => 1.1,  // +10% летом
             'autumn' => 0.9,  // -10% осенью
-            'winter' => 1.2   // +20% зимой
+            'winter' => 1.2,   // +20% зимой
         ];
     }
 
@@ -106,7 +108,7 @@ class SeasonalPricingStrategy implements PricingStrategy
     {
         $season = $context['season'] ?? $this->getCurrentSeason();
         $multiplier = $this->seasonalMultipliers[$season] ?? 1.0;
-        
+
         return $basePrice * $multiplier;
     }
 
@@ -118,6 +120,7 @@ class SeasonalPricingStrategy implements PricingStrategy
     private function getCurrentSeason(): string
     {
         $month = (int)date('n');
+
         return match (true) {
             $month >= 3 && $month <= 5 => 'spring',
             $month >= 6 && $month <= 8 => 'summer',
@@ -135,16 +138,16 @@ class DynamicPricingStrategy implements PricingStrategy
         $demand = $context['demand'] ?? 0.5; // 0.0 - низкий спрос, 1.0 - высокий спрос
         $competitorPrice = $context['competitor_price'] ?? $basePrice;
         $inventory = $context['inventory'] ?? 100;
-        
+
         // Увеличиваем цену при высоком спросе
         $demandMultiplier = 1 + ($demand - 0.5) * 0.4; // ±20% в зависимости от спроса
-        
+
         // Учитываем цену конкурентов
         $competitorMultiplier = $competitorPrice / $basePrice;
-        
+
         // Увеличиваем цену при низких остатках
         $inventoryMultiplier = $inventory < 10 ? 1.1 : 1.0;
-        
+
         return $basePrice * $demandMultiplier * $competitorMultiplier * $inventoryMultiplier;
     }
 
@@ -167,6 +170,7 @@ class VIPPricingStrategy implements PricingStrategy
     public function calculatePrice(float $basePrice, array $context = []): float
     {
         $discount = $basePrice * ($this->discountPercent / 100);
+
         return $basePrice - $discount;
     }
 
@@ -247,18 +251,18 @@ class PricingDemo
             'dynamic' => [
                 'demand' => 0.8,
                 'competitor_price' => 95.0,
-                'inventory' => 5
+                'inventory' => 5,
             ],
-            'vip' => ['discount' => 25.0]
+            'vip' => ['discount' => 25.0],
         ];
 
         foreach ($strategies as $strategyType => $params) {
             $strategy = PricingStrategyFactory::createStrategy($strategyType, $params);
             $this->context->setStrategy($strategy);
-            
+
             $finalPrice = $this->context->calculatePrice($basePrice, $params);
             $savings = $basePrice - $finalPrice;
-            
+
             echo sprintf(
                 "%-20s: %.2f€ (экономия: %.2f€)\n",
                 $strategy->getStrategyName(),
@@ -268,6 +272,3 @@ class PricingDemo
         }
     }
 }
-
-
-

@@ -496,8 +496,8 @@ class DemoRunner
 
         // 5. Strategy - ценообразование
         echo "5. Стратегия ценообразования (Strategy)\n";
-        $pricingContext = new \PatternsZone\Behavioral\Strategy\PricingStrategy\PricingContext(
-            new \PatternsZone\Behavioral\Strategy\PricingStrategy\LoyaltyDiscountStrategy(10)
+        $pricingContext = new \PatternsZone\Behavioral\Strategy\PricingContext(
+            new \PatternsZone\Behavioral\Strategy\LoyaltyDiscountStrategy(10)
         );
         $finalPrice = $pricingContext->calculatePrice(100.0);
         echo "   ✓ Цена со скидкой: {$finalPrice}€\n\n";

@@ -48,6 +48,3 @@ class Book extends Product
         return $this->pages;
     }
 }
-
-
-

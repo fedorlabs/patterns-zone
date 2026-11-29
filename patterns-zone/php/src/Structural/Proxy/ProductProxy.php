@@ -6,7 +6,7 @@ use PatternsZone\Creational\Factory\Products\Product;
 
 /**
  * Proxy Pattern - Product Proxy
- * 
+ *
  * Контролирует доступ к объектам продуктов, добавляя дополнительную логику
  * (ленивая загрузка, кэширование, контроль доступа, логирование).
  */
@@ -38,18 +38,21 @@ class RealProduct implements ProductInterface
     public function getName(): string
     {
         $this->loadProduct();
+
         return $this->product->getName();
     }
 
     public function getPrice(): float
     {
         $this->loadProduct();
+
         return $this->product->getPrice();
     }
 
     public function getDescription(): string
     {
         $this->loadProduct();
+
         return $this->product->getDescription();
     }
 
@@ -61,30 +64,34 @@ class RealProduct implements ProductInterface
     public function getStock(): int
     {
         $this->loadProduct();
+
         return $this->product->getStock();
     }
 
     public function isInStock(): bool
     {
         $this->loadProduct();
+
         return $this->product->isInStock();
     }
 
     public function getType(): string
     {
         $this->loadProduct();
+
         return $this->product->getType();
     }
 
     public function getDetails(): array
     {
         $this->loadProduct();
+
         return $this->product->getDetails();
     }
 
     private function loadProduct(): void
     {
-        if (!$this->loaded) {
+        if (! $this->loaded) {
             // Симуляция загрузки из базы данных
             $this->product = $this->loadFromDatabase($this->sku);
             $this->loaded = true;
@@ -105,8 +112,8 @@ class RealProduct implements ProductInterface
                     'description' => 'Полное руководство по паттернам проектирования',
                     'author' => 'John Doe',
                     'isbn' => '978-1234567890',
-                    'pages' => 350
-                ]
+                    'pages' => 350,
+                ],
             ],
             'ELEC001' => [
                 'type' => 'electronics',
@@ -116,8 +123,8 @@ class RealProduct implements ProductInterface
                     'description' => 'Профессиональный ноутбук',
                     'brand' => 'Apple',
                     'model' => 'M2 Pro',
-                    'warranty' => 24
-                ]
+                    'warranty' => 24,
+                ],
             ],
             'CLOTH001' => [
                 'type' => 'clothing',
@@ -127,16 +134,17 @@ class RealProduct implements ProductInterface
                     'description' => 'Удобная хлопковая футболка',
                     'size' => 'M',
                     'color' => 'Черная',
-                    'material' => '100% хлопок'
-                ]
-            ]
+                    'material' => '100% хлопок',
+                ],
+            ],
         ];
 
-        if (!isset($products[$sku])) {
+        if (! isset($products[$sku])) {
             throw new \Exception("Product with SKU {$sku} not found");
         }
 
         $productData = $products[$sku];
+
         return \PatternsZone\Creational\Factory\ProductFactory::createProduct(
             $productData['type'],
             $productData['data']
@@ -158,17 +166,17 @@ class CachedProductProxy implements ProductInterface
 
     public function getName(): string
     {
-        return $this->getCachedValue('name', fn() => $this->realProduct->getName());
+        return $this->getCachedValue('name', fn () => $this->realProduct->getName());
     }
 
     public function getPrice(): float
     {
-        return $this->getCachedValue('price', fn() => $this->realProduct->getPrice());
+        return $this->getCachedValue('price', fn () => $this->realProduct->getPrice());
     }
 
     public function getDescription(): string
     {
-        return $this->getCachedValue('description', fn() => $this->realProduct->getDescription());
+        return $this->getCachedValue('description', fn () => $this->realProduct->getDescription());
     }
 
     public function getSku(): string
@@ -178,30 +186,30 @@ class CachedProductProxy implements ProductInterface
 
     public function getStock(): int
     {
-        return $this->getCachedValue('stock', fn() => $this->realProduct->getStock());
+        return $this->getCachedValue('stock', fn () => $this->realProduct->getStock());
     }
 
     public function isInStock(): bool
     {
-        return $this->getCachedValue('in_stock', fn() => $this->realProduct->isInStock());
+        return $this->getCachedValue('in_stock', fn () => $this->realProduct->isInStock());
     }
 
     public function getType(): string
     {
-        return $this->getCachedValue('type', fn() => $this->realProduct->getType());
+        return $this->getCachedValue('type', fn () => $this->realProduct->getType());
     }
 
     public function getDetails(): array
     {
-        return $this->getCachedValue('details', fn() => $this->realProduct->getDetails());
+        return $this->getCachedValue('details', fn () => $this->realProduct->getDetails());
     }
 
     private function getCachedValue(string $key, callable $loader)
     {
-        if (!isset($this->cache[$key]) || $this->isCacheExpired($key)) {
+        if (! isset($this->cache[$key]) || $this->isCacheExpired($key)) {
             $this->cache[$key] = [
                 'value' => $loader(),
-                'timestamp' => time()
+                'timestamp' => time(),
             ];
         }
 
@@ -238,9 +246,10 @@ class AccessControlProductProxy implements ProductInterface
 
     public function getPrice(): float
     {
-        if (!$this->hasPermission('view_price')) {
+        if (! $this->hasPermission('view_price')) {
             throw new \Exception('Access denied: Cannot view product price');
         }
+
         return $this->realProduct->getPrice();
     }
 
@@ -256,17 +265,19 @@ class AccessControlProductProxy implements ProductInterface
 
     public function getStock(): int
     {
-        if (!$this->hasPermission('view_stock')) {
+        if (! $this->hasPermission('view_stock')) {
             throw new \Exception('Access denied: Cannot view product stock');
         }
+
         return $this->realProduct->getStock();
     }
 
     public function isInStock(): bool
     {
-        if (!$this->hasPermission('view_stock')) {
+        if (! $this->hasPermission('view_stock')) {
             throw new \Exception('Access denied: Cannot view product stock');
         }
+
         return $this->realProduct->isInStock();
     }
 
@@ -277,9 +288,10 @@ class AccessControlProductProxy implements ProductInterface
 
     public function getDetails(): array
     {
-        if (!$this->hasPermission('view_details')) {
+        if (! $this->hasPermission('view_details')) {
             throw new \Exception('Access denied: Cannot view product details');
         }
+
         return $this->realProduct->getDetails();
     }
 
@@ -303,18 +315,21 @@ class LoggingProductProxy implements ProductInterface
     public function getName(): string
     {
         $this->logAccess('getName');
+
         return $this->realProduct->getName();
     }
 
     public function getPrice(): float
     {
         $this->logAccess('getPrice');
+
         return $this->realProduct->getPrice();
     }
 
     public function getDescription(): string
     {
         $this->logAccess('getDescription');
+
         return $this->realProduct->getDescription();
     }
 
@@ -326,24 +341,28 @@ class LoggingProductProxy implements ProductInterface
     public function getStock(): int
     {
         $this->logAccess('getStock');
+
         return $this->realProduct->getStock();
     }
 
     public function isInStock(): bool
     {
         $this->logAccess('isInStock');
+
         return $this->realProduct->isInStock();
     }
 
     public function getType(): string
     {
         $this->logAccess('getType');
+
         return $this->realProduct->getType();
     }
 
     public function getDetails(): array
     {
         $this->logAccess('getDetails');
+
         return $this->realProduct->getDetails();
     }
 
@@ -352,7 +371,7 @@ class LoggingProductProxy implements ProductInterface
         $this->accessLog[] = [
             'method' => $method,
             'timestamp' => date('Y-m-d H:i:s'),
-            'sku' => $this->realProduct->getSku()
+            'sku' => $this->realProduct->getSku(),
         ];
     }
 
@@ -366,6 +385,3 @@ class LoggingProductProxy implements ProductInterface
         $this->accessLog = [];
     }
 }
-
-
-

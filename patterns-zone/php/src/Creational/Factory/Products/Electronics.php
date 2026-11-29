@@ -48,6 +48,3 @@ class Electronics extends Product
         return $this->warranty;
     }
 }
-
-
-

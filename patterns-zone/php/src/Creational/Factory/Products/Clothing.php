@@ -48,6 +48,3 @@ class Clothing extends Product
         return $this->material;
     }
 }
-
-
-

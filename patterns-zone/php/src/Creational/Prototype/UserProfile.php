@@ -4,11 +4,11 @@ namespace PatternsZone\Creational\Prototype;
 
 /**
  * Prototype Pattern - User Profile
- * 
+ *
  * Позволяет клонировать сложные объекты профилей пользователей
  * для создания новых профилей с похожими настройками.
  */
-class UserProfile implements \Cloneable
+class UserProfile
 {
     private string $id;
     private string $username;
@@ -20,7 +20,7 @@ class UserProfile implements \Cloneable
 
     public function __construct(string $username, string $email)
     {
-        $this->id = uniqid('user_');
+        $this->id = uniqid('user_', true);
         $this->username = $username;
         $this->email = $email;
         $this->preferences = [];
@@ -32,8 +32,9 @@ class UserProfile implements \Cloneable
     public function clone(): UserProfile
     {
         $cloned = clone $this;
-        $cloned->id = uniqid('user_');
+        $cloned->id = uniqid('user_', true);
         $cloned->createdAt = new \DateTime();
+
         return $cloned;
     }
 
@@ -105,6 +106,3 @@ interface Cloneable
 {
     public function clone(): self;
 }
-
-
-

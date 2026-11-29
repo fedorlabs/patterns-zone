@@ -20,8 +20,8 @@ class StripeGateway extends PaymentGateway
     public function processPayment(float $amount, array $details): PaymentResult
     {
         // Симуляция обработки платежа через Stripe
-        $transactionId = 'stripe_' . uniqid();
-        
+        $transactionId = 'stripe_' . uniqid('', true);
+
         return new PaymentResult(
             $transactionId,
             true,
@@ -53,8 +53,8 @@ class PayPalGateway extends PaymentGateway
 {
     public function processPayment(float $amount, array $details): PaymentResult
     {
-        $transactionId = 'paypal_' . uniqid();
-        
+        $transactionId = 'paypal_' . uniqid('', true);
+
         return new PaymentResult(
             $transactionId,
             true,
@@ -86,8 +86,8 @@ class BankTransferGateway extends PaymentGateway
 {
     public function processPayment(float $amount, array $details): PaymentResult
     {
-        $transactionId = 'bank_' . uniqid();
-        
+        $transactionId = 'bank_' . uniqid('', true);
+
         return new PaymentResult(
             $transactionId,
             true,
@@ -150,6 +150,3 @@ class PaymentResult
         return $this->amount;
     }
 }
-
-
-

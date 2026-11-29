@@ -4,7 +4,7 @@ namespace PatternsZone\Behavioral\Memento;
 
 /**
  * Memento Pattern - Order Memento
- * 
+ *
  * Позволяет сохранять и восстанавливать предыдущие состояния объекта
  * без нарушения инкапсуляции.
  */
@@ -88,7 +88,7 @@ class Order implements OriginatorInterface
             'items' => $this->items,
             'created_at' => $this->createdAt,
             'updated_at' => $this->updatedAt,
-            'notes' => $this->notes
+            'notes' => $this->notes,
         ];
 
         return new OrderMemento($state, $description);
@@ -97,7 +97,7 @@ class Order implements OriginatorInterface
     public function restoreFromMemento(MementoInterface $memento): void
     {
         $state = $memento->getState();
-        
+
         $this->id = $state['id'];
         $this->customerName = $state['customer_name'];
         $this->status = $state['status'];
@@ -116,7 +116,7 @@ class Order implements OriginatorInterface
             'product' => $product,
             'quantity' => $quantity,
             'price' => $price,
-            'total' => $price * $quantity
+            'total' => $price * $quantity,
         ];
         $this->total += $price * $quantity;
         $this->updatedAt = new \DateTime();
@@ -130,9 +130,11 @@ class Order implements OriginatorInterface
                 unset($this->items[$index]);
                 $this->items = array_values($this->items);
                 $this->updatedAt = new \DateTime();
+
                 return true;
             }
         }
+
         return false;
     }
 
@@ -146,20 +148,44 @@ class Order implements OriginatorInterface
     {
         $this->notes[] = [
             'note' => $note,
-            'timestamp' => new \DateTime()
+            'timestamp' => new \DateTime(),
         ];
         $this->updatedAt = new \DateTime();
     }
 
     // Геттеры
-    public function getId(): string { return $this->id; }
-    public function getCustomerName(): string { return $this->customerName; }
-    public function getStatus(): string { return $this->status; }
-    public function getTotal(): float { return $this->total; }
-    public function getItems(): array { return $this->items; }
-    public function getCreatedAt(): \DateTime { return $this->createdAt; }
-    public function getUpdatedAt(): \DateTime { return $this->updatedAt; }
-    public function getNotes(): array { return $this->notes; }
+    public function getId(): string
+    {
+        return $this->id;
+    }
+    public function getCustomerName(): string
+    {
+        return $this->customerName;
+    }
+    public function getStatus(): string
+    {
+        return $this->status;
+    }
+    public function getTotal(): float
+    {
+        return $this->total;
+    }
+    public function getItems(): array
+    {
+        return $this->items;
+    }
+    public function getCreatedAt(): \DateTime
+    {
+        return $this->createdAt;
+    }
+    public function getUpdatedAt(): \DateTime
+    {
+        return $this->updatedAt;
+    }
+    public function getNotes(): array
+    {
+        return $this->notes;
+    }
 }
 
 // Хранитель снимков
@@ -184,26 +210,30 @@ class OrderCaretaker
     {
         if (empty($this->mementos)) {
             echo "No snapshots available to restore\n";
+
             return false;
         }
 
         $memento = array_pop($this->mementos);
         $this->order->restoreFromMemento($memento);
+
         return true;
     }
 
     public function restoreSnapshot(int $index): bool
     {
-        if (!isset($this->mementos[$index])) {
+        if (! isset($this->mementos[$index])) {
             echo "Snapshot at index {$index} not found\n";
+
             return false;
         }
 
         $memento = $this->mementos[$index];
         $this->order->restoreFromMemento($memento);
-        
+
         // Удаляем все снимки после восстановленного
         $this->mementos = array_slice($this->mementos, 0, $index);
+
         return true;
     }
 
@@ -230,9 +260,10 @@ class OrderCaretaker
             $info[] = [
                 'index' => $index,
                 'description' => $memento->getDescription(),
-                'timestamp' => $memento->getTimestamp()->format('Y-m-d H:i:s')
+                'timestamp' => $memento->getTimestamp()->format('Y-m-d H:i:s'),
             ];
         }
+
         return $info;
     }
 }
@@ -251,12 +282,12 @@ class LimitedOrderCaretaker extends OrderCaretaker
     public function saveSnapshot(string $description = ''): void
     {
         parent::saveSnapshot($description);
-        
+
         // Удаляем старые снимки, если превышен лимит
         if ($this->getSnapshotsCount() > $this->maxSnapshots) {
             $snapshots = $this->getSnapshots();
             $this->clearSnapshots();
-            
+
             // Оставляем только последние снимки
             $recentSnapshots = array_slice($snapshots, -$this->maxSnapshots);
             foreach ($recentSnapshots as $snapshot) {
@@ -275,6 +306,7 @@ class OrderSnapshotManager
     {
         $caretaker = new LimitedOrderCaretaker($order, $maxSnapshots);
         $this->caretakers[$order->getId()] = $caretaker;
+
         return $caretaker;
     }
 
@@ -288,8 +320,10 @@ class OrderSnapshotManager
         $caretaker = $this->getCaretaker($orderId);
         if ($caretaker) {
             $caretaker->saveSnapshot($description);
+
             return true;
         }
+
         return false;
     }
 
@@ -303,6 +337,7 @@ class OrderSnapshotManager
                 return $caretaker->restoreSnapshot($index);
             }
         }
+
         return false;
     }
 
@@ -312,6 +347,7 @@ class OrderSnapshotManager
         foreach ($this->caretakers as $orderId => $caretaker) {
             $info[$orderId] = $caretaker->getSnapshotInfo();
         }
+
         return $info;
     }
 }
@@ -390,6 +426,3 @@ class OrderMementoDemo
         }
     }
 }
-
-
-

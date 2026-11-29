@@ -4,7 +4,7 @@ namespace PatternsZone\Behavioral\Command;
 
 /**
  * Command Pattern - Order Command
- * 
+ *
  * Инкапсулирует запросы как объекты, позволяя параметризовать клиентов
  * различными запросами, ставить запросы в очередь и поддерживать отмену операций.
  */
@@ -29,7 +29,7 @@ class OrderSystem
             'Laptop' => 10,
             'Mouse' => 50,
             'Keyboard' => 30,
-            'Monitor' => 15
+            'Monitor' => 15,
         ];
     }
 
@@ -45,21 +45,23 @@ class OrderSystem
             'items' => [],
             'status' => 'created',
             'total' => 0,
-            'created_at' => new \DateTime()
+            'created_at' => new \DateTime(),
         ];
 
         echo "Order {$orderId} created for customer {$customerName}\n";
+
         return true;
     }
 
     public function addItemToOrder(string $orderId, string $product, int $quantity, float $price): bool
     {
-        if (!isset($this->orders[$orderId])) {
+        if (! isset($this->orders[$orderId])) {
             return false;
         }
 
-        if (!isset($this->inventory[$product]) || $this->inventory[$product] < $quantity) {
+        if (! isset($this->inventory[$product]) || $this->inventory[$product] < $quantity) {
             echo "Insufficient inventory for {$product}\n";
+
             return false;
         }
 
@@ -67,19 +69,20 @@ class OrderSystem
             'product' => $product,
             'quantity' => $quantity,
             'price' => $price,
-            'total' => $price * $quantity
+            'total' => $price * $quantity,
         ];
 
         $this->orders[$orderId]['total'] += $price * $quantity;
         $this->inventory[$product] -= $quantity;
 
         echo "Added {$quantity} x {$product} to order {$orderId}\n";
+
         return true;
     }
 
     public function removeItemFromOrder(string $orderId, string $product): bool
     {
-        if (!isset($this->orders[$orderId])) {
+        if (! isset($this->orders[$orderId])) {
             return false;
         }
 
@@ -87,13 +90,14 @@ class OrderSystem
             if ($item['product'] === $product) {
                 $quantity = $item['quantity'];
                 $total = $item['total'];
-                
+
                 unset($this->orders[$orderId]['items'][$index]);
                 $this->orders[$orderId]['items'] = array_values($this->orders[$orderId]['items']);
                 $this->orders[$orderId]['total'] -= $total;
                 $this->inventory[$product] += $quantity;
 
                 echo "Removed {$product} from order {$orderId}\n";
+
                 return true;
             }
         }
@@ -103,18 +107,19 @@ class OrderSystem
 
     public function confirmOrder(string $orderId): bool
     {
-        if (!isset($this->orders[$orderId])) {
+        if (! isset($this->orders[$orderId])) {
             return false;
         }
 
         $this->orders[$orderId]['status'] = 'confirmed';
         echo "Order {$orderId} confirmed\n";
+
         return true;
     }
 
     public function cancelOrder(string $orderId): bool
     {
-        if (!isset($this->orders[$orderId])) {
+        if (! isset($this->orders[$orderId])) {
             return false;
         }
 
@@ -125,6 +130,7 @@ class OrderSystem
 
         $this->orders[$orderId]['status'] = 'cancelled';
         echo "Order {$orderId} cancelled\n";
+
         return true;
     }
 
@@ -158,17 +164,19 @@ class CreateOrderCommand implements Command
     {
         $result = $this->orderSystem->createOrder($this->orderId, $this->customerName);
         $this->executed = $result;
+
         return $result;
     }
 
     public function undo(): bool
     {
-        if (!$this->executed) {
+        if (! $this->executed) {
             return false;
         }
 
         // В реальном приложении здесь была бы логика удаления заказа
         echo "Cannot undo order creation - order {$this->orderId} remains in system\n";
+
         return false;
     }
 
@@ -200,12 +208,13 @@ class AddItemCommand implements Command
     {
         $result = $this->orderSystem->addItemToOrder($this->orderId, $this->product, $this->quantity, $this->price);
         $this->executed = $result;
+
         return $result;
     }
 
     public function undo(): bool
     {
-        if (!$this->executed) {
+        if (! $this->executed) {
             return false;
         }
 
@@ -234,17 +243,19 @@ class ConfirmOrderCommand implements Command
     {
         $result = $this->orderSystem->confirmOrder($this->orderId);
         $this->executed = $result;
+
         return $result;
     }
 
     public function undo(): bool
     {
-        if (!$this->executed) {
+        if (! $this->executed) {
             return false;
         }
 
         // В реальном приложении здесь была бы логика отмены подтверждения
         echo "Cannot undo order confirmation - order {$this->orderId} remains confirmed\n";
+
         return false;
     }
 
@@ -270,17 +281,19 @@ class CancelOrderCommand implements Command
     {
         $result = $this->orderSystem->cancelOrder($this->orderId);
         $this->executed = $result;
+
         return $result;
     }
 
     public function undo(): bool
     {
-        if (!$this->executed) {
+        if (! $this->executed) {
             return false;
         }
 
         // В реальном приложении здесь была бы логика восстановления заказа
         echo "Cannot undo order cancellation - order {$this->orderId} remains cancelled\n";
+
         return false;
     }
 
@@ -299,14 +312,14 @@ class OrderInvoker
     public function executeCommand(Command $command): bool
     {
         $result = $command->execute();
-        
+
         if ($result) {
             $this->commandHistory[] = $command;
             echo "Command executed: {$command->getDescription()}\n";
         } else {
             echo "Command failed: {$command->getDescription()}\n";
         }
-        
+
         return $result;
     }
 
@@ -314,19 +327,20 @@ class OrderInvoker
     {
         if (empty($this->commandHistory)) {
             echo "No commands to undo\n";
+
             return false;
         }
 
         $lastCommand = array_pop($this->commandHistory);
         $result = $lastCommand->undo();
-        
+
         if ($result) {
             $this->undoHistory[] = $lastCommand;
             echo "Command undone: {$lastCommand->getDescription()}\n";
         } else {
             echo "Cannot undo command: {$lastCommand->getDescription()}\n";
         }
-        
+
         return $result;
     }
 
@@ -360,36 +374,34 @@ class MacroCommand implements Command
     public function execute(): bool
     {
         $allSuccessful = true;
-        
+
         foreach ($this->commands as $command) {
-            if (!$command->execute()) {
+            if (! $command->execute()) {
                 $allSuccessful = false;
             }
         }
-        
+
         return $allSuccessful;
     }
 
     public function undo(): bool
     {
         $allSuccessful = true;
-        
+
         // Отменяем команды в обратном порядке
         foreach (array_reverse($this->commands) as $command) {
-            if (!$command->undo()) {
+            if (! $command->undo()) {
                 $allSuccessful = false;
             }
         }
-        
+
         return $allSuccessful;
     }
 
     public function getDescription(): string
     {
-        $descriptions = array_map(fn($cmd) => $cmd->getDescription(), $this->commands);
+        $descriptions = array_map(fn ($cmd) => $cmd->getDescription(), $this->commands);
+
         return "Macro command: " . implode('; ', $descriptions);
     }
 }
-
-
-

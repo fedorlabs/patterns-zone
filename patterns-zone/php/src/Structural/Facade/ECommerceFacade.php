@@ -2,15 +2,15 @@
 
 namespace PatternsZone\Structural\Facade;
 
-use PatternsZone\Creational\Singleton\DatabaseConnection;
-use PatternsZone\Creational\Factory\ProductFactory;
 use PatternsZone\Creational\Builder\OrderBuilder;
+use PatternsZone\Creational\Factory\ProductFactory;
+use PatternsZone\Creational\Singleton\DatabaseConnection;
 use PatternsZone\Structural\Adapter\EmailServiceFactory;
 use PatternsZone\Structural\Bridge\NotificationFactory;
 
 /**
  * Facade Pattern - E-Commerce Facade
- * 
+ *
  * Предоставляет упрощенный интерфейс для сложной подсистемы интернет-магазина.
  * Скрывает сложность взаимодействия между различными компонентами.
  */
@@ -37,12 +37,13 @@ class ECommerceFacade
 
             $this->cart[] = [
                 'product' => $product,
-                'quantity' => $quantity
+                'quantity' => $quantity,
             ];
 
             return true;
         } catch (\Exception $e) {
             error_log("Error adding product to cart: " . $e->getMessage());
+
             return false;
         }
     }
@@ -86,18 +87,18 @@ class ECommerceFacade
                     'success' => true,
                     'order_id' => $order->getId(),
                     'total' => $order->getTotal(),
-                    'payment_transaction_id' => $paymentResult['transaction_id']
+                    'payment_transaction_id' => $paymentResult['transaction_id'],
                 ];
             } else {
                 return [
                     'success' => false,
-                    'error' => 'Payment failed'
+                    'error' => 'Payment failed',
                 ];
             }
         } catch (\Exception $e) {
             return [
                 'success' => false,
-                'error' => $e->getMessage()
+                'error' => $e->getMessage(),
             ];
         }
     }
@@ -108,16 +109,16 @@ class ECommerceFacade
     public function searchProducts(string $query, string $category = ''): array
     {
         $results = [];
-        
+
         foreach ($this->products as $product) {
             if (empty($category) || $product->getType() === $category) {
-                if (stripos($product->getName(), $query) !== false || 
+                if (stripos($product->getName(), $query) !== false ||
                     stripos($product->getDescription(), $query) !== false) {
                     $results[] = [
                         'name' => $product->getName(),
                         'price' => $product->getPrice(),
                         'type' => $product->getType(),
-                        'description' => $product->getDescription()
+                        'description' => $product->getDescription(),
                     ];
                 }
             }
@@ -138,21 +139,21 @@ class ECommerceFacade
             $product = $item['product'];
             $quantity = $item['quantity'];
             $itemTotal = $product->getPrice() * $quantity;
-            
+
             $cartData[] = [
                 'name' => $product->getName(),
                 'price' => $product->getPrice(),
                 'quantity' => $quantity,
-                'total' => $itemTotal
+                'total' => $itemTotal,
             ];
-            
+
             $total += $itemTotal;
         }
 
         return [
             'items' => $cartData,
             'total' => $total,
-            'item_count' => count($this->cart)
+            'item_count' => count($this->cart),
         ];
     }
 
@@ -177,9 +178,9 @@ class ECommerceFacade
         // Симуляция обработки платежа
         return [
             'success' => true,
-            'transaction_id' => uniqid('txn_'),
+            'transaction_id' => uniqid('txn_', true),
             'amount' => $amount,
-            'method' => $paymentMethod
+            'method' => $paymentMethod,
         ];
     }
 
@@ -214,7 +215,7 @@ class ECommerceFacade
                 'description' => 'Полное руководство по паттернам проектирования в PHP',
                 'author' => 'John Doe',
                 'isbn' => '978-1234567890',
-                'pages' => 350
+                'pages' => 350,
             ]),
             ProductFactory::createProduct('electronics', [
                 'name' => 'MacBook Pro',
@@ -222,7 +223,7 @@ class ECommerceFacade
                 'description' => 'Профессиональный ноутбук для разработчиков',
                 'brand' => 'Apple',
                 'model' => 'M2 Pro',
-                'warranty' => 24
+                'warranty' => 24,
             ]),
             ProductFactory::createProduct('clothing', [
                 'name' => 'Футболка с логотипом',
@@ -230,11 +231,8 @@ class ECommerceFacade
                 'description' => 'Удобная хлопковая футболка',
                 'size' => 'M',
                 'color' => 'Черная',
-                'material' => '100% хлопок'
-            ])
+                'material' => '100% хлопок',
+            ]),
         ];
     }
 }
-
-
-

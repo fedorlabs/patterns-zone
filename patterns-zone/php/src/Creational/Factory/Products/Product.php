@@ -4,7 +4,7 @@ namespace PatternsZone\Creational\Factory\Products;
 
 /**
  * Abstract Product Class
- * 
+ *
  * Базовый класс для всех продуктов в интернет-магазине.
  */
 abstract class Product
@@ -67,6 +67,3 @@ abstract class Product
         return strtoupper(substr(md5($this->name . time()), 0, 8));
     }
 }
-
-
-

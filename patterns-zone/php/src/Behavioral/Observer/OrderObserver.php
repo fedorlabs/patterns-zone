@@ -4,7 +4,7 @@ namespace PatternsZone\Behavioral\Observer;
 
 /**
  * Observer Pattern - Order Observer
- * 
+ *
  * Позволяет объектам подписываться на события и получать уведомления
  * при изменении состояния заказа.
  */
@@ -50,7 +50,7 @@ class Order implements Subject
 
     public function detach(Observer $observer): void
     {
-        $this->observers = array_filter($this->observers, function($obs) use ($observer) {
+        $this->observers = array_filter($this->observers, function ($obs) use ($observer) {
             return $obs !== $observer;
         });
     }
@@ -68,16 +68,16 @@ class Order implements Subject
             'product' => $productName,
             'price' => $price,
             'quantity' => $quantity,
-            'total' => $price * $quantity
+            'total' => $price * $quantity,
         ];
-        
+
         $this->recalculateTotal();
         $this->updatedAt = new \DateTime();
-        
+
         $this->notify('item_added', [
             'product' => $productName,
             'price' => $price,
-            'quantity' => $quantity
+            'quantity' => $quantity,
         ]);
     }
 
@@ -86,10 +86,10 @@ class Order implements Subject
         $oldStatus = $this->status;
         $this->status = $status;
         $this->updatedAt = new \DateTime();
-        
+
         $this->notify('status_changed', [
             'old_status' => $oldStatus,
-            'new_status' => $status
+            'new_status' => $status,
         ]);
     }
 
@@ -98,7 +98,7 @@ class Order implements Subject
         $this->updateStatus('confirmed');
         $this->notify('order_confirmed', [
             'order_id' => $this->id,
-            'total' => $this->total
+            'total' => $this->total,
         ]);
     }
 
@@ -107,7 +107,7 @@ class Order implements Subject
         $this->updateStatus('shipped');
         $this->notify('order_shipped', [
             'order_id' => $this->id,
-            'tracking_number' => 'TRK' . uniqid()
+            'tracking_number' => 'TRK' . uniqid('', true),
         ]);
     }
 
@@ -116,7 +116,7 @@ class Order implements Subject
         $this->updateStatus('cancelled');
         $this->notify('order_cancelled', [
             'order_id' => $this->id,
-            'reason' => 'Customer request'
+            'reason' => 'Customer request',
         ]);
     }
 
@@ -126,12 +126,30 @@ class Order implements Subject
     }
 
     // Геттеры
-    public function getId(): string { return $this->id; }
-    public function getStatus(): string { return $this->status; }
-    public function getTotal(): float { return $this->total; }
-    public function getItems(): array { return $this->items; }
-    public function getCreatedAt(): \DateTime { return $this->createdAt; }
-    public function getUpdatedAt(): \DateTime { return $this->updatedAt; }
+    public function getId(): string
+    {
+        return $this->id;
+    }
+    public function getStatus(): string
+    {
+        return $this->status;
+    }
+    public function getTotal(): float
+    {
+        return $this->total;
+    }
+    public function getItems(): array
+    {
+        return $this->items;
+    }
+    public function getCreatedAt(): \DateTime
+    {
+        return $this->createdAt;
+    }
+    public function getUpdatedAt(): \DateTime
+    {
+        return $this->updatedAt;
+    }
 }
 
 // Конкретные наблюдатели
@@ -155,7 +173,7 @@ class EmailNotificationObserver implements Observer
     {
         $subject = "Order Update: {$order->getId()}";
         $message = $this->getMessageForEvent($event, $order, $data);
-        
+
         echo "EMAIL SENT to {$this->adminEmail}:\n";
         echo "Subject: {$subject}\n";
         echo "Message: {$message}\n\n";
@@ -185,7 +203,7 @@ class InventoryObserver implements Observer
             'Laptop' => 10,
             'Mouse' => 50,
             'Keyboard' => 30,
-            'Monitor' => 15
+            'Monitor' => 15,
         ];
     }
 
@@ -201,12 +219,15 @@ class InventoryObserver implements Observer
         switch ($event) {
             case 'item_added':
                 $this->reserveItem($data['product'], $data['quantity']);
+
                 break;
             case 'order_confirmed':
                 $this->commitReservation($order);
+
                 break;
             case 'order_cancelled':
                 $this->releaseReservation($order);
+
                 break;
         }
     }
@@ -251,7 +272,7 @@ class AnalyticsObserver implements Observer
             'orders_confirmed' => 0,
             'orders_shipped' => 0,
             'orders_cancelled' => 0,
-            'total_revenue' => 0
+            'total_revenue' => 0,
         ];
     }
 
@@ -268,12 +289,15 @@ class AnalyticsObserver implements Observer
             case 'order_confirmed':
                 $this->analytics['orders_confirmed']++;
                 $this->analytics['total_revenue'] += $order->getTotal();
+
                 break;
             case 'order_shipped':
                 $this->analytics['orders_shipped']++;
+
                 break;
             case 'order_cancelled':
                 $this->analytics['orders_cancelled']++;
+
                 break;
         }
 
@@ -297,9 +321,9 @@ class LoggingObserver implements Observer
                 'timestamp' => date('Y-m-d H:i:s'),
                 'order_id' => $subject->getId(),
                 'event' => $event,
-                'data' => $data
+                'data' => $data,
             ];
-            
+
             $this->logs[] = $logEntry;
             echo "LOG: " . json_encode($logEntry) . "\n";
         }
@@ -315,6 +339,3 @@ class LoggingObserver implements Observer
         $this->logs = [];
     }
 }
-
-
-

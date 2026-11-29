@@ -4,7 +4,7 @@ namespace PatternsZone\Structural\Adapter;
 
 /**
  * Adapter Pattern - Email Service Adapter
- * 
+ *
  * Адаптирует различные внешние email-сервисы к единому интерфейсу.
  * Позволяет легко переключаться между разными провайдерами.
  */
@@ -24,8 +24,8 @@ class SendGridService
         // Симуляция отправки через SendGrid API
         return [
             'success' => true,
-            'message_id' => 'sg_' . uniqid(),
-            'status' => 'sent'
+            'message_id' => 'sg_' . uniqid('', true),
+            'status' => 'sent',
         ];
     }
 
@@ -35,6 +35,7 @@ class SendGridService
         foreach ($recipients as $recipient) {
             $results[] = $this->send($recipient, $subject, $content);
         }
+
         return $results;
     }
 }
@@ -54,6 +55,7 @@ class MailgunService
         foreach ($to as $recipient) {
             $results[] = $this->sendMessage($recipient, $subject, $text);
         }
+
         return $results;
     }
 }
@@ -71,13 +73,15 @@ class SendGridAdapter implements EmailServiceInterface
     public function sendEmail(string $to, string $subject, string $body): bool
     {
         $result = $this->sendGridService->send($to, $subject, $body);
+
         return $result['success'] ?? false;
     }
 
     public function sendBulkEmail(array $recipients, string $subject, string $body): array
     {
         $results = $this->sendGridService->sendMultiple($recipients, $subject, $body);
-        return array_map(fn($result) => $result['success'] ?? false, $results);
+
+        return array_map(fn ($result) => $result['success'] ?? false, $results);
     }
 }
 
@@ -114,6 +118,3 @@ class EmailServiceFactory
         };
     }
 }
-
-
-

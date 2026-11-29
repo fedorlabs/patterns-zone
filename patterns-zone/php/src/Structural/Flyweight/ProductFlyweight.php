@@ -4,7 +4,7 @@ namespace PatternsZone\Structural\Flyweight;
 
 /**
  * Flyweight Pattern - Product Flyweight
- * 
+ *
  * Экономит память, разделяя общие данные между множеством объектов.
  * Полезно для товаров с одинаковыми характеристиками.
  */
@@ -149,7 +149,7 @@ class ProductFlyweightFactory
         $intrinsicState = new ProductIntrinsicState($category, $brand, $material, $specifications);
         $key = $intrinsicState->getKey();
 
-        if (!isset($this->flyweights[$key])) {
+        if (! isset($this->flyweights[$key])) {
             $this->flyweights[$key] = new ProductFlyweight($intrinsicState);
         }
 
@@ -220,7 +220,7 @@ class ProductCatalog
     ): void {
         $flyweight = $this->factory->getFlyweight($category, $brand, $material, $specifications);
         $extrinsicState = new ProductExtrinsicState($name, $price, $sku, $stock, $color, $size);
-        
+
         $this->products[] = new ProductContext($flyweight, $extrinsicState);
     }
 
@@ -247,6 +247,3 @@ class ProductCatalog
         return $output;
     }
 }
-
-
-

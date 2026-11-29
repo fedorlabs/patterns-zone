@@ -4,7 +4,7 @@ namespace PatternsZone\Behavioral\Mediator;
 
 /**
  * Mediator Pattern - Chat Mediator
- * 
+ *
  * Определяет объект, который инкапсулирует способ взаимодействия набора объектов.
  * Позволяет уменьшить связанность между объектами, избегая прямых ссылок друг на друга.
  */
@@ -36,12 +36,12 @@ class ChatMediator implements ChatMediatorInterface
     public function sendMessage(string $message, User $sender, ?string $recipient = null): void
     {
         $messageData = [
-            'id' => uniqid('msg_'),
+            'id' => uniqid('msg_', true),
             'sender' => $sender->getName(),
             'recipient' => $recipient,
             'message' => $message,
             'timestamp' => new \DateTime(),
-            'type' => $recipient ? 'private' : 'broadcast'
+            'type' => $recipient ? 'private' : 'broadcast',
         ];
 
         $this->messageHistory[] = $messageData;
@@ -65,7 +65,7 @@ class ChatMediator implements ChatMediatorInterface
     {
         $this->users[$user->getId()] = $user;
         echo "User {$user->getName()} joined the chat\n";
-        
+
         // Уведомляем всех о новом пользователе
         $this->broadcastSystemMessage("User {$user->getName()} has joined the chat", $user);
     }
@@ -74,7 +74,7 @@ class ChatMediator implements ChatMediatorInterface
     {
         unset($this->users[$user->getId()]);
         echo "User {$user->getName()} left the chat\n";
-        
+
         // Уведомляем всех о том, что пользователь покинул чат
         $this->broadcastSystemMessage("User {$user->getName()} has left the chat");
     }
@@ -101,7 +101,7 @@ class ChatMediator implements ChatMediatorInterface
 
     public function getMessagesForUser(string $userId, int $limit = 10): array
     {
-        $userMessages = array_filter($this->messageHistory, function($msg) use ($userId) {
+        $userMessages = array_filter($this->messageHistory, function ($msg) use ($userId) {
             return $msg['recipient'] === $userId || $msg['type'] === 'broadcast';
         });
 
@@ -115,13 +115,14 @@ class ChatMediator implements ChatMediatorInterface
                 return $user;
             }
         }
+
         return null;
     }
 
     private function broadcastSystemMessage(string $message, ?User $excludeUser = null): void
     {
         foreach ($this->users as $user) {
-            if (!$excludeUser || $user->getId() !== $excludeUser->getId()) {
+            if (! $excludeUser || $user->getId() !== $excludeUser->getId()) {
                 $user->receiveMessage("[SYSTEM] {$message}", new SystemUser());
             }
         }
@@ -137,7 +138,7 @@ abstract class User implements UserInterface
 
     public function __construct(string $name, ChatMediatorInterface $mediator)
     {
-        $this->id = uniqid('user_');
+        $this->id = uniqid('user_', true);
         $this->name = $name;
         $this->mediator = $mediator;
     }
@@ -213,6 +214,7 @@ class Moderator extends User
                 return $user;
             }
         }
+
         return null;
     }
 }
@@ -239,7 +241,7 @@ class Administrator extends User
         return [
             'total_users' => count($this->mediator->getUsers()),
             'total_messages' => count($this->mediator->getMessageHistory()),
-            'online_users' => array_map(fn($user) => $user->getName(), $this->mediator->getUsers())
+            'online_users' => array_map(fn ($user) => $user->getName(), $this->mediator->getUsers()),
         ];
     }
 }
@@ -249,8 +251,8 @@ class SystemUser extends User
 {
     public function __construct()
     {
+        parent::__construct('System', new ChatMediator());
         $this->id = 'system';
-        $this->name = 'System';
     }
 
     public function sendMessage(string $message, ?string $recipient = null): void
@@ -326,6 +328,3 @@ class ChatDemo
         $bob->sendMessage("Goodbye everyone!");
     }
 }
-
-
-

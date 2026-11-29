@@ -19,7 +19,7 @@ class SingletonTest extends TestCase
     {
         $db1 = DatabaseConnection::getInstance();
         
-        $this->expectException(\Exception::class);
-        $db1->__clone();
+        $this->expectException(\Error::class);
+        clone $db1;
     }
 }

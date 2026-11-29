@@ -2,14 +2,14 @@
 
 namespace PatternsZone\Creational\AbstractFactory;
 
-use PatternsZone\Creational\AbstractFactory\Gateways\PaymentGateway;
-use PatternsZone\Creational\AbstractFactory\Gateways\StripeGateway;
-use PatternsZone\Creational\AbstractFactory\Gateways\PayPalGateway;
 use PatternsZone\Creational\AbstractFactory\Gateways\BankTransferGateway;
+use PatternsZone\Creational\AbstractFactory\Gateways\PaymentGateway;
+use PatternsZone\Creational\AbstractFactory\Gateways\PayPalGateway;
+use PatternsZone\Creational\AbstractFactory\Gateways\StripeGateway;
 
 /**
  * Abstract Factory Pattern - Payment Gateway Factory
- * 
+ *
  * Создает семейства связанных объектов для различных платежных систем.
  * Каждая фабрика создает полный набор объектов для конкретной платежной системы.
  */
@@ -92,6 +92,3 @@ class BankTransferGatewayFactory extends PaymentGatewayFactory
         return new BankTransferLogger();
     }
 }
-
-
-

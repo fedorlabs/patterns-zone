@@ -4,7 +4,7 @@ namespace PatternsZone\Structural\Composite;
 
 /**
  * Composite Pattern - Menu System
- * 
+ *
  * Позволяет создавать древовидные структуры меню, где каждый элемент
  * может быть как листом, так и контейнером для других элементов.
  */
@@ -70,12 +70,13 @@ class MenuGroup extends MenuComponent
         $html = "<li class=\"menu-group\">";
         $html .= "<span class=\"menu-group-title\">{$this->name}</span>";
         $html .= "<ul class=\"submenu\">";
-        
+
         foreach ($this->children as $child) {
             $html .= $child->render();
         }
-        
+
         $html .= "</ul></li>";
+
         return $html;
     }
 
@@ -86,7 +87,7 @@ class MenuGroup extends MenuComponent
 
     public function remove(MenuComponent $component): void
     {
-        $this->children = array_filter($this->children, function($child) use ($component) {
+        $this->children = array_filter($this->children, function ($child) use ($component) {
             return $child !== $component;
         });
     }
@@ -103,12 +104,13 @@ class MainMenu extends MenuComponent
     public function render(): string
     {
         $html = "<nav class=\"main-menu\"><ul>";
-        
+
         foreach ($this->children as $child) {
             $html .= $child->render();
         }
-        
+
         $html .= "</ul></nav>";
+
         return $html;
     }
 
@@ -119,7 +121,7 @@ class MainMenu extends MenuComponent
 
     public function remove(MenuComponent $component): void
     {
-        $this->children = array_filter($this->children, function($child) use ($component) {
+        $this->children = array_filter($this->children, function ($child) use ($component) {
             return $child !== $component;
         });
     }
@@ -168,6 +170,3 @@ class MenuFactory
         return $mainMenu;
     }
 }
-
-
-

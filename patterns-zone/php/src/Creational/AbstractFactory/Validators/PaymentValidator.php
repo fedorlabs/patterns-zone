@@ -19,34 +19,34 @@ class StripeValidator extends PaymentValidator
     public function validatePaymentData(array $data): ValidationResult
     {
         $errors = [];
-        
-        if (!isset($data['card_number']) || !$this->isValidCardNumber($data['card_number'])) {
+
+        if (! isset($data['card_number']) || ! $this->isValidCardNumber($data['card_number'])) {
             $errors[] = 'Invalid card number';
         }
-        
-        if (!isset($data['expiry_date']) || !$this->isValidExpiryDate($data['expiry_date'])) {
+
+        if (! isset($data['expiry_date']) || ! $this->isValidExpiryDate($data['expiry_date'])) {
             $errors[] = 'Invalid expiry date';
         }
-        
-        if (!isset($data['cvv']) || !$this->isValidCvv($data['cvv'])) {
+
+        if (! isset($data['cvv']) || ! $this->isValidCvv($data['cvv'])) {
             $errors[] = 'Invalid CVV';
         }
-        
+
         return new ValidationResult(empty($errors), $errors);
     }
 
     public function validateRefundData(array $data): ValidationResult
     {
         $errors = [];
-        
-        if (!isset($data['transaction_id']) || empty($data['transaction_id'])) {
+
+        if (! isset($data['transaction_id']) || empty($data['transaction_id'])) {
             $errors[] = 'Transaction ID is required';
         }
-        
-        if (!isset($data['amount']) || $data['amount'] <= 0) {
+
+        if (! isset($data['amount']) || $data['amount'] <= 0) {
             $errors[] = 'Invalid refund amount';
         }
-        
+
         return new ValidationResult(empty($errors), $errors);
     }
 
@@ -74,26 +74,26 @@ class PayPalValidator extends PaymentValidator
     public function validatePaymentData(array $data): ValidationResult
     {
         $errors = [];
-        
-        if (!isset($data['email']) || !filter_var($data['email'], FILTER_VALIDATE_EMAIL)) {
+
+        if (! isset($data['email']) || ! filter_var($data['email'], FILTER_VALIDATE_EMAIL)) {
             $errors[] = 'Invalid PayPal email';
         }
-        
-        if (!isset($data['password']) || strlen($data['password']) < 6) {
+
+        if (! isset($data['password']) || strlen($data['password']) < 6) {
             $errors[] = 'Invalid PayPal password';
         }
-        
+
         return new ValidationResult(empty($errors), $errors);
     }
 
     public function validateRefundData(array $data): ValidationResult
     {
         $errors = [];
-        
-        if (!isset($data['transaction_id']) || empty($data['transaction_id'])) {
+
+        if (! isset($data['transaction_id']) || empty($data['transaction_id'])) {
             $errors[] = 'Transaction ID is required';
         }
-        
+
         return new ValidationResult(empty($errors), $errors);
     }
 }
@@ -106,26 +106,26 @@ class BankTransferValidator extends PaymentValidator
     public function validatePaymentData(array $data): ValidationResult
     {
         $errors = [];
-        
-        if (!isset($data['account_number']) || !$this->isValidAccountNumber($data['account_number'])) {
+
+        if (! isset($data['account_number']) || ! $this->isValidAccountNumber($data['account_number'])) {
             $errors[] = 'Invalid account number';
         }
-        
-        if (!isset($data['routing_number']) || !$this->isValidRoutingNumber($data['routing_number'])) {
+
+        if (! isset($data['routing_number']) || ! $this->isValidRoutingNumber($data['routing_number'])) {
             $errors[] = 'Invalid routing number';
         }
-        
+
         return new ValidationResult(empty($errors), $errors);
     }
 
     public function validateRefundData(array $data): ValidationResult
     {
         $errors = [];
-        
-        if (!isset($data['transaction_id']) || empty($data['transaction_id'])) {
+
+        if (! isset($data['transaction_id']) || empty($data['transaction_id'])) {
             $errors[] = 'Transaction ID is required';
         }
-        
+
         return new ValidationResult(empty($errors), $errors);
     }
 
@@ -169,6 +169,3 @@ class ValidationResult
         return $this->errors[0] ?? null;
     }
 }
-
-
-

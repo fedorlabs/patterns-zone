@@ -26,7 +26,7 @@ class Order
 
     public function __construct()
     {
-        $this->id = uniqid('order_');
+        $this->id = uniqid('order_', true);
         $this->createdAt = new \DateTime();
     }
 
@@ -40,7 +40,7 @@ class Order
         $this->customer = [
             'name' => $name,
             'email' => $email,
-            'phone' => $phone
+            'phone' => $phone,
         ];
     }
 
@@ -49,7 +49,7 @@ class Order
         $this->products[] = [
             'product' => $product,
             'quantity' => $quantity,
-            'price' => $product->getPrice()
+            'price' => $product->getPrice(),
         ];
     }
 
@@ -59,7 +59,7 @@ class Order
             'address' => $address,
             'city' => $city,
             'postal_code' => $postalCode,
-            'country' => $country
+            'country' => $country,
         ];
     }
 
@@ -69,7 +69,7 @@ class Order
             'address' => $address,
             'city' => $city,
             'postal_code' => $postalCode,
-            'country' => $country
+            'country' => $country,
         ];
     }
 
@@ -77,7 +77,7 @@ class Order
     {
         $this->paymentMethod = [
             'method' => $method,
-            'details' => $details
+            'details' => $details,
         ];
     }
 
@@ -85,7 +85,7 @@ class Order
     {
         $this->shippingMethod = [
             'method' => $method,
-            'cost' => $cost
+            'cost' => $cost,
         ];
         $this->shippingCost = $cost;
     }
@@ -94,7 +94,7 @@ class Order
     {
         $this->discounts[] = [
             'code' => $code,
-            'amount' => $amount
+            'amount' => $amount,
         ];
     }
 
@@ -153,6 +153,3 @@ class Order
         return $this->createdAt;
     }
 }
-
-
-

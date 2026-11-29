@@ -32,7 +32,6 @@ logs/
 
 # Cache
 cache/
-*.cache
 
 # Coverage
 coverage/
@@ -76,6 +75,5 @@ bin/
 obj/
 *.user
 *.suo
-*.cache
 *.dll
 *.pdb

@@ -4,7 +4,7 @@ namespace PatternsZone\Structural\Bridge;
 
 /**
  * Bridge Pattern - Notification System
- * 
+ *
  * Разделяет абстракцию (типы уведомлений) от реализации (каналы доставки).
  * Позволяет независимо изменять типы уведомлений и способы их доставки.
  */
@@ -29,6 +29,7 @@ class OrderNotification extends Notification
     public function send(string $recipient, string $message): bool
     {
         $formattedMessage = "[ORDER] " . $message;
+
         return $this->channel->send($recipient, $formattedMessage);
     }
 
@@ -43,6 +44,7 @@ class PaymentNotification extends Notification
     public function send(string $recipient, string $message): bool
     {
         $formattedMessage = "[PAYMENT] " . $message;
+
         return $this->channel->send($recipient, $formattedMessage);
     }
 
@@ -57,6 +59,7 @@ class ShippingNotification extends Notification
     public function send(string $recipient, string $message): bool
     {
         $formattedMessage = "[SHIPPING] " . $message;
+
         return $this->channel->send($recipient, $formattedMessage);
     }
 
@@ -80,6 +83,7 @@ class EmailChannel implements NotificationChannel
     {
         // Симуляция отправки email
         echo "Sending email to {$recipient}: {$message}\n";
+
         return true;
     }
 
@@ -95,6 +99,7 @@ class SMSChannel implements NotificationChannel
     {
         // Симуляция отправки SMS
         echo "Sending SMS to {$recipient}: {$message}\n";
+
         return true;
     }
 
@@ -110,6 +115,7 @@ class PushChannel implements NotificationChannel
     {
         // Симуляция отправки push-уведомления
         echo "Sending push notification to {$recipient}: {$message}\n";
+
         return true;
     }
 
@@ -125,6 +131,7 @@ class SlackChannel implements NotificationChannel
     {
         // Симуляция отправки в Slack
         echo "Sending Slack message to {$recipient}: {$message}\n";
+
         return true;
     }
 
@@ -158,6 +165,3 @@ class NotificationFactory
         };
     }
 }
-
-
-

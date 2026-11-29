@@ -2,14 +2,14 @@
 
 namespace PatternsZone\Creational\Factory;
 
-use PatternsZone\Creational\Factory\Products\Product;
 use PatternsZone\Creational\Factory\Products\Book;
-use PatternsZone\Creational\Factory\Products\Electronics;
 use PatternsZone\Creational\Factory\Products\Clothing;
+use PatternsZone\Creational\Factory\Products\Electronics;
+use PatternsZone\Creational\Factory\Products\Product;
 
 /**
  * Factory Pattern - Product Factory
- * 
+ *
  * Создает различные типы продуктов без указания их конкретных классов.
  * Полезно для расширения типов продуктов без изменения существующего кода.
  */
@@ -51,6 +51,3 @@ class ProductFactory
         return ['book', 'electronics', 'clothing'];
     }
 }
-
-
-

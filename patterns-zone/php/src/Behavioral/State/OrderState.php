@@ -4,7 +4,7 @@ namespace PatternsZone\Behavioral\State;
 
 /**
  * State Pattern - Order State
- * 
+ *
  * Позволяет объекту изменять свое поведение в зависимости от внутреннего состояния.
  * Полезно для управления жизненным циклом заказов.
  */
@@ -218,20 +218,44 @@ class Order
             'product' => $product,
             'quantity' => $quantity,
             'price' => $price,
-            'total' => $price * $quantity
+            'total' => $price * $quantity,
         ];
         $this->total += $price * $quantity;
     }
 
     // Геттеры
-    public function getId(): string { return $this->id; }
-    public function getCustomerName(): string { return $this->customerName; }
-    public function getTotal(): float { return $this->total; }
-    public function getState(): OrderState { return $this->state; }
-    public function getStateName(): string { return $this->state->getStateName(); }
-    public function getCreatedAt(): \DateTime { return $this->createdAt; }
-    public function getUpdatedAt(): \DateTime { return $this->updatedAt; }
-    public function getItems(): array { return $this->items; }
+    public function getId(): string
+    {
+        return $this->id;
+    }
+    public function getCustomerName(): string
+    {
+        return $this->customerName;
+    }
+    public function getTotal(): float
+    {
+        return $this->total;
+    }
+    public function getState(): OrderState
+    {
+        return $this->state;
+    }
+    public function getStateName(): string
+    {
+        return $this->state->getStateName();
+    }
+    public function getCreatedAt(): \DateTime
+    {
+        return $this->createdAt;
+    }
+    public function getUpdatedAt(): \DateTime
+    {
+        return $this->updatedAt;
+    }
+    public function getItems(): array
+    {
+        return $this->items;
+    }
 }
 
 // Фабрика состояний
@@ -262,11 +286,12 @@ class OrderManager
 
     public function createOrder(string $customerName, float $total = 0): Order
     {
-        $orderId = 'ORD-' . uniqid();
+        $orderId = 'ORD-' . uniqid('', true);
         $order = new Order($orderId, $customerName, $total);
         $this->orders[$orderId] = $order;
-        
+
         echo "Created order {$orderId} for customer {$customerName}\n";
+
         return $order;
     }
 
@@ -283,7 +308,8 @@ class OrderManager
     public function getOrdersByState(string $stateName): array
     {
         $state = OrderStateFactory::createState($stateName);
-        return array_filter($this->orders, function($order) use ($state) {
+
+        return array_filter($this->orders, function ($order) use ($state) {
             return $order->getStateName() === $state->getStateName();
         });
     }
@@ -291,9 +317,9 @@ class OrderManager
     public function processAllPendingOrders(): void
     {
         $pendingOrders = $this->getOrdersByState('pending');
-        
+
         echo "Processing " . count($pendingOrders) . " pending orders...\n";
-        
+
         foreach ($pendingOrders as $order) {
             $order->processOrder();
         }
@@ -302,15 +328,12 @@ class OrderManager
     public function getOrderStatistics(): array
     {
         $stats = [];
-        
+
         foreach (OrderStateFactory::getAvailableStates() as $stateName) {
             $orders = $this->getOrdersByState($stateName);
             $stats[$stateName] = count($orders);
         }
-        
+
         return $stats;
     }
 }
-
-
-

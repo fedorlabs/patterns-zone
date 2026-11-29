@@ -4,7 +4,7 @@ namespace PatternsZone\Behavioral\TemplateMethod;
 
 /**
  * Template Method Pattern - Report Template
- * 
+ *
  * Определяет скелет алгоритма в базовом классе, позволяя подклассам
  * переопределять отдельные шаги алгоритма без изменения его структуры.
  */
@@ -19,7 +19,7 @@ abstract class ReportTemplate
         $report .= $this->createTitle();
         $report .= $this->createBody($data);
         $report .= $this->createFooter();
-        
+
         return $report;
     }
 
@@ -63,31 +63,32 @@ class HTMLReport extends ReportTemplate
     protected function createTitle(): string
     {
         $title = "<h1>E-commerce Report</h1>\n";
-        
+
         if ($this->addTimestamp()) {
             $title .= "<p>Generated on: " . $this->formatDate(new \DateTime()) . "</p>\n";
         }
-        
+
         return $title;
     }
 
     protected function createBody(array $data): string
     {
         $body = "<div class='report-content'>\n";
-        
+
         if (isset($data['orders'])) {
             $body .= $this->createOrdersSection($data['orders']);
         }
-        
+
         if (isset($data['products'])) {
             $body .= $this->createProductsSection($data['products']);
         }
-        
+
         if (isset($data['customers'])) {
             $body .= $this->createCustomersSection($data['customers']);
         }
-        
+
         $body .= "</div>\n";
+
         return $body;
     }
 
@@ -95,12 +96,13 @@ class HTMLReport extends ReportTemplate
     {
         $footer = "<footer>\n";
         $footer .= "<p>© 2024 E-commerce Platform</p>\n";
-        
+
         if ($this->addPageNumbers()) {
             $footer .= "<p>Page 1 of 1</p>\n";
         }
-        
+
         $footer .= "</footer>\n</body>\n</html>";
+
         return $footer;
     }
 
@@ -109,7 +111,7 @@ class HTMLReport extends ReportTemplate
         $html = "<h2>Orders Summary</h2>\n";
         $html .= "<table border='1'>\n";
         $html .= "<tr><th>Order ID</th><th>Customer</th><th>Total</th><th>Status</th></tr>\n";
-        
+
         foreach ($orders as $order) {
             $html .= sprintf(
                 "<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>\n",
@@ -119,8 +121,9 @@ class HTMLReport extends ReportTemplate
                 $order['status']
             );
         }
-        
+
         $html .= "</table>\n";
+
         return $html;
     }
 
@@ -129,7 +132,7 @@ class HTMLReport extends ReportTemplate
         $html = "<h2>Products Summary</h2>\n";
         $html .= "<table border='1'>\n";
         $html .= "<tr><th>Product</th><th>Price</th><th>Stock</th><th>Category</th></tr>\n";
-        
+
         foreach ($products as $product) {
             $html .= sprintf(
                 "<tr><td>%s</td><td>%s</td><td>%d</td><td>%s</td></tr>\n",
@@ -139,8 +142,9 @@ class HTMLReport extends ReportTemplate
                 $product['category']
             );
         }
-        
+
         $html .= "</table>\n";
+
         return $html;
     }
 
@@ -149,7 +153,7 @@ class HTMLReport extends ReportTemplate
         $html = "<h2>Customers Summary</h2>\n";
         $html .= "<table border='1'>\n";
         $html .= "<tr><th>Customer ID</th><th>Name</th><th>Email</th><th>Orders Count</th></tr>\n";
-        
+
         foreach ($customers as $customer) {
             $html .= sprintf(
                 "<tr><td>%s</td><td>%s</td><td>%s</td><td>%d</td></tr>\n",
@@ -159,8 +163,9 @@ class HTMLReport extends ReportTemplate
                 $customer['orders_count']
             );
         }
-        
+
         $html .= "</table>\n";
+
         return $html;
     }
 }
@@ -176,31 +181,32 @@ class JSONReport extends ReportTemplate
     protected function createTitle(): string
     {
         $title = '  "title": "E-commerce Report",' . "\n";
-        
+
         if ($this->addTimestamp()) {
             $title .= '  "generated_at": "' . $this->formatDate(new \DateTime()) . '",' . "\n";
         }
-        
+
         return $title;
     }
 
     protected function createBody(array $data): string
     {
         $body = '  "data": {' . "\n";
-        
+
         if (isset($data['orders'])) {
             $body .= '    "orders": ' . json_encode($data['orders'], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE) . ",\n";
         }
-        
+
         if (isset($data['products'])) {
             $body .= '    "products": ' . json_encode($data['products'], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE) . ",\n";
         }
-        
+
         if (isset($data['customers'])) {
             $body .= '    "customers": ' . json_encode($data['customers'], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE) . "\n";
         }
-        
+
         $body .= '  }' . "\n";
+
         return $body;
     }
 
@@ -208,13 +214,14 @@ class JSONReport extends ReportTemplate
     {
         $footer = '  "footer": {' . "\n";
         $footer .= '    "copyright": "© 2024 E-commerce Platform"' . "\n";
-        
+
         if ($this->addPageNumbers()) {
             $footer .= '    "page_info": "Page 1 of 1"' . "\n";
         }
-        
+
         $footer .= '  }' . "\n";
         $footer .= '}';
+
         return $footer;
     }
 }
@@ -230,31 +237,32 @@ class CSVReport extends ReportTemplate
     protected function createTitle(): string
     {
         $title = "E-commerce Report\n";
-        
+
         if ($this->addTimestamp()) {
             $title .= "Generated on: " . $this->formatDate(new \DateTime()) . "\n";
         }
-        
+
         $title .= "\n";
+
         return $title;
     }
 
     protected function createBody(array $data): string
     {
         $body = "";
-        
+
         if (isset($data['orders'])) {
             $body .= $this->createOrdersCSV($data['orders']);
         }
-        
+
         if (isset($data['products'])) {
             $body .= $this->createProductsCSV($data['products']);
         }
-        
+
         if (isset($data['customers'])) {
             $body .= $this->createCustomersCSV($data['customers']);
         }
-        
+
         return $body;
     }
 
@@ -262,11 +270,11 @@ class CSVReport extends ReportTemplate
     {
         $footer = "\n";
         $footer .= "© 2024 E-commerce Platform\n";
-        
+
         if ($this->addPageNumbers()) {
             $footer .= "Page 1 of 1\n";
         }
-        
+
         return $footer;
     }
 
@@ -274,7 +282,7 @@ class CSVReport extends ReportTemplate
     {
         $csv = "Orders Summary\n";
         $csv .= "Order ID,Customer,Total,Status\n";
-        
+
         foreach ($orders as $order) {
             $csv .= sprintf(
                 "%s,%s,%s,%s\n",
@@ -284,8 +292,9 @@ class CSVReport extends ReportTemplate
                 $order['status']
             );
         }
-        
+
         $csv .= "\n";
+
         return $csv;
     }
 
@@ -293,7 +302,7 @@ class CSVReport extends ReportTemplate
     {
         $csv = "Products Summary\n";
         $csv .= "Product,Price,Stock,Category\n";
-        
+
         foreach ($products as $product) {
             $csv .= sprintf(
                 "%s,%s,%d,%s\n",
@@ -303,8 +312,9 @@ class CSVReport extends ReportTemplate
                 $product['category']
             );
         }
-        
+
         $csv .= "\n";
+
         return $csv;
     }
 
@@ -312,7 +322,7 @@ class CSVReport extends ReportTemplate
     {
         $csv = "Customers Summary\n";
         $csv .= "Customer ID,Name,Email,Orders Count\n";
-        
+
         foreach ($customers as $customer) {
             $csv .= sprintf(
                 "%s,%s,%s,%d\n",
@@ -322,8 +332,9 @@ class CSVReport extends ReportTemplate
                 $customer['orders_count']
             );
         }
-        
+
         $csv .= "\n";
+
         return $csv;
     }
 }
@@ -356,18 +367,18 @@ class ReportDemo
             'orders' => [
                 ['id' => 'ORD-001', 'customer' => 'John Doe', 'total' => 99.99, 'status' => 'shipped'],
                 ['id' => 'ORD-002', 'customer' => 'Jane Smith', 'total' => 149.50, 'status' => 'delivered'],
-                ['id' => 'ORD-003', 'customer' => 'Bob Johnson', 'total' => 75.25, 'status' => 'pending']
+                ['id' => 'ORD-003', 'customer' => 'Bob Johnson', 'total' => 75.25, 'status' => 'pending'],
             ],
             'products' => [
                 ['name' => 'Laptop', 'price' => 999.99, 'stock' => 10, 'category' => 'Electronics'],
                 ['name' => 'Mouse', 'price' => 29.99, 'stock' => 50, 'category' => 'Electronics'],
-                ['name' => 'Book', 'price' => 19.99, 'stock' => 100, 'category' => 'Books']
+                ['name' => 'Book', 'price' => 19.99, 'stock' => 100, 'category' => 'Books'],
             ],
             'customers' => [
                 ['id' => 'CUST-001', 'name' => 'John Doe', 'email' => 'john@example.com', 'orders_count' => 5],
                 ['id' => 'CUST-002', 'name' => 'Jane Smith', 'email' => 'jane@example.com', 'orders_count' => 3],
-                ['id' => 'CUST-003', 'name' => 'Bob Johnson', 'email' => 'bob@example.com', 'orders_count' => 1]
-            ]
+                ['id' => 'CUST-003', 'name' => 'Bob Johnson', 'email' => 'bob@example.com', 'orders_count' => 1],
+            ],
         ];
 
         echo "=== ДЕМОНСТРАЦИЯ ШАБЛОННОГО МЕТОДА ===\n\n";
@@ -380,6 +391,3 @@ class ReportDemo
         }
     }
 }
-
-
-

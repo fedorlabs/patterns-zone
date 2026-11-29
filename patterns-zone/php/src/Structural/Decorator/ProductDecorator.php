@@ -6,7 +6,7 @@ use PatternsZone\Creational\Factory\Products\Product;
 
 /**
  * Decorator Pattern - Product Decorator
- * 
+ *
  * Позволяет динамически добавлять новую функциональность к продуктам
  * без изменения их базовой структуры.
  */
@@ -81,6 +81,7 @@ class DiscountDecorator extends ProductDecorator
     public function getPrice(): float
     {
         $originalPrice = parent::getPrice();
+
         return $originalPrice * (1 - $this->discountPercent / 100);
     }
 
@@ -206,8 +207,10 @@ class LimitedEditionDecorator extends ProductDecorator
     {
         if ($this->remainingQuantity > 0) {
             $this->remainingQuantity--;
+
             return true;
         }
+
         return false;
     }
 }
@@ -240,6 +243,3 @@ class DecoratedProductFactory
         return new LimitedEditionDecorator($product, $totalQuantity);
     }
 }
-
-
-
