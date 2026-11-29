@@ -101,7 +101,7 @@ analyse: ## Run full analysis (cs-check + phpstan + tests) in Docker
 	@echo "$(BLUE)Running analysis...$(NC)"
 	docker-compose -f docker-compose.yml -f docker-compose.local.yml exec php composer analyse
 
-# Local development (no Docker required, PHP 8.2+ and Composer on the host)
+# Local development (no Docker required, PHP 8.3+ and Composer on the host)
 local-install: ## Install PHP dependencies locally
 	@echo "$(BLUE)Installing dependencies...$(NC)"
 	cd php && composer install

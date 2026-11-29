@@ -34,7 +34,7 @@ This project is a comprehensive demo application implementing all the major desi
 
 ### Requirements
 
-- PHP 8.2 or higher
+- PHP 8.3 or higher
 - Composer
 - A web server (or PHP's built-in server) for the web interface
 
@@ -529,7 +529,7 @@ composer web        # opens at http://localhost:8000
 php -S localhost:8000 -t public
 
 # Or with Docker
-docker run -p 8000:80 -v $(pwd)/public:/var/www/html php:8.2-apache
+docker run -p 8000:80 -v $(pwd)/public:/var/www/html php:8.5-apache
 ```
 
 No framework or build step is required — plain PHP and vanilla JavaScript.

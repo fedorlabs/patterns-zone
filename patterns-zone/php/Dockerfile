@@ -1,7 +1,7 @@
-# PHP Dockerfile для Design Patterns Demo
-FROM php:8.2-fpm
+# PHP Dockerfile for the Design Patterns Demo
+FROM php:8.5-fpm
 
-# Установка системных зависимостей
+# Install system dependencies
 RUN apt-get update && apt-get install -y \
     git \
     curl \
@@ -15,7 +15,7 @@ RUN apt-get update && apt-get install -y \
     npm \
     && rm -rf /var/lib/apt/lists/*
 
-# Установка PHP расширений
+# Install PHP extensions
 RUN docker-php-ext-install \
     pdo_mysql \
     mbstring \
@@ -25,33 +25,33 @@ RUN docker-php-ext-install \
     gd \
     zip
 
-# Установка Composer
+# Install Composer
 COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 
-# Установка рабочей директории
+# Set the working directory
 WORKDIR /var/www/html
 
-# Копирование файлов проекта
+# Copy project files
 COPY . .
 
-# Установка зависимостей
+# Install dependencies
 RUN composer install --no-dev --optimize-autoloader
 
-# Создание директорий для хранения данных
+# Create storage directories
 RUN mkdir -p storage/logs storage/cache storage/sessions
 
-# Установка прав доступа
+# Set permissions
 RUN chown -R www-data:www-data storage
 RUN chmod -R 755 storage
 
-# Настройка PHP
+# Configure PHP
 RUN echo "memory_limit = 256M" >> /usr/local/etc/php/conf.d/custom.ini
 RUN echo "max_execution_time = 300" >> /usr/local/etc/php/conf.d/custom.ini
 RUN echo "upload_max_filesize = 64M" >> /usr/local/etc/php/conf.d/custom.ini
 RUN echo "post_max_size = 64M" >> /usr/local/etc/php/conf.d/custom.ini
 
-# Открытие порта
+# Expose the port
 EXPOSE 8000
 
-# Команда по умолчанию
+# Default command
 CMD ["php", "-S", "0.0.0.0:8000", "-t", "public"]
