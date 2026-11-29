@@ -1,19 +1,23 @@
 <?php
 
+declare(strict_types=1);
+
 namespace PatternsZone\Creational\AbstractFactory\Loggers;
 
 /**
- * Abstract Payment Logger
+ * Abstract Payment Logger.
  */
 abstract class PaymentLogger
 {
     abstract public function logPayment(string $transactionId, array $data): void;
+
     abstract public function logRefund(string $transactionId, array $data): void;
+
     abstract public function getLogFormat(): string;
 }
 
 /**
- * Stripe Logger
+ * Stripe Logger.
  */
 class StripeLogger extends PaymentLogger
 {
@@ -69,7 +73,7 @@ class StripeLogger extends PaymentLogger
 }
 
 /**
- * PayPal Logger
+ * PayPal Logger.
  */
 class PayPalLogger extends PaymentLogger
 {
@@ -126,7 +130,7 @@ class PayPalLogger extends PaymentLogger
 }
 
 /**
- * Bank Transfer Logger
+ * Bank Transfer Logger.
  */
 class BankTransferLogger extends PaymentLogger
 {

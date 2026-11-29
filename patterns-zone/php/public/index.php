@@ -1,81 +1,102 @@
 <?php
 require_once __DIR__ . '/../vendor/autoload.php';
 
-use PatternsZone\Creational\Singleton\DatabaseConnection;
-use PatternsZone\Creational\Factory\ProductFactory;
-use PatternsZone\Creational\Builder\OrderBuilder;
-use PatternsZone\Structural\Facade\ECommerceFacade;
-use PatternsZone\Behavioral\Strategy\PricingDemo;
-use PatternsZone\Behavioral\Observer\Order;
 use PatternsZone\Behavioral\Observer\EmailNotificationObserver;
+use PatternsZone\Behavioral\Observer\Order;
+use PatternsZone\Behavioral\Strategy\PricingDemo;
+use PatternsZone\Creational\Builder\OrderBuilder;
+use PatternsZone\Creational\Factory\ProductFactory;
+use PatternsZone\Creational\Singleton\DatabaseConnection;
+use PatternsZone\Structural\Facade\ECommerceFacade;
 
 // Обработка AJAX запросов
 if (isset($_POST['action'])) {
     header('Content-Type: application/json');
-    
+
     try {
         switch ($_POST['action']) {
             case 'singleton_demo':
                 echo json_encode(demonstrateSingleton());
+
                 break;
+
             case 'factory_demo':
                 echo json_encode(demonstrateFactory());
+
                 break;
+
             case 'builder_demo':
                 echo json_encode(demonstrateBuilder());
+
                 break;
+
             case 'facade_demo':
                 echo json_encode(demonstrateFacade());
+
                 break;
+
             case 'observer_demo':
                 echo json_encode(demonstrateObserver());
+
                 break;
+
             case 'strategy_demo':
                 echo json_encode(demonstrateStrategy());
+
                 break;
+
             default:
                 echo json_encode(['error' => 'Unknown action']);
         }
     } catch (Exception $e) {
         echo json_encode(['error' => $e->getMessage()]);
     }
+
     exit;
 }
 
-function demonstrateSingleton() {
+function demonstrateSingleton(): array
+{
     $db1 = DatabaseConnection::getInstance();
     $db2 = DatabaseConnection::getInstance();
-    
+
     return [
         'success' => true,
         'data' => [
             'same_instance' => $db1 === $db2,
             'db1_id' => spl_object_id($db1),
             'db2_id' => spl_object_id($db2),
-            'message' => 'Singleton обеспечивает единственный экземпляр класса'
-        ]
+            'message' => 'Singleton обеспечивает единственный экземпляр класса',
+        ],
     ];
 }
 
-function demonstrateFactory() {
+function demonstrateFactory(): array
+{
     $book = ProductFactory::createProduct('book', [
         'name' => 'PHP Design Patterns',
         'price' => 29.99,
         'description' => 'Complete guide to design patterns',
         'author' => 'John Doe',
         'isbn' => '978-1234567890',
-        'pages' => 350
+        'pages' => 350,
     ]);
-    
+
     $laptop = ProductFactory::createProduct('electronics', [
         'name' => 'MacBook Pro',
         'price' => 1999.99,
         'description' => 'Professional laptop',
         'brand' => 'Apple',
         'model' => 'M2 Pro',
-        'warranty' => 24
+        'warranty' => 24,
     ]);
-    
+
+    if (!$book instanceof PatternsZone\Creational\Factory\Products\Book
+        || !$laptop instanceof PatternsZone\Creational\Factory\Products\Electronics
+    ) {
+        throw new RuntimeException('Factory вернула продукт неожиданного типа');
+    }
+
     return [
         'success' => true,
         'data' => [
@@ -84,30 +105,31 @@ function demonstrateFactory() {
                     'name' => $book->getName(),
                     'type' => $book->getType(),
                     'price' => $book->getPrice(),
-                    'author' => $book->getAuthor()
+                    'author' => $book->getAuthor(),
                 ],
                 [
                     'name' => $laptop->getName(),
                     'type' => $laptop->getType(),
                     'price' => $laptop->getPrice(),
-                    'brand' => $laptop->getBrand()
-                ]
+                    'brand' => $laptop->getBrand(),
+                ],
             ],
-            'message' => 'Factory создает объекты без указания их конкретных классов'
-        ]
+            'message' => 'Factory создает объекты без указания их конкретных классов',
+        ],
     ];
 }
 
-function demonstrateBuilder() {
+function demonstrateBuilder(): array
+{
     $product = ProductFactory::createProduct('book', [
         'name' => 'PHP Guide',
         'price' => 29.99,
         'description' => 'PHP programming guide',
         'author' => 'Jane Smith',
         'isbn' => '978-0987654321',
-        'pages' => 400
+        'pages' => 400,
     ]);
-    
+
     $order = (new OrderBuilder())
         ->setCustomer('John Doe', 'john@example.com', '+1234567890')
         ->addProduct($product, 2)
@@ -115,7 +137,7 @@ function demonstrateBuilder() {
         ->setPaymentMethod('stripe', ['card' => '****1234'])
         ->setShippingMethod('express', 15.99)
         ->build();
-    
+
     return [
         'success' => true,
         'data' => [
@@ -123,65 +145,68 @@ function demonstrateBuilder() {
             'customer' => $order->getCustomer()['name'],
             'total' => $order->getTotal(),
             'items_count' => count($order->getProducts()),
-            'message' => 'Builder пошагово создает сложные объекты'
-        ]
+            'message' => 'Builder пошагово создает сложные объекты',
+        ],
     ];
 }
 
-function demonstrateFacade() {
+function demonstrateFacade(): array
+{
     $facade = new ECommerceFacade();
-    
+
     // Добавляем товары в корзину
     $facade->addToCart('book', [
         'name' => 'PHP Guide',
         'price' => 29.99,
-        'description' => 'Programming guide'
+        'description' => 'Programming guide',
     ], 2);
-    
+
     $facade->addToCart('electronics', [
         'name' => 'Laptop',
         'price' => 999.99,
-        'description' => 'Professional laptop'
+        'description' => 'Professional laptop',
     ], 1);
-    
+
     $cart = $facade->getCart();
-    
+
     return [
         'success' => true,
         'data' => [
             'cart' => $cart,
-            'message' => 'Facade предоставляет упрощенный интерфейс для сложной подсистемы'
-        ]
+            'message' => 'Facade предоставляет упрощенный интерфейс для сложной подсистемы',
+        ],
     ];
 }
 
-function demonstrateObserver() {
+function demonstrateObserver(): array
+{
     $order = new Order('ORD-001');
     $order->attach(new EmailNotificationObserver());
-    
-    $order->addItem('Laptop', 1, 999.99);
+
+    $order->addItem('Laptop', 999.99, 1);
     $order->confirm();
-    
+
     return [
         'success' => true,
         'data' => [
             'order_id' => $order->getId(),
             'status' => 'confirmed',
             'total' => $order->getTotal(),
-            'message' => 'Observer уведомляет о изменениях состояния'
-        ]
+            'message' => 'Observer уведомляет о изменениях состояния',
+        ],
     ];
 }
 
-function demonstrateStrategy() {
+function demonstrateStrategy(): array
+{
     $pricingDemo = new PricingDemo();
-    
+
     return [
         'success' => true,
         'data' => [
             'message' => 'Strategy позволяет выбирать алгоритм во время выполнения',
-            'note' => 'Запустите демо в консоли: php examples/DemoRunner.php'
-        ]
+            'note' => 'Запустите демо в консоли: php examples/DemoRunner.php',
+        ],
     ];
 }
 ?>

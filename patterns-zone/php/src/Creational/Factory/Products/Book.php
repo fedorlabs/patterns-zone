@@ -1,14 +1,18 @@
 <?php
 
+declare(strict_types=1);
+
 namespace PatternsZone\Creational\Factory\Products;
 
 /**
- * Concrete Product - Book
+ * Concrete Product - Book.
  */
 class Book extends Product
 {
     private string $author;
+
     private string $isbn;
+
     private int $pages;
 
     public function __construct(string $name, float $price, string $description, string $author, string $isbn, int $pages)

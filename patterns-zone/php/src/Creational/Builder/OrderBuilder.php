@@ -1,11 +1,13 @@
 <?php
 
+declare(strict_types=1);
+
 namespace PatternsZone\Creational\Builder;
 
 use PatternsZone\Creational\Factory\Products\Product;
 
 /**
- * Builder Pattern - Order Builder
+ * Builder Pattern - Order Builder.
  *
  * Пошаговое создание сложного объекта заказа с множеством опций.
  * Позволяет создавать заказы с разными комбинациями параметров.

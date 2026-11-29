@@ -1,9 +1,11 @@
 <?php
 
+declare(strict_types=1);
+
 namespace PatternsZone\Structural\Adapter;
 
 /**
- * Adapter Pattern - Email Service Adapter
+ * Adapter Pattern - Email Service Adapter.
  *
  * Адаптирует различные внешние email-сервисы к единому интерфейсу.
  * Позволяет легко переключаться между разными провайдерами.
@@ -13,6 +15,7 @@ namespace PatternsZone\Structural\Adapter;
 interface EmailServiceInterface
 {
     public function sendEmail(string $to, string $subject, string $body): bool;
+
     public function sendBulkEmail(array $recipients, string $subject, string $body): array;
 }
 

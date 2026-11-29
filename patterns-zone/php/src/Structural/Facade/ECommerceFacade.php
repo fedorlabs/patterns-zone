@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace PatternsZone\Structural\Facade;
 
 use PatternsZone\Creational\Builder\OrderBuilder;
@@ -9,7 +11,7 @@ use PatternsZone\Structural\Adapter\EmailServiceFactory;
 use PatternsZone\Structural\Bridge\NotificationFactory;
 
 /**
- * Facade Pattern - E-Commerce Facade
+ * Facade Pattern - E-Commerce Facade.
  *
  * Предоставляет упрощенный интерфейс для сложной подсистемы интернет-магазина.
  * Скрывает сложность взаимодействия между различными компонентами.
@@ -17,7 +19,9 @@ use PatternsZone\Structural\Bridge\NotificationFactory;
 class ECommerceFacade
 {
     private DatabaseConnection $database;
+
     private array $cart = [];
+
     private array $products = [];
 
     public function __construct()
@@ -27,7 +31,7 @@ class ECommerceFacade
     }
 
     /**
-     * Упрощенный метод для добавления товара в корзину
+     * Упрощенный метод для добавления товара в корзину.
      */
     public function addToCart(string $productType, array $productData, int $quantity = 1): bool
     {
@@ -42,14 +46,14 @@ class ECommerceFacade
 
             return true;
         } catch (\Exception $e) {
-            error_log("Error adding product to cart: " . $e->getMessage());
+            error_log('Error adding product to cart: ' . $e->getMessage());
 
             return false;
         }
     }
 
     /**
-     * Упрощенный метод для оформления заказа
+     * Упрощенный метод для оформления заказа.
      */
     public function placeOrder(array $customerData, array $shippingData, string $paymentMethod = 'stripe'): array
     {
@@ -62,7 +66,7 @@ class ECommerceFacade
                     $shippingData['address'],
                     $shippingData['city'],
                     $shippingData['postal_code'],
-                    $shippingData['country']
+                    $shippingData['country'],
                 )
                 ->setPaymentMethod($paymentMethod, [])
                 ->setShippingMethod('standard', 9.99)
@@ -89,12 +93,12 @@ class ECommerceFacade
                     'total' => $order->getTotal(),
                     'payment_transaction_id' => $paymentResult['transaction_id'],
                 ];
-            } else {
-                return [
-                    'success' => false,
-                    'error' => 'Payment failed',
-                ];
             }
+
+            return [
+                'success' => false,
+                'error' => 'Payment failed',
+            ];
         } catch (\Exception $e) {
             return [
                 'success' => false,
@@ -104,7 +108,7 @@ class ECommerceFacade
     }
 
     /**
-     * Упрощенный метод для поиска товаров
+     * Упрощенный метод для поиска товаров.
      */
     public function searchProducts(string $query, string $category = ''): array
     {
@@ -128,7 +132,7 @@ class ECommerceFacade
     }
 
     /**
-     * Получить содержимое корзины
+     * Получить содержимое корзины.
      */
     public function getCart(): array
     {
@@ -153,12 +157,12 @@ class ECommerceFacade
         return [
             'items' => $cartData,
             'total' => $total,
-            'item_count' => count($this->cart),
+            'item_count' => \count($this->cart),
         ];
     }
 
     /**
-     * Очистить корзину
+     * Очистить корзину.
      */
     public function clearCart(): void
     {
@@ -166,7 +170,7 @@ class ECommerceFacade
     }
 
     /**
-     * Получить доступные категории товаров
+     * Получить доступные категории товаров.
      */
     public function getCategories(): array
     {
@@ -184,7 +188,7 @@ class ECommerceFacade
         ];
     }
 
-    private function sendOrderNotifications(string $email, $order): void
+    private function sendOrderNotifications(string $email, array $order): void
     {
         try {
             // Отправляем email уведомление
@@ -192,16 +196,15 @@ class ECommerceFacade
             $emailService->sendEmail(
                 $email,
                 'Заказ подтвержден',
-                "Ваш заказ #{$order->getId()} на сумму {$order->getTotal()}€ успешно оформлен."
+                "Ваш заказ #{$order->getId()} на сумму {$order->getTotal()}€ успешно оформлен.",
             );
 
             // Отправляем push уведомление
             $pushChannel = NotificationFactory::createChannel('push');
             $orderNotification = NotificationFactory::createNotification('order', $pushChannel);
             $orderNotification->send($email, "Заказ #{$order->getId()} подтвержден");
-
         } catch (\Exception $e) {
-            error_log("Error sending notifications: " . $e->getMessage());
+            error_log('Error sending notifications: ' . $e->getMessage());
         }
     }
 

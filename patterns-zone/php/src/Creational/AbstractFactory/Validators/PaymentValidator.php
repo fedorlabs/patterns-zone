@@ -1,18 +1,21 @@
 <?php
 
+declare(strict_types=1);
+
 namespace PatternsZone\Creational\AbstractFactory\Validators;
 
 /**
- * Abstract Payment Validator
+ * Abstract Payment Validator.
  */
 abstract class PaymentValidator
 {
     abstract public function validatePaymentData(array $data): ValidationResult;
+
     abstract public function validateRefundData(array $data): ValidationResult;
 }
 
 /**
- * Stripe Validator
+ * Stripe Validator.
  */
 class StripeValidator extends PaymentValidator
 {
@@ -20,15 +23,15 @@ class StripeValidator extends PaymentValidator
     {
         $errors = [];
 
-        if (! isset($data['card_number']) || ! $this->isValidCardNumber($data['card_number'])) {
+        if (!isset($data['card_number']) || !$this->isValidCardNumber($data['card_number'])) {
             $errors[] = 'Invalid card number';
         }
 
-        if (! isset($data['expiry_date']) || ! $this->isValidExpiryDate($data['expiry_date'])) {
+        if (!isset($data['expiry_date']) || !$this->isValidExpiryDate($data['expiry_date'])) {
             $errors[] = 'Invalid expiry date';
         }
 
-        if (! isset($data['cvv']) || ! $this->isValidCvv($data['cvv'])) {
+        if (!isset($data['cvv']) || !$this->isValidCvv($data['cvv'])) {
             $errors[] = 'Invalid CVV';
         }
 
@@ -39,11 +42,11 @@ class StripeValidator extends PaymentValidator
     {
         $errors = [];
 
-        if (! isset($data['transaction_id']) || empty($data['transaction_id'])) {
+        if (!isset($data['transaction_id']) || empty($data['transaction_id'])) {
             $errors[] = 'Transaction ID is required';
         }
 
-        if (! isset($data['amount']) || $data['amount'] <= 0) {
+        if (!isset($data['amount']) || $data['amount'] <= 0) {
             $errors[] = 'Invalid refund amount';
         }
 
@@ -52,22 +55,22 @@ class StripeValidator extends PaymentValidator
 
     private function isValidCardNumber(string $cardNumber): bool
     {
-        return preg_match('/^\d{16}$/', str_replace(' ', '', $cardNumber));
+        return preg_match('/^\d{16}$/', str_replace(' ', '', $cardNumber)) === 1;
     }
 
     private function isValidExpiryDate(string $expiryDate): bool
     {
-        return preg_match('/^\d{2}\/\d{2}$/', $expiryDate);
+        return preg_match('/^\d{2}\/\d{2}$/', $expiryDate) === 1;
     }
 
     private function isValidCvv(string $cvv): bool
     {
-        return preg_match('/^\d{3,4}$/', $cvv);
+        return preg_match('/^\d{3,4}$/', $cvv) === 1;
     }
 }
 
 /**
- * PayPal Validator
+ * PayPal Validator.
  */
 class PayPalValidator extends PaymentValidator
 {
@@ -75,11 +78,11 @@ class PayPalValidator extends PaymentValidator
     {
         $errors = [];
 
-        if (! isset($data['email']) || ! filter_var($data['email'], FILTER_VALIDATE_EMAIL)) {
+        if (!isset($data['email']) || !filter_var($data['email'], FILTER_VALIDATE_EMAIL)) {
             $errors[] = 'Invalid PayPal email';
         }
 
-        if (! isset($data['password']) || strlen($data['password']) < 6) {
+        if (!isset($data['password']) || \strlen($data['password']) < 6) {
             $errors[] = 'Invalid PayPal password';
         }
 
@@ -90,7 +93,7 @@ class PayPalValidator extends PaymentValidator
     {
         $errors = [];
 
-        if (! isset($data['transaction_id']) || empty($data['transaction_id'])) {
+        if (!isset($data['transaction_id']) || empty($data['transaction_id'])) {
             $errors[] = 'Transaction ID is required';
         }
 
@@ -99,7 +102,7 @@ class PayPalValidator extends PaymentValidator
 }
 
 /**
- * Bank Transfer Validator
+ * Bank Transfer Validator.
  */
 class BankTransferValidator extends PaymentValidator
 {
@@ -107,11 +110,11 @@ class BankTransferValidator extends PaymentValidator
     {
         $errors = [];
 
-        if (! isset($data['account_number']) || ! $this->isValidAccountNumber($data['account_number'])) {
+        if (!isset($data['account_number']) || !$this->isValidAccountNumber($data['account_number'])) {
             $errors[] = 'Invalid account number';
         }
 
-        if (! isset($data['routing_number']) || ! $this->isValidRoutingNumber($data['routing_number'])) {
+        if (!isset($data['routing_number']) || !$this->isValidRoutingNumber($data['routing_number'])) {
             $errors[] = 'Invalid routing number';
         }
 
@@ -122,7 +125,7 @@ class BankTransferValidator extends PaymentValidator
     {
         $errors = [];
 
-        if (! isset($data['transaction_id']) || empty($data['transaction_id'])) {
+        if (!isset($data['transaction_id']) || empty($data['transaction_id'])) {
             $errors[] = 'Transaction ID is required';
         }
 
@@ -131,21 +134,22 @@ class BankTransferValidator extends PaymentValidator
 
     private function isValidAccountNumber(string $accountNumber): bool
     {
-        return preg_match('/^\d{8,12}$/', $accountNumber);
+        return preg_match('/^\d{8,12}$/', $accountNumber) === 1;
     }
 
     private function isValidRoutingNumber(string $routingNumber): bool
     {
-        return preg_match('/^\d{9}$/', $routingNumber);
+        return preg_match('/^\d{9}$/', $routingNumber) === 1;
     }
 }
 
 /**
- * Validation Result Value Object
+ * Validation Result Value Object.
  */
 class ValidationResult
 {
     private bool $isValid;
+
     private array $errors;
 
     public function __construct(bool $isValid, array $errors = [])

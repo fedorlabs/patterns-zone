@@ -1,9 +1,11 @@
 <?php
 
+declare(strict_types=1);
+
 namespace PatternsZone\Structural\Composite;
 
 /**
- * Composite Pattern - Menu System
+ * Composite Pattern - Menu System.
  *
  * Позволяет создавать древовидные структуры меню, где каждый элемент
  * может быть как листом, так и контейнером для других элементов.
@@ -13,7 +15,9 @@ namespace PatternsZone\Structural\Composite;
 abstract class MenuComponent
 {
     protected string $name;
+
     protected string $url;
+
     protected array $children = [];
 
     public function __construct(string $name, string $url = '#')
@@ -23,8 +27,11 @@ abstract class MenuComponent
     }
 
     abstract public function render(): string;
-    abstract public function add(MenuComponent $component): void;
-    abstract public function remove(MenuComponent $component): void;
+
+    abstract public function add(self $component): void;
+
+    abstract public function remove(self $component): void;
+
     abstract public function getChildren(): array;
 
     public function getName(): string
@@ -48,12 +55,12 @@ class MenuItem extends MenuComponent
 
     public function add(MenuComponent $component): void
     {
-        throw new \Exception("Cannot add to a menu item");
+        throw new \Exception('Cannot add to a menu item');
     }
 
     public function remove(MenuComponent $component): void
     {
-        throw new \Exception("Cannot remove from a menu item");
+        throw new \Exception('Cannot remove from a menu item');
     }
 
     public function getChildren(): array
@@ -67,15 +74,15 @@ class MenuGroup extends MenuComponent
 {
     public function render(): string
     {
-        $html = "<li class=\"menu-group\">";
+        $html = '<li class="menu-group">';
         $html .= "<span class=\"menu-group-title\">{$this->name}</span>";
-        $html .= "<ul class=\"submenu\">";
+        $html .= '<ul class="submenu">';
 
         foreach ($this->children as $child) {
             $html .= $child->render();
         }
 
-        $html .= "</ul></li>";
+        $html .= '</ul></li>';
 
         return $html;
     }
@@ -103,13 +110,13 @@ class MainMenu extends MenuComponent
 {
     public function render(): string
     {
-        $html = "<nav class=\"main-menu\"><ul>";
+        $html = '<nav class="main-menu"><ul>';
 
         foreach ($this->children as $child) {
             $html .= $child->render();
         }
 
-        $html .= "</ul></nav>";
+        $html .= '</ul></nav>';
 
         return $html;
     }

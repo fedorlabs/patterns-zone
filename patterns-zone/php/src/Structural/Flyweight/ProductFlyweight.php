@@ -1,9 +1,11 @@
 <?php
 
+declare(strict_types=1);
+
 namespace PatternsZone\Structural\Flyweight;
 
 /**
- * Flyweight Pattern - Product Flyweight
+ * Flyweight Pattern - Product Flyweight.
  *
  * Экономит память, разделяя общие данные между множеством объектов.
  * Полезно для товаров с одинаковыми характеристиками.
@@ -13,8 +15,11 @@ namespace PatternsZone\Structural\Flyweight;
 class ProductIntrinsicState
 {
     private string $category;
+
     private string $brand;
+
     private string $material;
+
     private array $specifications;
 
     public function __construct(string $category, string $brand, string $material, array $specifications = [])
@@ -55,10 +60,15 @@ class ProductIntrinsicState
 class ProductExtrinsicState
 {
     private string $name;
+
     private float $price;
+
     private string $sku;
+
     private int $stock;
+
     private string $color;
+
     private string $size;
 
     public function __construct(string $name, float $price, string $sku, int $stock, string $color, string $size)
@@ -119,8 +129,8 @@ class ProductFlyweight
 
     public function render(ProductExtrinsicState $extrinsicState): string
     {
-        return sprintf(
-            "Товар: %s | Цена: %.2f€ | Бренд: %s | Категория: %s | Цвет: %s | Размер: %s | Материал: %s | SKU: %s | Остаток: %d",
+        return \sprintf(
+            'Товар: %s | Цена: %.2f€ | Бренд: %s | Категория: %s | Цвет: %s | Размер: %s | Материал: %s | SKU: %s | Остаток: %d',
             $extrinsicState->getName(),
             $extrinsicState->getPrice(),
             $this->intrinsicState->getBrand(),
@@ -129,7 +139,7 @@ class ProductFlyweight
             $extrinsicState->getSize(),
             $this->intrinsicState->getMaterial(),
             $extrinsicState->getSku(),
-            $extrinsicState->getStock()
+            $extrinsicState->getStock(),
         );
     }
 
@@ -149,7 +159,7 @@ class ProductFlyweightFactory
         $intrinsicState = new ProductIntrinsicState($category, $brand, $material, $specifications);
         $key = $intrinsicState->getKey();
 
-        if (! isset($this->flyweights[$key])) {
+        if (!isset($this->flyweights[$key])) {
             $this->flyweights[$key] = new ProductFlyweight($intrinsicState);
         }
 
@@ -158,7 +168,7 @@ class ProductFlyweightFactory
 
     public function getFlyweightCount(): int
     {
-        return count($this->flyweights);
+        return \count($this->flyweights);
     }
 
     public function getFlyweightKeys(): array
@@ -171,6 +181,7 @@ class ProductFlyweightFactory
 class ProductContext
 {
     private ProductFlyweight $flyweight;
+
     private ProductExtrinsicState $extrinsicState;
 
     public function __construct(ProductFlyweight $flyweight, ProductExtrinsicState $extrinsicState)
@@ -199,6 +210,7 @@ class ProductContext
 class ProductCatalog
 {
     private ProductFlyweightFactory $factory;
+
     private array $products = [];
 
     public function __construct()
@@ -216,7 +228,7 @@ class ProductCatalog
         string $category,
         string $brand,
         string $material,
-        array $specifications = []
+        array $specifications = [],
     ): void {
         $flyweight = $this->factory->getFlyweight($category, $brand, $material, $specifications);
         $extrinsicState = new ProductExtrinsicState($name, $price, $sku, $stock, $color, $size);
@@ -237,8 +249,8 @@ class ProductCatalog
     public function renderAllProducts(): string
     {
         $output = "=== КАТАЛОГ ТОВАРОВ ===\n";
-        $output .= "Использовано Flyweight объектов: " . $this->getFlyweightCount() . "\n";
-        $output .= "Общее количество товаров: " . count($this->products) . "\n\n";
+        $output .= 'Использовано Flyweight объектов: ' . $this->getFlyweightCount() . "\n";
+        $output .= 'Общее количество товаров: ' . \count($this->products) . "\n\n";
 
         foreach ($this->products as $product) {
             $output .= $product->render() . "\n";

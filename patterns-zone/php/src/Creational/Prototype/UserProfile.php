@@ -1,9 +1,11 @@
 <?php
 
+declare(strict_types=1);
+
 namespace PatternsZone\Creational\Prototype;
 
 /**
- * Prototype Pattern - User Profile
+ * Prototype Pattern - User Profile.
  *
  * Позволяет клонировать сложные объекты профилей пользователей
  * для создания новых профилей с похожими настройками.
@@ -11,11 +13,17 @@ namespace PatternsZone\Creational\Prototype;
 class UserProfile
 {
     private string $id;
+
     private string $username;
+
     private string $email;
+
     private array $preferences;
+
     private array $permissions;
+
     private array $subscriptions;
+
     private \DateTime $createdAt;
 
     public function __construct(string $username, string $email)
@@ -29,7 +37,7 @@ class UserProfile
         $this->createdAt = new \DateTime();
     }
 
-    public function clone(): UserProfile
+    public function clone(): self
     {
         $cloned = clone $this;
         $cloned->id = uniqid('user_', true);
@@ -100,7 +108,7 @@ class UserProfile
 }
 
 /**
- * Cloneable interface for PHP 8+
+ * Cloneable interface for PHP 8+.
  */
 interface Cloneable
 {

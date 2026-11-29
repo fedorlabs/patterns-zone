@@ -1,9 +1,11 @@
 <?php
 
+declare(strict_types=1);
+
 namespace PatternsZone\Structural\Bridge;
 
 /**
- * Bridge Pattern - Notification System
+ * Bridge Pattern - Notification System.
  *
  * Разделяет абстракцию (типы уведомлений) от реализации (каналы доставки).
  * Позволяет независимо изменять типы уведомлений и способы их доставки.
@@ -20,6 +22,7 @@ abstract class Notification
     }
 
     abstract public function send(string $recipient, string $message): bool;
+
     abstract public function getNotificationType(): string;
 }
 
@@ -28,7 +31,7 @@ class OrderNotification extends Notification
 {
     public function send(string $recipient, string $message): bool
     {
-        $formattedMessage = "[ORDER] " . $message;
+        $formattedMessage = '[ORDER] ' . $message;
 
         return $this->channel->send($recipient, $formattedMessage);
     }
@@ -43,7 +46,7 @@ class PaymentNotification extends Notification
 {
     public function send(string $recipient, string $message): bool
     {
-        $formattedMessage = "[PAYMENT] " . $message;
+        $formattedMessage = '[PAYMENT] ' . $message;
 
         return $this->channel->send($recipient, $formattedMessage);
     }
@@ -58,7 +61,7 @@ class ShippingNotification extends Notification
 {
     public function send(string $recipient, string $message): bool
     {
-        $formattedMessage = "[SHIPPING] " . $message;
+        $formattedMessage = '[SHIPPING] ' . $message;
 
         return $this->channel->send($recipient, $formattedMessage);
     }
@@ -73,6 +76,7 @@ class ShippingNotification extends Notification
 interface NotificationChannel
 {
     public function send(string $recipient, string $message): bool;
+
     public function getChannelName(): string;
 }
 

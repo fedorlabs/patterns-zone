@@ -1,23 +1,32 @@
 <?php
 
+declare(strict_types=1);
+
 namespace PatternsZone\Behavioral\Iterator;
 
 use PatternsZone\Creational\Factory\Products\Product;
 
 /**
- * Iterator Pattern - Product Iterator
+ * Iterator Pattern - Product Iterator.
  *
  * Предоставляет способ последовательного доступа к элементам агрегированного объекта
  * без раскрытия его внутреннего представления.
  */
 
 // Интерфейс итератора
+/**
+ * @extends \Iterator<int, Product|null>
+ */
 interface ProductIteratorInterface extends \Iterator
 {
     public function current(): ?Product;
+
     public function key(): int;
+
     public function next(): void;
+
     public function rewind(): void;
+
     public function valid(): bool;
 }
 
@@ -25,9 +34,13 @@ interface ProductIteratorInterface extends \Iterator
 interface ProductCollectionInterface
 {
     public function createIterator(): ProductIteratorInterface;
+
     public function addProduct(Product $product): void;
+
     public function removeProduct(Product $product): void;
+
     public function getProduct(int $index): ?Product;
+
     public function count(): int;
 }
 
@@ -56,7 +69,7 @@ class ProductCollection implements ProductCollectionInterface
 
     public function count(): int
     {
-        return count($this->products);
+        return \count($this->products);
     }
 
     public function createIterator(): ProductIteratorInterface
@@ -74,6 +87,7 @@ class ProductCollection implements ProductCollectionInterface
 class ProductIterator implements ProductIteratorInterface
 {
     private ProductCollection $collection;
+
     private int $position = 0;
 
     public function __construct(ProductCollection $collection)
@@ -111,8 +125,11 @@ class ProductIterator implements ProductIteratorInterface
 class ProductTypeIterator implements ProductIteratorInterface
 {
     private ProductCollection $collection;
+
     private string $type;
+
     private int $position = 0;
+
     private array $filteredProducts = [];
 
     public function __construct(ProductCollection $collection, string $type)
@@ -144,14 +161,14 @@ class ProductTypeIterator implements ProductIteratorInterface
 
     public function valid(): bool
     {
-        return $this->position < count($this->filteredProducts);
+        return $this->position < \count($this->filteredProducts);
     }
 
     private function filterProducts(): void
     {
         $this->filteredProducts = array_filter(
             $this->collection->getProducts(),
-            fn ($product) => $product->getType() === $this->type
+            fn ($product) => $product->getType() === $this->type,
         );
         $this->filteredProducts = array_values($this->filteredProducts);
     }
@@ -161,9 +178,13 @@ class ProductTypeIterator implements ProductIteratorInterface
 class PriceRangeIterator implements ProductIteratorInterface
 {
     private ProductCollection $collection;
+
     private float $minPrice;
+
     private float $maxPrice;
+
     private int $position = 0;
+
     private array $filteredProducts = [];
 
     public function __construct(ProductCollection $collection, float $minPrice, float $maxPrice)
@@ -196,14 +217,14 @@ class PriceRangeIterator implements ProductIteratorInterface
 
     public function valid(): bool
     {
-        return $this->position < count($this->filteredProducts);
+        return $this->position < \count($this->filteredProducts);
     }
 
     private function filterProducts(): void
     {
         $this->filteredProducts = array_filter(
             $this->collection->getProducts(),
-            fn ($product) => $product->getPrice() >= $this->minPrice && $product->getPrice() <= $this->maxPrice
+            fn ($product) => $product->getPrice() >= $this->minPrice && $product->getPrice() <= $this->maxPrice,
         );
         $this->filteredProducts = array_values($this->filteredProducts);
     }
@@ -213,7 +234,9 @@ class PriceRangeIterator implements ProductIteratorInterface
 class InStockIterator implements ProductIteratorInterface
 {
     private ProductCollection $collection;
+
     private int $position = 0;
+
     private array $filteredProducts = [];
 
     public function __construct(ProductCollection $collection)
@@ -244,14 +267,14 @@ class InStockIterator implements ProductIteratorInterface
 
     public function valid(): bool
     {
-        return $this->position < count($this->filteredProducts);
+        return $this->position < \count($this->filteredProducts);
     }
 
     private function filterProducts(): void
     {
         $this->filteredProducts = array_filter(
             $this->collection->getProducts(),
-            fn ($product) => $product->isInStock()
+            fn ($product) => $product->isInStock(),
         );
         $this->filteredProducts = array_values($this->filteredProducts);
     }
@@ -261,7 +284,9 @@ class InStockIterator implements ProductIteratorInterface
 class ReverseProductIterator implements ProductIteratorInterface
 {
     private ProductCollection $collection;
+
     private int $position;
+
     private array $products;
 
     public function __construct(ProductCollection $collection)
@@ -293,7 +318,7 @@ class ReverseProductIterator implements ProductIteratorInterface
 
     public function valid(): bool
     {
-        return $this->position < count($this->products);
+        return $this->position < \count($this->products);
     }
 }
 
@@ -301,8 +326,11 @@ class ReverseProductIterator implements ProductIteratorInterface
 class SortedByPriceIterator implements ProductIteratorInterface
 {
     private ProductCollection $collection;
+
     private bool $ascending;
+
     private int $position = 0;
+
     private array $sortedProducts = [];
 
     public function __construct(ProductCollection $collection, bool $ascending = true)
@@ -334,7 +362,7 @@ class SortedByPriceIterator implements ProductIteratorInterface
 
     public function valid(): bool
     {
-        return $this->position < count($this->sortedProducts);
+        return $this->position < \count($this->sortedProducts);
     }
 
     private function sortProducts(): void
@@ -352,7 +380,7 @@ class SortedByPriceIterator implements ProductIteratorInterface
 // Фабрика итераторов
 class ProductIteratorFactory
 {
-    public static function createIterator(string $type, ProductCollection $collection, ...$args): ProductIteratorInterface
+    public static function createIterator(string $type, ProductCollection $collection, mixed ...$args): ProductIteratorInterface
     {
         return match ($type) {
             'default' => new ProductIterator($collection),
@@ -367,148 +395,3 @@ class ProductIteratorFactory
 }
 
 // Демонстрационный класс
-class ProductIteratorDemo
-{
-    public function demonstrateIterators(): void
-    {
-        echo "=== ДЕМОНСТРАЦИЯ ИТЕРАТОРОВ ===\n\n";
-
-        // Создаем коллекцию продуктов
-        $collection = new ProductCollection();
-
-        // Добавляем продукты (используем симуляцию)
-        $this->addSampleProducts($collection);
-
-        // Демонстрируем различные итераторы
-        $this->demonstrateDefaultIterator($collection);
-        $this->demonstrateTypeIterator($collection);
-        $this->demonstratePriceRangeIterator($collection);
-        $this->demonstrateInStockIterator($collection);
-        $this->demonstrateReverseIterator($collection);
-        $this->demonstrateSortedIterator($collection);
-    }
-
-    private function addSampleProducts(ProductCollection $collection): void
-    {
-        // Создаем тестовые продукты
-        $products = [
-            ['type' => 'book', 'name' => 'PHP Guide', 'price' => 29.99, 'stock' => 10],
-            ['type' => 'electronics', 'name' => 'Laptop', 'price' => 999.99, 'stock' => 5],
-            ['type' => 'clothing', 'name' => 'T-Shirt', 'price' => 19.99, 'stock' => 0],
-            ['type' => 'book', 'name' => 'Design Patterns', 'price' => 39.99, 'stock' => 15],
-            ['type' => 'electronics', 'name' => 'Mouse', 'price' => 25.99, 'stock' => 20],
-            ['type' => 'clothing', 'name' => 'Jeans', 'price' => 79.99, 'stock' => 8],
-        ];
-
-        foreach ($products as $productData) {
-            // Создаем простой объект продукта для демонстрации
-            $product = new class ($productData['name'], $productData['price'], $productData['type']) {
-                private string $name;
-                private float $price;
-                private string $type;
-                private int $stock;
-
-                public function __construct(string $name, float $price, string $type)
-                {
-                    $this->name = $name;
-                    $this->price = $price;
-                    $this->type = $type;
-                }
-
-                public function getName(): string
-                {
-                    return $this->name;
-                }
-                public function getPrice(): float
-                {
-                    return $this->price;
-                }
-                public function getType(): string
-                {
-                    return $this->type;
-                }
-                public function getStock(): int
-                {
-                    return $this->stock;
-                }
-                public function setStock(int $stock): void
-                {
-                    $this->stock = $stock;
-                }
-                public function isInStock(): bool
-                {
-                    return $this->stock > 0;
-                }
-            };
-
-            $product->setStock($productData['stock']);
-            $collection->addProduct($product);
-        }
-    }
-
-    private function demonstrateDefaultIterator(ProductCollection $collection): void
-    {
-        echo "--- Default Iterator ---\n";
-        $iterator = ProductIteratorFactory::createIterator('default', $collection);
-
-        foreach ($iterator as $product) {
-            echo "{$product->getName()} - {$product->getPrice()}€ ({$product->getType()})\n";
-        }
-        echo "\n";
-    }
-
-    private function demonstrateTypeIterator(ProductCollection $collection): void
-    {
-        echo "--- Type Iterator (Books only) ---\n";
-        $iterator = ProductIteratorFactory::createIterator('type', $collection, 'book');
-
-        foreach ($iterator as $product) {
-            echo "{$product->getName()} - {$product->getPrice()}€\n";
-        }
-        echo "\n";
-    }
-
-    private function demonstratePriceRangeIterator(ProductCollection $collection): void
-    {
-        echo "--- Price Range Iterator (20-50€) ---\n";
-        $iterator = ProductIteratorFactory::createIterator('price_range', $collection, 20.0, 50.0);
-
-        foreach ($iterator as $product) {
-            echo "{$product->getName()} - {$product->getPrice()}€\n";
-        }
-        echo "\n";
-    }
-
-    private function demonstrateInStockIterator(ProductCollection $collection): void
-    {
-        echo "--- In Stock Iterator ---\n";
-        $iterator = ProductIteratorFactory::createIterator('in_stock', $collection);
-
-        foreach ($iterator as $product) {
-            echo "{$product->getName()} - {$product->getPrice()}€ (Stock: {$product->getStock()})\n";
-        }
-        echo "\n";
-    }
-
-    private function demonstrateReverseIterator(ProductCollection $collection): void
-    {
-        echo "--- Reverse Iterator ---\n";
-        $iterator = ProductIteratorFactory::createIterator('reverse', $collection);
-
-        foreach ($iterator as $product) {
-            echo "{$product->getName()} - {$product->getPrice()}€\n";
-        }
-        echo "\n";
-    }
-
-    private function demonstrateSortedIterator(ProductCollection $collection): void
-    {
-        echo "--- Sorted by Price (Ascending) ---\n";
-        $iterator = ProductIteratorFactory::createIterator('sorted_by_price', $collection, true);
-
-        foreach ($iterator as $product) {
-            echo "{$product->getName()} - {$product->getPrice()}€\n";
-        }
-        echo "\n";
-    }
-}

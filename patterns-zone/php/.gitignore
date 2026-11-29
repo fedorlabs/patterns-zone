@@ -33,3 +33,5 @@ config.php
 # Temporary files
 *.tmp
 *.temp
+/var/
+.phpunit.cache/

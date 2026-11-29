@@ -1,9 +1,11 @@
 <?php
 
+declare(strict_types=1);
+
 namespace PatternsZone\Behavioral\TemplateMethod;
 
 /**
- * Template Method Pattern - Report Template
+ * Template Method Pattern - Report Template.
  *
  * Определяет скелет алгоритма в базовом классе, позволяя подклассам
  * переопределять отдельные шаги алгоритма без изменения его структуры.
@@ -25,8 +27,11 @@ abstract class ReportTemplate
 
     // Абстрактные методы, которые должны быть реализованы подклассами
     abstract protected function createHeader(): string;
+
     abstract protected function createTitle(): string;
+
     abstract protected function createBody(array $data): string;
+
     abstract protected function createFooter(): string;
 
     // Хук-методы (могут быть переопределены, но не обязательны)
@@ -65,7 +70,7 @@ class HTMLReport extends ReportTemplate
         $title = "<h1>E-commerce Report</h1>\n";
 
         if ($this->addTimestamp()) {
-            $title .= "<p>Generated on: " . $this->formatDate(new \DateTime()) . "</p>\n";
+            $title .= '<p>Generated on: ' . $this->formatDate(new \DateTime()) . "</p>\n";
         }
 
         return $title;
@@ -113,12 +118,12 @@ class HTMLReport extends ReportTemplate
         $html .= "<tr><th>Order ID</th><th>Customer</th><th>Total</th><th>Status</th></tr>\n";
 
         foreach ($orders as $order) {
-            $html .= sprintf(
+            $html .= \sprintf(
                 "<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>\n",
                 $order['id'],
                 $order['customer'],
                 $this->formatCurrency($order['total']),
-                $order['status']
+                $order['status'],
             );
         }
 
@@ -134,12 +139,12 @@ class HTMLReport extends ReportTemplate
         $html .= "<tr><th>Product</th><th>Price</th><th>Stock</th><th>Category</th></tr>\n";
 
         foreach ($products as $product) {
-            $html .= sprintf(
+            $html .= \sprintf(
                 "<tr><td>%s</td><td>%s</td><td>%d</td><td>%s</td></tr>\n",
                 $product['name'],
                 $this->formatCurrency($product['price']),
                 $product['stock'],
-                $product['category']
+                $product['category'],
             );
         }
 
@@ -155,12 +160,12 @@ class HTMLReport extends ReportTemplate
         $html .= "<tr><th>Customer ID</th><th>Name</th><th>Email</th><th>Orders Count</th></tr>\n";
 
         foreach ($customers as $customer) {
-            $html .= sprintf(
+            $html .= \sprintf(
                 "<tr><td>%s</td><td>%s</td><td>%s</td><td>%d</td></tr>\n",
                 $customer['id'],
                 $customer['name'],
                 $customer['email'],
-                $customer['orders_count']
+                $customer['orders_count'],
             );
         }
 
@@ -231,7 +236,7 @@ class CSVReport extends ReportTemplate
 {
     protected function createHeader(): string
     {
-        return "";
+        return '';
     }
 
     protected function createTitle(): string
@@ -239,7 +244,7 @@ class CSVReport extends ReportTemplate
         $title = "E-commerce Report\n";
 
         if ($this->addTimestamp()) {
-            $title .= "Generated on: " . $this->formatDate(new \DateTime()) . "\n";
+            $title .= 'Generated on: ' . $this->formatDate(new \DateTime()) . "\n";
         }
 
         $title .= "\n";
@@ -249,7 +254,7 @@ class CSVReport extends ReportTemplate
 
     protected function createBody(array $data): string
     {
-        $body = "";
+        $body = '';
 
         if (isset($data['orders'])) {
             $body .= $this->createOrdersCSV($data['orders']);
@@ -284,12 +289,12 @@ class CSVReport extends ReportTemplate
         $csv .= "Order ID,Customer,Total,Status\n";
 
         foreach ($orders as $order) {
-            $csv .= sprintf(
+            $csv .= \sprintf(
                 "%s,%s,%s,%s\n",
                 $order['id'],
                 $order['customer'],
                 $this->formatCurrency($order['total']),
-                $order['status']
+                $order['status'],
             );
         }
 
@@ -304,12 +309,12 @@ class CSVReport extends ReportTemplate
         $csv .= "Product,Price,Stock,Category\n";
 
         foreach ($products as $product) {
-            $csv .= sprintf(
+            $csv .= \sprintf(
                 "%s,%s,%d,%s\n",
                 $product['name'],
                 $this->formatCurrency($product['price']),
                 $product['stock'],
-                $product['category']
+                $product['category'],
             );
         }
 
@@ -324,12 +329,12 @@ class CSVReport extends ReportTemplate
         $csv .= "Customer ID,Name,Email,Orders Count\n";
 
         foreach ($customers as $customer) {
-            $csv .= sprintf(
+            $csv .= \sprintf(
                 "%s,%s,%s,%d\n",
                 $customer['id'],
                 $customer['name'],
                 $customer['email'],
-                $customer['orders_count']
+                $customer['orders_count'],
             );
         }
 
@@ -359,35 +364,3 @@ class ReportFactory
 }
 
 // Демонстрационный класс
-class ReportDemo
-{
-    public function demonstrateReports(): void
-    {
-        $sampleData = [
-            'orders' => [
-                ['id' => 'ORD-001', 'customer' => 'John Doe', 'total' => 99.99, 'status' => 'shipped'],
-                ['id' => 'ORD-002', 'customer' => 'Jane Smith', 'total' => 149.50, 'status' => 'delivered'],
-                ['id' => 'ORD-003', 'customer' => 'Bob Johnson', 'total' => 75.25, 'status' => 'pending'],
-            ],
-            'products' => [
-                ['name' => 'Laptop', 'price' => 999.99, 'stock' => 10, 'category' => 'Electronics'],
-                ['name' => 'Mouse', 'price' => 29.99, 'stock' => 50, 'category' => 'Electronics'],
-                ['name' => 'Book', 'price' => 19.99, 'stock' => 100, 'category' => 'Books'],
-            ],
-            'customers' => [
-                ['id' => 'CUST-001', 'name' => 'John Doe', 'email' => 'john@example.com', 'orders_count' => 5],
-                ['id' => 'CUST-002', 'name' => 'Jane Smith', 'email' => 'jane@example.com', 'orders_count' => 3],
-                ['id' => 'CUST-003', 'name' => 'Bob Johnson', 'email' => 'bob@example.com', 'orders_count' => 1],
-            ],
-        ];
-
-        echo "=== ДЕМОНСТРАЦИЯ ШАБЛОННОГО МЕТОДА ===\n\n";
-
-        foreach (ReportFactory::getAvailableTypes() as $type) {
-            echo "--- {$type} Report ---\n";
-            $report = ReportFactory::createReport($type);
-            echo $report->generateReport($sampleData);
-            echo "\n" . str_repeat("=", 50) . "\n\n";
-        }
-    }
-}

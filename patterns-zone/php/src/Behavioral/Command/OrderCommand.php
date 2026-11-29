@@ -1,9 +1,11 @@
 <?php
 
+declare(strict_types=1);
+
 namespace PatternsZone\Behavioral\Command;
 
 /**
- * Command Pattern - Order Command
+ * Command Pattern - Order Command.
  *
  * Инкапсулирует запросы как объекты, позволяя параметризовать клиентов
  * различными запросами, ставить запросы в очередь и поддерживать отмену операций.
@@ -13,7 +15,9 @@ namespace PatternsZone\Behavioral\Command;
 interface Command
 {
     public function execute(): bool;
+
     public function undo(): bool;
+
     public function getDescription(): string;
 }
 
@@ -21,6 +25,7 @@ interface Command
 class OrderSystem
 {
     private array $orders = [];
+
     private array $inventory = [];
 
     public function __construct()
@@ -55,11 +60,11 @@ class OrderSystem
 
     public function addItemToOrder(string $orderId, string $product, int $quantity, float $price): bool
     {
-        if (! isset($this->orders[$orderId])) {
+        if (!isset($this->orders[$orderId])) {
             return false;
         }
 
-        if (! isset($this->inventory[$product]) || $this->inventory[$product] < $quantity) {
+        if (!isset($this->inventory[$product]) || $this->inventory[$product] < $quantity) {
             echo "Insufficient inventory for {$product}\n";
 
             return false;
@@ -82,7 +87,7 @@ class OrderSystem
 
     public function removeItemFromOrder(string $orderId, string $product): bool
     {
-        if (! isset($this->orders[$orderId])) {
+        if (!isset($this->orders[$orderId])) {
             return false;
         }
 
@@ -107,7 +112,7 @@ class OrderSystem
 
     public function confirmOrder(string $orderId): bool
     {
-        if (! isset($this->orders[$orderId])) {
+        if (!isset($this->orders[$orderId])) {
             return false;
         }
 
@@ -119,7 +124,7 @@ class OrderSystem
 
     public function cancelOrder(string $orderId): bool
     {
-        if (! isset($this->orders[$orderId])) {
+        if (!isset($this->orders[$orderId])) {
             return false;
         }
 
@@ -149,8 +154,11 @@ class OrderSystem
 class CreateOrderCommand implements Command
 {
     private OrderSystem $orderSystem;
+
     private string $orderId;
+
     private string $customerName;
+
     private bool $executed = false;
 
     public function __construct(OrderSystem $orderSystem, string $orderId, string $customerName)
@@ -170,7 +178,7 @@ class CreateOrderCommand implements Command
 
     public function undo(): bool
     {
-        if (! $this->executed) {
+        if (!$this->executed) {
             return false;
         }
 
@@ -189,10 +197,15 @@ class CreateOrderCommand implements Command
 class AddItemCommand implements Command
 {
     private OrderSystem $orderSystem;
+
     private string $orderId;
+
     private string $product;
+
     private int $quantity;
+
     private float $price;
+
     private bool $executed = false;
 
     public function __construct(OrderSystem $orderSystem, string $orderId, string $product, int $quantity, float $price)
@@ -214,7 +227,7 @@ class AddItemCommand implements Command
 
     public function undo(): bool
     {
-        if (! $this->executed) {
+        if (!$this->executed) {
             return false;
         }
 
@@ -230,7 +243,9 @@ class AddItemCommand implements Command
 class ConfirmOrderCommand implements Command
 {
     private OrderSystem $orderSystem;
+
     private string $orderId;
+
     private bool $executed = false;
 
     public function __construct(OrderSystem $orderSystem, string $orderId)
@@ -249,7 +264,7 @@ class ConfirmOrderCommand implements Command
 
     public function undo(): bool
     {
-        if (! $this->executed) {
+        if (!$this->executed) {
             return false;
         }
 
@@ -268,7 +283,9 @@ class ConfirmOrderCommand implements Command
 class CancelOrderCommand implements Command
 {
     private OrderSystem $orderSystem;
+
     private string $orderId;
+
     private bool $executed = false;
 
     public function __construct(OrderSystem $orderSystem, string $orderId)
@@ -287,7 +304,7 @@ class CancelOrderCommand implements Command
 
     public function undo(): bool
     {
-        if (! $this->executed) {
+        if (!$this->executed) {
             return false;
         }
 
@@ -307,6 +324,7 @@ class CancelOrderCommand implements Command
 class OrderInvoker
 {
     private array $commandHistory = [];
+
     private array $undoHistory = [];
 
     public function executeCommand(Command $command): bool
@@ -376,7 +394,7 @@ class MacroCommand implements Command
         $allSuccessful = true;
 
         foreach ($this->commands as $command) {
-            if (! $command->execute()) {
+            if (!$command->execute()) {
                 $allSuccessful = false;
             }
         }
@@ -390,7 +408,7 @@ class MacroCommand implements Command
 
         // Отменяем команды в обратном порядке
         foreach (array_reverse($this->commands) as $command) {
-            if (! $command->undo()) {
+            if (!$command->undo()) {
                 $allSuccessful = false;
             }
         }
@@ -402,6 +420,6 @@ class MacroCommand implements Command
     {
         $descriptions = array_map(fn ($cmd) => $cmd->getDescription(), $this->commands);
 
-        return "Macro command: " . implode('; ', $descriptions);
+        return 'Macro command: ' . implode('; ', $descriptions);
     }
 }

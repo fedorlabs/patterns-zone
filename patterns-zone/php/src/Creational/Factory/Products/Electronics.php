@@ -1,14 +1,18 @@
 <?php
 
+declare(strict_types=1);
+
 namespace PatternsZone\Creational\Factory\Products;
 
 /**
- * Concrete Product - Electronics
+ * Concrete Product - Electronics.
  */
 class Electronics extends Product
 {
     private string $brand;
+
     private string $model;
+
     private int $warranty; // months
 
     public function __construct(string $name, float $price, string $description, string $brand, string $model, int $warranty)

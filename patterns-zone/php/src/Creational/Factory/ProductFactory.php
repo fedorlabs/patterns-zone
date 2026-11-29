@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace PatternsZone\Creational\Factory;
 
 use PatternsZone\Creational\Factory\Products\Book;
@@ -8,7 +10,7 @@ use PatternsZone\Creational\Factory\Products\Electronics;
 use PatternsZone\Creational\Factory\Products\Product;
 
 /**
- * Factory Pattern - Product Factory
+ * Factory Pattern - Product Factory.
  *
  * Создает различные типы продуктов без указания их конкретных классов.
  * Полезно для расширения типов продуктов без изменения существующего кода.
@@ -24,7 +26,7 @@ class ProductFactory
                 $data['description'],
                 $data['author'] ?? '',
                 $data['isbn'] ?? '',
-                $data['pages'] ?? 0
+                $data['pages'] ?? 0,
             ),
             'electronics' => new Electronics(
                 $data['name'],
@@ -32,7 +34,7 @@ class ProductFactory
                 $data['description'],
                 $data['brand'] ?? '',
                 $data['model'] ?? '',
-                $data['warranty'] ?? 12
+                $data['warranty'] ?? 12,
             ),
             'clothing' => new Clothing(
                 $data['name'],
@@ -40,7 +42,7 @@ class ProductFactory
                 $data['description'],
                 $data['size'] ?? '',
                 $data['color'] ?? '',
-                $data['material'] ?? ''
+                $data['material'] ?? '',
             ),
             default => throw new \InvalidArgumentException("Unknown product type: {$type}")
         };

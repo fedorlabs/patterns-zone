@@ -1,11 +1,13 @@
 <?php
 
+declare(strict_types=1);
+
 namespace PatternsZone\Structural\Proxy;
 
 use PatternsZone\Creational\Factory\Products\Product;
 
 /**
- * Proxy Pattern - Product Proxy
+ * Proxy Pattern - Product Proxy.
  *
  * Контролирует доступ к объектам продуктов, добавляя дополнительную логику
  * (ленивая загрузка, кэширование, контроль доступа, логирование).
@@ -15,19 +17,29 @@ use PatternsZone\Creational\Factory\Products\Product;
 interface ProductInterface
 {
     public function getName(): string;
+
     public function getPrice(): float;
+
     public function getDescription(): string;
+
     public function getSku(): string;
+
     public function getStock(): int;
+
     public function isInStock(): bool;
+
     public function getType(): string;
+
     public function getDetails(): array;
 }
 
 // Реальный объект продукта
 class RealProduct implements ProductInterface
 {
+    private string $sku;
+
     private Product $product;
+
     private bool $loaded = false;
 
     public function __construct(string $sku)
@@ -91,7 +103,7 @@ class RealProduct implements ProductInterface
 
     private function loadProduct(): void
     {
-        if (! $this->loaded) {
+        if (!$this->loaded) {
             // Симуляция загрузки из базы данных
             $this->product = $this->loadFromDatabase($this->sku);
             $this->loaded = true;
@@ -139,7 +151,7 @@ class RealProduct implements ProductInterface
             ],
         ];
 
-        if (! isset($products[$sku])) {
+        if (!isset($products[$sku])) {
             throw new \Exception("Product with SKU {$sku} not found");
         }
 
@@ -147,7 +159,7 @@ class RealProduct implements ProductInterface
 
         return \PatternsZone\Creational\Factory\ProductFactory::createProduct(
             $productData['type'],
-            $productData['data']
+            $productData['data'],
         );
     }
 }
@@ -156,7 +168,9 @@ class RealProduct implements ProductInterface
 class CachedProductProxy implements ProductInterface
 {
     private RealProduct $realProduct;
+
     private array $cache = [];
+
     private int $cacheExpiry = 300; // 5 минут
 
     public function __construct(string $sku)
@@ -204,9 +218,14 @@ class CachedProductProxy implements ProductInterface
         return $this->getCachedValue('details', fn () => $this->realProduct->getDetails());
     }
 
-    private function getCachedValue(string $key, callable $loader)
+    public function clearCache(): void
     {
-        if (! isset($this->cache[$key]) || $this->isCacheExpired($key)) {
+        $this->cache = [];
+    }
+
+    private function getCachedValue(string $key, callable $loader): mixed
+    {
+        if (!isset($this->cache[$key]) || $this->isCacheExpired($key)) {
             $this->cache[$key] = [
                 'value' => $loader(),
                 'timestamp' => time(),
@@ -220,17 +239,13 @@ class CachedProductProxy implements ProductInterface
     {
         return (time() - $this->cache[$key]['timestamp']) > $this->cacheExpiry;
     }
-
-    public function clearCache(): void
-    {
-        $this->cache = [];
-    }
 }
 
 // Proxy с контролем доступа
 class AccessControlProductProxy implements ProductInterface
 {
     private RealProduct $realProduct;
+
     private array $userPermissions;
 
     public function __construct(string $sku, array $userPermissions = [])
@@ -246,7 +261,7 @@ class AccessControlProductProxy implements ProductInterface
 
     public function getPrice(): float
     {
-        if (! $this->hasPermission('view_price')) {
+        if (!$this->hasPermission('view_price')) {
             throw new \Exception('Access denied: Cannot view product price');
         }
 
@@ -265,7 +280,7 @@ class AccessControlProductProxy implements ProductInterface
 
     public function getStock(): int
     {
-        if (! $this->hasPermission('view_stock')) {
+        if (!$this->hasPermission('view_stock')) {
             throw new \Exception('Access denied: Cannot view product stock');
         }
 
@@ -274,7 +289,7 @@ class AccessControlProductProxy implements ProductInterface
 
     public function isInStock(): bool
     {
-        if (! $this->hasPermission('view_stock')) {
+        if (!$this->hasPermission('view_stock')) {
             throw new \Exception('Access denied: Cannot view product stock');
         }
 
@@ -288,7 +303,7 @@ class AccessControlProductProxy implements ProductInterface
 
     public function getDetails(): array
     {
-        if (! $this->hasPermission('view_details')) {
+        if (!$this->hasPermission('view_details')) {
             throw new \Exception('Access denied: Cannot view product details');
         }
 
@@ -297,7 +312,7 @@ class AccessControlProductProxy implements ProductInterface
 
     private function hasPermission(string $permission): bool
     {
-        return in_array($permission, $this->userPermissions) || in_array('admin', $this->userPermissions);
+        return \in_array($permission, $this->userPermissions) || \in_array('admin', $this->userPermissions);
     }
 }
 
@@ -305,6 +320,7 @@ class AccessControlProductProxy implements ProductInterface
 class LoggingProductProxy implements ProductInterface
 {
     private RealProduct $realProduct;
+
     private array $accessLog = [];
 
     public function __construct(string $sku)
@@ -366,15 +382,6 @@ class LoggingProductProxy implements ProductInterface
         return $this->realProduct->getDetails();
     }
 
-    private function logAccess(string $method): void
-    {
-        $this->accessLog[] = [
-            'method' => $method,
-            'timestamp' => date('Y-m-d H:i:s'),
-            'sku' => $this->realProduct->getSku(),
-        ];
-    }
-
     public function getAccessLog(): array
     {
         return $this->accessLog;
@@ -383,5 +390,14 @@ class LoggingProductProxy implements ProductInterface
     public function clearAccessLog(): void
     {
         $this->accessLog = [];
+    }
+
+    private function logAccess(string $method): void
+    {
+        $this->accessLog[] = [
+            'method' => $method,
+            'timestamp' => date('Y-m-d H:i:s'),
+            'sku' => $this->realProduct->getSku(),
+        ];
     }
 }

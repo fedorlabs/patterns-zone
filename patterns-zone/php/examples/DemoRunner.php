@@ -1,12 +1,30 @@
 <?php
 
+declare(strict_types=1);
+
 require_once __DIR__ . '/../vendor/autoload.php';
 
-use PatternsZone\Creational\Singleton\DatabaseConnection;
-use PatternsZone\Creational\Factory\ProductFactory;
-use PatternsZone\Creational\Builder\OrderBuilder;
-use PatternsZone\Creational\Prototype\UserProfile;
+use PatternsZone\Behavioral\ChainOfResponsibility\ValidationDemo;
+use PatternsZone\Behavioral\Command\AddItemCommand;
+use PatternsZone\Behavioral\Command\CreateOrderCommand;
+use PatternsZone\Behavioral\Command\OrderInvoker;
+use PatternsZone\Behavioral\Command\OrderSystem;
+use PatternsZone\Behavioral\Interpreter\SearchInterpreterDemo;
+use PatternsZone\Behavioral\Iterator\ProductIteratorDemo;
+use PatternsZone\Behavioral\Mediator\ChatDemo;
+use PatternsZone\Behavioral\Memento\OrderMementoDemo;
+use PatternsZone\Behavioral\Observer\EmailNotificationObserver;
+use PatternsZone\Behavioral\Observer\InventoryObserver;
+use PatternsZone\Behavioral\Observer\Order;
+use PatternsZone\Behavioral\State\OrderManager;
+use PatternsZone\Behavioral\Strategy\PricingDemo;
+use PatternsZone\Behavioral\TemplateMethod\ReportDemo;
+use PatternsZone\Behavioral\Visitor\VisitorDemo;
 use PatternsZone\Creational\AbstractFactory\PaymentGatewayFactory;
+use PatternsZone\Creational\Builder\OrderBuilder;
+use PatternsZone\Creational\Factory\ProductFactory;
+use PatternsZone\Creational\Prototype\UserProfile;
+use PatternsZone\Creational\Singleton\DatabaseConnection;
 use PatternsZone\Structural\Adapter\EmailServiceFactory;
 use PatternsZone\Structural\Bridge\NotificationFactory;
 use PatternsZone\Structural\Composite\MenuFactory;
@@ -14,31 +32,16 @@ use PatternsZone\Structural\Decorator\DecoratedProductFactory;
 use PatternsZone\Structural\Facade\ECommerceFacade;
 use PatternsZone\Structural\Flyweight\ProductCatalog;
 use PatternsZone\Structural\Proxy\LoggingProductProxy;
-use PatternsZone\Behavioral\Observer\Order;
-use PatternsZone\Behavioral\Observer\EmailNotificationObserver;
-use PatternsZone\Behavioral\Observer\InventoryObserver;
-use PatternsZone\Behavioral\Strategy\PricingDemo;
-use PatternsZone\Behavioral\Command\OrderSystem;
-use PatternsZone\Behavioral\Command\OrderInvoker;
-use PatternsZone\Behavioral\Command\CreateOrderCommand;
-use PatternsZone\Behavioral\Command\AddItemCommand;
-use PatternsZone\Behavioral\State\OrderManager;
-use PatternsZone\Behavioral\TemplateMethod\ReportDemo;
-use PatternsZone\Behavioral\ChainOfResponsibility\ValidationDemo;
-use PatternsZone\Behavioral\Iterator\ProductIteratorDemo;
-use PatternsZone\Behavioral\Mediator\ChatDemo;
-use PatternsZone\Behavioral\Memento\OrderMementoDemo;
-use PatternsZone\Behavioral\Visitor\VisitorDemo;
 
 /**
- * Главный класс для демонстрации всех паттернов проектирования
+ * Главный класс для демонстрации всех паттернов проектирования.
  */
 class DemoRunner
 {
     public function runAllDemos(): void
     {
         echo "🚀 ДЕМОНСТРАЦИЯ ВСЕХ ПАТТЕРНОВ ПРОЕКТИРОВАНИЯ В PHP\n";
-        echo "=" . str_repeat("=", 60) . "\n\n";
+        echo '=' . str_repeat('=', 60) . "\n\n";
 
         $this->runCreationalPatterns();
         $this->runStructuralPatterns();
@@ -49,7 +52,7 @@ class DemoRunner
     private function runCreationalPatterns(): void
     {
         echo "📦 CREATIONAL PATTERNS (Порождающие паттерны)\n";
-        echo str_repeat("-", 50) . "\n\n";
+        echo str_repeat('-', 50) . "\n\n";
 
         $this->demonstrateSingleton();
         $this->demonstrateFactory();
@@ -57,13 +60,13 @@ class DemoRunner
         $this->demonstratePrototype();
         $this->demonstrateAbstractFactory();
 
-        echo "\n" . str_repeat("=", 60) . "\n\n";
+        echo "\n" . str_repeat('=', 60) . "\n\n";
     }
 
     private function runStructuralPatterns(): void
     {
         echo "🏗️  STRUCTURAL PATTERNS (Структурные паттерны)\n";
-        echo str_repeat("-", 50) . "\n\n";
+        echo str_repeat('-', 50) . "\n\n";
 
         $this->demonstrateAdapter();
         $this->demonstrateBridge();
@@ -73,13 +76,13 @@ class DemoRunner
         $this->demonstrateFlyweight();
         $this->demonstrateProxy();
 
-        echo "\n" . str_repeat("=", 60) . "\n\n";
+        echo "\n" . str_repeat('=', 60) . "\n\n";
     }
 
     private function runBehavioralPatterns(): void
     {
         echo "🎭 BEHAVIORAL PATTERNS (Поведенческие паттерны)\n";
-        echo str_repeat("-", 50) . "\n\n";
+        echo str_repeat('-', 50) . "\n\n";
 
         $this->demonstrateObserver();
         $this->demonstrateStrategy();
@@ -91,8 +94,9 @@ class DemoRunner
         $this->demonstrateMediator();
         $this->demonstrateMemento();
         $this->demonstrateVisitor();
+        $this->demonstrateInterpreter();
 
-        echo "\n" . str_repeat("=", 60) . "\n\n";
+        echo "\n" . str_repeat('=', 60) . "\n\n";
     }
 
     private function demonstrateSingleton(): void
@@ -104,9 +108,9 @@ class DemoRunner
         $db2 = DatabaseConnection::getInstance();
 
         echo "Создаем два подключения к БД:\n";
-        echo "db1 === db2: " . ($db1 === $db2 ? 'true' : 'false') . " (один и тот же объект)\n";
-        echo "ID db1: " . spl_object_id($db1) . "\n";
-        echo "ID db2: " . spl_object_id($db2) . "\n\n";
+        echo 'db1 === db2: ' . ($db1 === $db2 ? 'true' : 'false') . " (один и тот же объект)\n";
+        echo 'ID db1: ' . spl_object_id($db1) . "\n";
+        echo 'ID db2: ' . spl_object_id($db2) . "\n\n";
     }
 
     private function demonstrateFactory(): void
@@ -120,7 +124,7 @@ class DemoRunner
             'description' => 'Complete guide to design patterns',
             'author' => 'John Doe',
             'isbn' => '978-1234567890',
-            'pages' => 350
+            'pages' => 350,
         ]);
 
         $laptop = ProductFactory::createProduct('electronics', [
@@ -129,7 +133,7 @@ class DemoRunner
             'description' => 'Professional laptop',
             'brand' => 'Apple',
             'model' => 'M2 Pro',
-            'warranty' => 24
+            'warranty' => 24,
         ]);
 
         echo "Созданные продукты:\n";
@@ -150,7 +154,7 @@ class DemoRunner
                 'description' => 'PHP programming guide',
                 'author' => 'Jane Smith',
                 'isbn' => '978-0987654321',
-                'pages' => 400
+                'pages' => 400,
             ]), 2)
             ->setShippingAddress('123 Main St', 'New York', '10001', 'USA')
             ->setPaymentMethod('stripe', ['card' => '****1234'])
@@ -160,7 +164,7 @@ class DemoRunner
         echo "Создан заказ:\n";
         echo "- ID: {$order->getId()}\n";
         echo "- Клиент: {$order->getCustomer()['name']}\n";
-        echo "- Товаров: " . count($order->getProducts()) . "\n";
+        echo '- Товаров: ' . count($order->getProducts()) . "\n";
         echo "- Итого: {$order->getTotal()}€\n\n";
     }
 
@@ -198,7 +202,7 @@ class DemoRunner
         echo "Stripe платеж:\n";
         echo "- Gateway: {$stripeGateway->getGatewayName()}\n";
         echo "- Transaction ID: {$result->getTransactionId()}\n";
-        echo "- Success: " . ($result->isSuccess() ? 'Yes' : 'No') . "\n";
+        echo '- Success: ' . ($result->isSuccess() ? 'Yes' : 'No') . "\n";
         echo "- Log format: {$stripeLogger->getLogFormat()}\n\n";
     }
 
@@ -255,7 +259,7 @@ class DemoRunner
             'description' => 'Latest smartphone',
             'brand' => 'Apple',
             'model' => '15 Pro',
-            'warranty' => 12
+            'warranty' => 12,
         ]);
 
         $discountedProduct = DecoratedProductFactory::createDiscountedProduct($baseProduct, 15);
@@ -277,13 +281,13 @@ class DemoRunner
         $facade->addToCart('book', [
             'name' => 'PHP Guide',
             'price' => 29.99,
-            'description' => 'Programming guide'
+            'description' => 'Programming guide',
         ], 2);
 
         $facade->addToCart('electronics', [
             'name' => 'Laptop',
             'price' => 999.99,
-            'description' => 'Professional laptop'
+            'description' => 'Professional laptop',
         ], 1);
 
         $cart = $facade->getCart();
@@ -309,12 +313,12 @@ class DemoRunner
                 'clothing',
                 'Nike',
                 'Cotton',
-                ['weight' => '150g']
+                ['weight' => '150g'],
             );
         }
 
-        echo "Создано товаров: " . count($catalog->getAllProducts()) . "\n";
-        echo "Использовано Flyweight объектов: " . $catalog->getFlyweightCount() . "\n\n";
+        echo 'Создано товаров: ' . count($catalog->getAllProducts()) . "\n";
+        echo 'Использовано Flyweight объектов: ' . $catalog->getFlyweightCount() . "\n\n";
     }
 
     private function demonstrateProxy(): void
@@ -323,14 +327,14 @@ class DemoRunner
         echo "Контроль доступа к объектам\n\n";
 
         $proxy = new LoggingProductProxy('BOOK001');
-        
+
         echo "Получаем информацию о продукте:\n";
         echo "Название: {$proxy->getName()}\n";
         echo "Цена: {$proxy->getPrice()}€\n";
         echo "Описание: {$proxy->getDescription()}\n";
-        
+
         $log = $proxy->getAccessLog();
-        echo "Количество обращений: " . count($log) . "\n\n";
+        echo 'Количество обращений: ' . count($log) . "\n\n";
     }
 
     private function demonstrateObserver(): void
@@ -339,14 +343,14 @@ class DemoRunner
         echo "Уведомления об изменениях состояния\n\n";
 
         $order = new Order('ORD-001');
-        
+
         $emailObserver = new EmailNotificationObserver();
         $inventoryObserver = new InventoryObserver();
-        
+
         $order->attach($emailObserver);
         $order->attach($inventoryObserver);
-        
-        $order->addItem('Laptop', 1, 999.99);
+
+        $order->addItem('Laptop', 999.99, 1);
         $order->confirm();
         echo "\n";
     }
@@ -452,10 +456,20 @@ class DemoRunner
         echo "\n";
     }
 
+    private function demonstrateInterpreter(): void
+    {
+        echo "1️⃣1️⃣  INTERPRETER PATTERN\n";
+        echo "Интерпретация поискового языка для каталога\n\n";
+
+        $interpreterDemo = new SearchInterpreterDemo();
+        $interpreterDemo->demonstrateInterpreter();
+        echo "\n";
+    }
+
     private function runIntegratedExample(): void
     {
         echo "🎯 ИНТЕГРИРОВАННЫЙ ПРИМЕР: ИНТЕРНЕТ-МАГАЗИН\n";
-        echo str_repeat("-", 50) . "\n\n";
+        echo str_repeat('-', 50) . "\n\n";
 
         echo "Демонстрируем работу всех паттернов в контексте интернет-магазина:\n\n";
 
@@ -472,7 +486,7 @@ class DemoRunner
             'description' => 'Complete guide',
             'author' => 'John Doe',
             'isbn' => '978-1234567890',
-            'pages' => 350
+            'pages' => 350,
         ]);
         echo "   ✓ Продукт '{$product->getName()}' создан\n\n";
 
@@ -490,14 +504,14 @@ class DemoRunner
         echo "4. Система уведомлений (Observer)\n";
         $orderWithObserver = new Order('ORD-002');
         $orderWithObserver->attach(new EmailNotificationObserver());
-        $orderWithObserver->addItem('Laptop', 1, 999.99);
+        $orderWithObserver->addItem('Laptop', 999.99, 1);
         $orderWithObserver->confirm();
         echo "   ✓ Уведомления отправлены\n\n";
 
         // 5. Strategy - ценообразование
         echo "5. Стратегия ценообразования (Strategy)\n";
-        $pricingContext = new \PatternsZone\Behavioral\Strategy\PricingContext(
-            new \PatternsZone\Behavioral\Strategy\LoyaltyDiscountStrategy(10)
+        $pricingContext = new PatternsZone\Behavioral\Strategy\PricingContext(
+            new PatternsZone\Behavioral\Strategy\LoyaltyDiscountStrategy(10),
         );
         $finalPrice = $pricingContext->calculatePrice(100.0);
         echo "   ✓ Цена со скидкой: {$finalPrice}€\n\n";
@@ -508,7 +522,7 @@ class DemoRunner
         $facade->addToCart('book', [
             'name' => 'Test Book',
             'price' => 19.99,
-            'description' => 'Test description'
+            'description' => 'Test description',
         ]);
         $cart = $facade->getCart();
         echo "   ✓ Товар добавлен в корзину, итого: {$cart['total']}€\n\n";
@@ -518,13 +532,10 @@ class DemoRunner
 }
 
 // Запуск демонстрации
-if (php_sapi_name() === 'cli') {
+if (PHP_SAPI === 'cli') {
     $demo = new DemoRunner();
     $demo->runAllDemos();
 } else {
     echo "Этот скрипт предназначен для запуска из командной строки.\n";
     echo "Используйте: php examples/DemoRunner.php\n";
 }
-
-
-

@@ -1,27 +1,42 @@
 <?php
 
+declare(strict_types=1);
+
 namespace PatternsZone\Creational\Builder;
 
 use PatternsZone\Creational\Factory\Products\Product;
 
 /**
- * Order Class - Complex object built by OrderBuilder
+ * Order Class - Complex object built by OrderBuilder.
  */
 class Order
 {
     private string $id;
+
     private array $customer = [];
+
     private array $products = [];
+
     private array $shippingAddress = [];
+
     private array $billingAddress = [];
+
     private array $paymentMethod = [];
+
     private array $shippingMethod = [];
+
     private array $discounts = [];
+
     private string $notes = '';
+
     private float $subtotal = 0;
+
     private float $shippingCost = 0;
+
     private float $discountAmount = 0;
+
     private float $total = 0;
+
     private \DateTime $createdAt;
 
     public function __construct()

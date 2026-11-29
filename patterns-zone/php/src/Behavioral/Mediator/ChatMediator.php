@@ -1,9 +1,11 @@
 <?php
 
+declare(strict_types=1);
+
 namespace PatternsZone\Behavioral\Mediator;
 
 /**
- * Mediator Pattern - Chat Mediator
+ * Mediator Pattern - Chat Mediator.
  *
  * Определяет объект, который инкапсулирует способ взаимодействия набора объектов.
  * Позволяет уменьшить связанность между объектами, избегая прямых ссылок друг на друга.
@@ -13,17 +15,27 @@ namespace PatternsZone\Behavioral\Mediator;
 interface ChatMediatorInterface
 {
     public function sendMessage(string $message, User $sender, ?string $recipient = null): void;
+
     public function addUser(User $user): void;
+
     public function removeUser(User $user): void;
+
     public function broadcastMessage(string $message, User $sender): void;
+
+    public function getUsers(): array;
+
+    public function getMessageHistory(): array;
 }
 
 // Интерфейс пользователя
 interface UserInterface
 {
     public function sendMessage(string $message, ?string $recipient = null): void;
+
     public function receiveMessage(string $message, User $sender): void;
+
     public function getName(): string;
+
     public function getId(): string;
 }
 
@@ -31,6 +43,7 @@ interface UserInterface
 class ChatMediator implements ChatMediatorInterface
 {
     private array $users = [];
+
     private array $messageHistory = [];
 
     public function sendMessage(string $message, User $sender, ?string $recipient = null): void
@@ -105,7 +118,7 @@ class ChatMediator implements ChatMediatorInterface
             return $msg['recipient'] === $userId || $msg['type'] === 'broadcast';
         });
 
-        return array_slice($userMessages, -$limit);
+        return \array_slice($userMessages, -$limit);
     }
 
     private function findUserByName(string $name): ?User
@@ -122,7 +135,7 @@ class ChatMediator implements ChatMediatorInterface
     private function broadcastSystemMessage(string $message, ?User $excludeUser = null): void
     {
         foreach ($this->users as $user) {
-            if (! $excludeUser || $user->getId() !== $excludeUser->getId()) {
+            if (!$excludeUser || $user->getId() !== $excludeUser->getId()) {
                 $user->receiveMessage("[SYSTEM] {$message}", new SystemUser());
             }
         }
@@ -133,7 +146,9 @@ class ChatMediator implements ChatMediatorInterface
 abstract class User implements UserInterface
 {
     protected string $id;
+
     protected string $name;
+
     protected ChatMediatorInterface $mediator;
 
     public function __construct(string $name, ChatMediatorInterface $mediator)
@@ -148,7 +163,7 @@ abstract class User implements UserInterface
         $this->mediator->sendMessage($message, $this, $recipient);
     }
 
-    public function receiveMessage(string $message, User $sender): void
+    public function receiveMessage(string $message, self $sender): void
     {
         echo "{$this->name} received: {$message} (from {$sender->getName()})\n";
     }
@@ -239,8 +254,8 @@ class Administrator extends User
     public function getSystemStats(): array
     {
         return [
-            'total_users' => count($this->mediator->getUsers()),
-            'total_messages' => count($this->mediator->getMessageHistory()),
+            'total_users' => \count($this->mediator->getUsers()),
+            'total_messages' => \count($this->mediator->getMessageHistory()),
             'online_users' => array_map(fn ($user) => $user->getName(), $this->mediator->getUsers()),
         ];
     }
@@ -281,50 +296,3 @@ class UserFactory
 }
 
 // Демонстрационный класс
-class ChatDemo
-{
-    public function demonstrateChat(): void
-    {
-        echo "=== ДЕМОНСТРАЦИЯ МЕДИАТОРА (ЧАТ-СИСТЕМА) ===\n\n";
-
-        // Создаем медиатор
-        $mediator = new ChatMediator();
-
-        // Создаем пользователей
-        $alice = UserFactory::createUser('regular', 'Alice', $mediator);
-        $bob = UserFactory::createUser('regular', 'Bob', $mediator);
-        $charlie = UserFactory::createUser('moderator', 'Charlie', $mediator);
-        $diana = UserFactory::createUser('admin', 'Diana', $mediator);
-
-        // Добавляем пользователей в чат
-        $mediator->addUser($alice);
-        $mediator->addUser($bob);
-        $mediator->addUser($charlie);
-        $mediator->addUser($diana);
-
-        echo "\n--- Chat Activity ---\n";
-
-        // Отправляем сообщения
-        $alice->sendMessage("Hello everyone!");
-        $bob->sendMessage("Hi Alice!", "Alice");
-        $charlie->sendMessage("Welcome to our chat!");
-        $diana->sendMessage("Please follow the chat rules");
-
-        echo "\n--- Moderator Actions ---\n";
-        if ($charlie instanceof Moderator) {
-            $charlie->kickUser("Bob");
-        }
-
-        echo "\n--- Admin Actions ---\n";
-        if ($diana instanceof Administrator) {
-            $stats = $diana->getSystemStats();
-            echo "System stats: " . json_encode($stats) . "\n";
-        }
-
-        echo "\n--- User Leaves ---\n";
-        $mediator->removeUser($alice);
-
-        echo "\n--- Final Messages ---\n";
-        $bob->sendMessage("Goodbye everyone!");
-    }
-}

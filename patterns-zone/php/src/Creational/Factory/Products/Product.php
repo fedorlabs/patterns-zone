@@ -1,18 +1,24 @@
 <?php
 
+declare(strict_types=1);
+
 namespace PatternsZone\Creational\Factory\Products;
 
 /**
- * Abstract Product Class
+ * Abstract Product Class.
  *
  * Базовый класс для всех продуктов в интернет-магазине.
  */
 abstract class Product
 {
     protected string $name;
+
     protected float $price;
+
     protected string $description;
+
     protected string $sku;
+
     protected int $stock;
 
     public function __construct(string $name, float $price, string $description, string $sku = '')
@@ -60,6 +66,7 @@ abstract class Product
     }
 
     abstract public function getType(): string;
+
     abstract public function getDetails(): array;
 
     private function generateSku(): string

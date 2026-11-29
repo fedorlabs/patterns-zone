@@ -1,23 +1,26 @@
 <?php
 
+declare(strict_types=1);
+
 namespace PatternsZone\Structural\Decorator;
 
 use PatternsZone\Creational\Factory\Products\Product;
 
 /**
- * Decorator Pattern - Product Decorator
+ * Decorator Pattern - Product Decorator.
  *
  * Позволяет динамически добавлять новую функциональность к продуктам
  * без изменения их базовой структуры.
  */
 
 // Базовый декоратор
-abstract class ProductDecorator
+abstract class ProductDecorator extends Product
 {
     protected Product $product;
 
     public function __construct(Product $product)
     {
+        parent::__construct($product->getName(), $product->getPrice(), $product->getDescription(), $product->getSku());
         $this->product = $product;
     }
 
@@ -155,7 +158,7 @@ class ExclusiveDecorator extends ProductDecorator
 {
     public function getDescription(): string
     {
-        return parent::getDescription() . " [ЭКСКЛЮЗИВНЫЙ ТОВАР]";
+        return parent::getDescription() . ' [ЭКСКЛЮЗИВНЫЙ ТОВАР]';
     }
 
     public function getPrice(): float
@@ -174,6 +177,7 @@ class ExclusiveDecorator extends ProductDecorator
 class LimitedEditionDecorator extends ProductDecorator
 {
     private int $totalQuantity;
+
     private int $remainingQuantity;
 
     public function __construct(Product $product, int $totalQuantity)

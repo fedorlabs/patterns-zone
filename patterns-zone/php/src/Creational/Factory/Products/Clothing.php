@@ -1,14 +1,18 @@
 <?php
 
+declare(strict_types=1);
+
 namespace PatternsZone\Creational\Factory\Products;
 
 /**
- * Concrete Product - Clothing
+ * Concrete Product - Clothing.
  */
 class Clothing extends Product
 {
     private string $size;
+
     private string $color;
+
     private string $material;
 
     public function __construct(string $name, float $price, string $description, string $size, string $color, string $material)

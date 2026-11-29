@@ -1,9 +1,11 @@
 <?php
 
+declare(strict_types=1);
+
 namespace PatternsZone\Behavioral\State;
 
 /**
- * State Pattern - Order State
+ * State Pattern - Order State.
  *
  * Позволяет объекту изменять свое поведение в зависимости от внутреннего состояния.
  * Полезно для управления жизненным циклом заказов.
@@ -13,9 +15,13 @@ namespace PatternsZone\Behavioral\State;
 interface OrderState
 {
     public function processOrder(Order $order): void;
+
     public function cancelOrder(Order $order): void;
+
     public function shipOrder(Order $order): void;
+
     public function deliverOrder(Order $order): void;
+
     public function getStateName(): string;
 }
 
@@ -169,11 +175,17 @@ class CancelledState implements OrderState
 class Order
 {
     private string $id;
+
     private string $customerName;
+
     private float $total;
+
     private OrderState $state;
+
     private \DateTime $createdAt;
+
     private \DateTime $updatedAt;
+
     private array $items = [];
 
     public function __construct(string $id, string $customerName, float $total = 0)
@@ -228,30 +240,37 @@ class Order
     {
         return $this->id;
     }
+
     public function getCustomerName(): string
     {
         return $this->customerName;
     }
+
     public function getTotal(): float
     {
         return $this->total;
     }
+
     public function getState(): OrderState
     {
         return $this->state;
     }
+
     public function getStateName(): string
     {
         return $this->state->getStateName();
     }
+
     public function getCreatedAt(): \DateTime
     {
         return $this->createdAt;
     }
+
     public function getUpdatedAt(): \DateTime
     {
         return $this->updatedAt;
     }
+
     public function getItems(): array
     {
         return $this->items;
@@ -318,7 +337,7 @@ class OrderManager
     {
         $pendingOrders = $this->getOrdersByState('pending');
 
-        echo "Processing " . count($pendingOrders) . " pending orders...\n";
+        echo 'Processing ' . \count($pendingOrders) . " pending orders...\n";
 
         foreach ($pendingOrders as $order) {
             $order->processOrder();
@@ -331,7 +350,7 @@ class OrderManager
 
         foreach (OrderStateFactory::getAvailableStates() as $stateName) {
             $orders = $this->getOrdersByState($stateName);
-            $stats[$stateName] = count($orders);
+            $stats[$stateName] = \count($orders);
         }
 
         return $stats;

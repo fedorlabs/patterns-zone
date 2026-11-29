@@ -1,0 +1,28 @@
+# Статический анализ patterns-zone.
+# Структура повторяет подход labactive: уровень 8, baseline подключается слоем,
+# reportUnmatchedIgnoredErrors ловит протухшие записи.
+
+includes:
+    # Долг типизации на момент включения phpstan (property.onlyWritten в
+    # демо-объектах, шум по литеральным массивам). Разгребать постепенно,
+    # новые ошибки baseline не пропускает. Перегенерировать:
+    #   vendor/bin/phpstan analyse --generate-baseline
+    # (перед генерацией временно закомментировать этот include).
+    - phpstan-baseline.neon
+
+parameters:
+    level: 8
+    paths:
+        - src/
+        - tests/
+        - examples/
+        - public/
+
+    # Демо-код оперирует ассоциативными массивами товаров; требовать array<...>
+    # докблоки на каждый массив - шум без влияния на рантайм.
+    ignoreErrors:
+        - identifier: missingType.iterableValue
+
+    reportUnmatchedIgnoredErrors: true
+
+    tmpDir: var/cache/phpstan

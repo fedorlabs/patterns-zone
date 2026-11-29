@@ -1,19 +1,23 @@
 <?php
 
+declare(strict_types=1);
+
 namespace PatternsZone\Creational\AbstractFactory\Gateways;
 
 /**
- * Abstract Payment Gateway
+ * Abstract Payment Gateway.
  */
 abstract class PaymentGateway
 {
     abstract public function processPayment(float $amount, array $details): PaymentResult;
+
     abstract public function refundPayment(string $transactionId, float $amount): PaymentResult;
+
     abstract public function getGatewayName(): string;
 }
 
 /**
- * Stripe Gateway Implementation
+ * Stripe Gateway Implementation.
  */
 class StripeGateway extends PaymentGateway
 {
@@ -25,8 +29,8 @@ class StripeGateway extends PaymentGateway
         return new PaymentResult(
             $transactionId,
             true,
-            "Payment processed successfully via Stripe",
-            $amount
+            'Payment processed successfully via Stripe',
+            $amount,
         );
     }
 
@@ -35,8 +39,8 @@ class StripeGateway extends PaymentGateway
         return new PaymentResult(
             $transactionId . '_refund',
             true,
-            "Refund processed successfully via Stripe",
-            $amount
+            'Refund processed successfully via Stripe',
+            $amount,
         );
     }
 
@@ -47,7 +51,7 @@ class StripeGateway extends PaymentGateway
 }
 
 /**
- * PayPal Gateway Implementation
+ * PayPal Gateway Implementation.
  */
 class PayPalGateway extends PaymentGateway
 {
@@ -58,8 +62,8 @@ class PayPalGateway extends PaymentGateway
         return new PaymentResult(
             $transactionId,
             true,
-            "Payment processed successfully via PayPal",
-            $amount
+            'Payment processed successfully via PayPal',
+            $amount,
         );
     }
 
@@ -68,8 +72,8 @@ class PayPalGateway extends PaymentGateway
         return new PaymentResult(
             $transactionId . '_refund',
             true,
-            "Refund processed successfully via PayPal",
-            $amount
+            'Refund processed successfully via PayPal',
+            $amount,
         );
     }
 
@@ -80,7 +84,7 @@ class PayPalGateway extends PaymentGateway
 }
 
 /**
- * Bank Transfer Gateway Implementation
+ * Bank Transfer Gateway Implementation.
  */
 class BankTransferGateway extends PaymentGateway
 {
@@ -91,8 +95,8 @@ class BankTransferGateway extends PaymentGateway
         return new PaymentResult(
             $transactionId,
             true,
-            "Bank transfer initiated successfully",
-            $amount
+            'Bank transfer initiated successfully',
+            $amount,
         );
     }
 
@@ -101,8 +105,8 @@ class BankTransferGateway extends PaymentGateway
         return new PaymentResult(
             $transactionId . '_refund',
             true,
-            "Bank transfer refund initiated successfully",
-            $amount
+            'Bank transfer refund initiated successfully',
+            $amount,
         );
     }
 
@@ -113,13 +117,16 @@ class BankTransferGateway extends PaymentGateway
 }
 
 /**
- * Payment Result Value Object
+ * Payment Result Value Object.
  */
 class PaymentResult
 {
     private string $transactionId;
+
     private bool $success;
+
     private string $message;
+
     private float $amount;
 
     public function __construct(string $transactionId, bool $success, string $message, float $amount)

@@ -1,9 +1,11 @@
 <?php
 
+declare(strict_types=1);
+
 namespace PatternsZone\Behavioral\Visitor;
 
 /**
- * Visitor Pattern - Report Visitor
+ * Visitor Pattern - Report Visitor.
  *
  * Позволяет добавлять новые операции к объектам без изменения их классов.
  * Полезно для генерации различных отчетов по структуре данных.
@@ -19,18 +21,29 @@ interface ElementInterface
 interface VisitorInterface
 {
     public function visitBook(Book $book): string;
+
     public function visitElectronics(Electronics $electronics): string;
+
     public function visitClothing(Clothing $clothing): string;
+
     public function visitOrder(Order $order): string;
+
+    public function getReport(): array;
+
+    public function clearReport(): void;
 }
 
 // Базовый класс продукта
 abstract class Product implements ElementInterface
 {
     protected string $name;
+
     protected float $price;
+
     protected string $description;
+
     protected string $sku;
+
     protected int $stock;
 
     public function __construct(string $name, float $price, string $description, string $sku = '')
@@ -51,26 +64,32 @@ abstract class Product implements ElementInterface
     {
         return $this->name;
     }
+
     public function getPrice(): float
     {
         return $this->price;
     }
+
     public function getDescription(): string
     {
         return $this->description;
     }
+
     public function getSku(): string
     {
         return $this->sku;
     }
+
     public function getStock(): int
     {
         return $this->stock;
     }
+
     public function setStock(int $stock): void
     {
         $this->stock = $stock;
     }
+
     public function isInStock(): bool
     {
         return $this->stock > 0;
@@ -86,7 +105,9 @@ abstract class Product implements ElementInterface
 class Book extends Product
 {
     private string $author;
+
     private string $isbn;
+
     private int $pages;
 
     public function __construct(string $name, float $price, string $description, string $author, string $isbn, int $pages)
@@ -106,10 +127,12 @@ class Book extends Product
     {
         return $this->author;
     }
+
     public function getIsbn(): string
     {
         return $this->isbn;
     }
+
     public function getPages(): int
     {
         return $this->pages;
@@ -119,7 +142,9 @@ class Book extends Product
 class Electronics extends Product
 {
     private string $brand;
+
     private string $model;
+
     private int $warranty;
 
     public function __construct(string $name, float $price, string $description, string $brand, string $model, int $warranty)
@@ -139,10 +164,12 @@ class Electronics extends Product
     {
         return $this->brand;
     }
+
     public function getModel(): string
     {
         return $this->model;
     }
+
     public function getWarranty(): int
     {
         return $this->warranty;
@@ -152,7 +179,9 @@ class Electronics extends Product
 class Clothing extends Product
 {
     private string $size;
+
     private string $color;
+
     private string $material;
 
     public function __construct(string $name, float $price, string $description, string $size, string $color, string $material)
@@ -172,10 +201,12 @@ class Clothing extends Product
     {
         return $this->size;
     }
+
     public function getColor(): string
     {
         return $this->color;
     }
+
     public function getMaterial(): string
     {
         return $this->material;
@@ -186,9 +217,13 @@ class Clothing extends Product
 class Order implements ElementInterface
 {
     private string $id;
+
     private string $customerName;
+
     private array $items;
+
     private float $total;
+
     private \DateTime $createdAt;
 
     public function __construct(string $id, string $customerName)
@@ -219,18 +254,22 @@ class Order implements ElementInterface
     {
         return $this->id;
     }
+
     public function getCustomerName(): string
     {
         return $this->customerName;
     }
+
     public function getItems(): array
     {
         return $this->items;
     }
+
     public function getTotal(): float
     {
         return $this->total;
     }
+
     public function getCreatedAt(): \DateTime
     {
         return $this->createdAt;
@@ -268,7 +307,7 @@ class InventoryReportVisitor implements VisitorInterface
 
     public function visitOrder(Order $order): string
     {
-        $info = "Order: {$order->getId()} | Customer: {$order->getCustomerName()} | Items: " . count($order->getItems()) . " | Total: {$order->getTotal()}€";
+        $info = "Order: {$order->getId()} | Customer: {$order->getCustomerName()} | Items: " . \count($order->getItems()) . " | Total: {$order->getTotal()}€";
         $this->report[] = $info;
 
         return $info;
@@ -288,6 +327,7 @@ class InventoryReportVisitor implements VisitorInterface
 class PriceReportVisitor implements VisitorInterface
 {
     private array $report = [];
+
     private float $totalValue = 0;
 
     public function visitBook(Book $book): string
@@ -362,7 +402,7 @@ class JSONReportVisitor implements VisitorInterface
         ];
         $this->report[] = $data;
 
-        return json_encode($data);
+        return json_encode($data, JSON_THROW_ON_ERROR);
     }
 
     public function visitElectronics(Electronics $electronics): string
@@ -378,7 +418,7 @@ class JSONReportVisitor implements VisitorInterface
         ];
         $this->report[] = $data;
 
-        return json_encode($data);
+        return json_encode($data, JSON_THROW_ON_ERROR);
     }
 
     public function visitClothing(Clothing $clothing): string
@@ -394,7 +434,7 @@ class JSONReportVisitor implements VisitorInterface
         ];
         $this->report[] = $data;
 
-        return json_encode($data);
+        return json_encode($data, JSON_THROW_ON_ERROR);
     }
 
     public function visitOrder(Order $order): string
@@ -403,13 +443,13 @@ class JSONReportVisitor implements VisitorInterface
             'type' => 'order',
             'id' => $order->getId(),
             'customer' => $order->getCustomerName(),
-            'items_count' => count($order->getItems()),
+            'items_count' => \count($order->getItems()),
             'total' => $order->getTotal(),
             'created_at' => $order->getCreatedAt()->format('Y-m-d H:i:s'),
         ];
         $this->report[] = $data;
 
-        return json_encode($data);
+        return json_encode($data, JSON_THROW_ON_ERROR);
     }
 
     public function getReport(): array
@@ -419,7 +459,7 @@ class JSONReportVisitor implements VisitorInterface
 
     public function getJSONReport(): string
     {
-        return json_encode($this->report, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);
+        return json_encode($this->report, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);
     }
 
     public function clearReport(): void
@@ -461,53 +501,3 @@ class ReportManager
 }
 
 // Демонстрационный класс
-class VisitorDemo
-{
-    public function demonstrateVisitor(): void
-    {
-        echo "=== ДЕМОНСТРАЦИЯ ПОСЕТИТЕЛЯ ===\n\n";
-
-        // Создаем продукты
-        $book = new Book('PHP Design Patterns', 29.99, 'Complete guide to design patterns', 'John Doe', '978-1234567890', 350);
-        $book->setStock(10);
-
-        $laptop = new Electronics('MacBook Pro', 1999.99, 'Professional laptop', 'Apple', 'M2 Pro', 24);
-        $laptop->setStock(5);
-
-        $shirt = new Clothing('T-Shirt', 19.99, 'Comfortable cotton t-shirt', 'M', 'Black', '100% Cotton');
-        $shirt->setStock(20);
-
-        // Создаем заказ
-        $order = new Order('ORD-001', 'John Doe');
-        $order->addItem($book, 1);
-        $order->addItem($laptop, 1);
-
-        // Создаем менеджер отчетов
-        $reportManager = new ReportManager();
-        $reportManager->addElement($book);
-        $reportManager->addElement($laptop);
-        $reportManager->addElement($shirt);
-        $reportManager->addElement($order);
-
-        // Генерируем различные отчеты
-        echo "--- Inventory Report ---\n";
-        $inventoryVisitor = new InventoryReportVisitor();
-        $inventoryReport = $reportManager->generateReport($inventoryVisitor);
-        foreach ($inventoryReport as $line) {
-            echo $line . "\n";
-        }
-
-        echo "\n--- Price Report ---\n";
-        $priceVisitor = new PriceReportVisitor();
-        $priceReport = $reportManager->generateReport($priceVisitor);
-        foreach ($priceReport as $line) {
-            echo $line . "\n";
-        }
-        echo "Total Stock Value: {$priceVisitor->getTotalValue()}€\n";
-
-        echo "\n--- JSON Report ---\n";
-        $jsonVisitor = new JSONReportVisitor();
-        $reportManager->generateReport($jsonVisitor);
-        echo $jsonVisitor->getJSONReport() . "\n";
-    }
-}

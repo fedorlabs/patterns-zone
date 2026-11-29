@@ -1,9 +1,11 @@
 <?php
 
+declare(strict_types=1);
+
 namespace PatternsZone\Behavioral\Observer;
 
 /**
- * Observer Pattern - Order Observer
+ * Observer Pattern - Order Observer.
  *
  * Позволяет объектам подписываться на события и получать уведомления
  * при изменении состояния заказа.
@@ -19,7 +21,9 @@ interface Observer
 interface Subject
 {
     public function attach(Observer $observer): void;
+
     public function detach(Observer $observer): void;
+
     public function notify(string $event, array $data = []): void;
 }
 
@@ -27,11 +31,17 @@ interface Subject
 class Order implements Subject
 {
     private array $observers = [];
+
     private string $id;
+
     private string $status;
+
     private float $total;
+
     private array $items = [];
+
     private \DateTime $createdAt;
+
     private \DateTime $updatedAt;
 
     public function __construct(string $id)
@@ -120,35 +130,40 @@ class Order implements Subject
         ]);
     }
 
-    private function recalculateTotal(): void
-    {
-        $this->total = array_sum(array_column($this->items, 'total'));
-    }
-
     // Геттеры
     public function getId(): string
     {
         return $this->id;
     }
+
     public function getStatus(): string
     {
         return $this->status;
     }
+
     public function getTotal(): float
     {
         return $this->total;
     }
+
     public function getItems(): array
     {
         return $this->items;
     }
+
     public function getCreatedAt(): \DateTime
     {
         return $this->createdAt;
     }
+
     public function getUpdatedAt(): \DateTime
     {
         return $this->updatedAt;
+    }
+
+    private function recalculateTotal(): void
+    {
+        $this->total = array_sum(array_column($this->items, 'total'));
     }
 }
 
@@ -214,6 +229,11 @@ class InventoryObserver implements Observer
         }
     }
 
+    public function getInventory(): array
+    {
+        return $this->inventory;
+    }
+
     private function handleInventoryUpdate(Order $order, string $event, array $data): void
     {
         switch ($event) {
@@ -221,10 +241,12 @@ class InventoryObserver implements Observer
                 $this->reserveItem($data['product'], $data['quantity']);
 
                 break;
+
             case 'order_confirmed':
                 $this->commitReservation($order);
 
                 break;
+
             case 'order_cancelled':
                 $this->releaseReservation($order);
 
@@ -254,11 +276,6 @@ class InventoryObserver implements Observer
             echo "INVENTORY: Released {$item['quantity']} units of {$item['product']}. Stock: {$this->inventory[$item['product']]}\n";
         }
     }
-
-    public function getInventory(): array
-    {
-        return $this->inventory;
-    }
 }
 
 class AnalyticsObserver implements Observer
@@ -283,6 +300,11 @@ class AnalyticsObserver implements Observer
         }
     }
 
+    public function getAnalytics(): array
+    {
+        return $this->analytics;
+    }
+
     private function updateAnalytics(string $event, Order $order): void
     {
         switch ($event) {
@@ -291,10 +313,12 @@ class AnalyticsObserver implements Observer
                 $this->analytics['total_revenue'] += $order->getTotal();
 
                 break;
+
             case 'order_shipped':
                 $this->analytics['orders_shipped']++;
 
                 break;
+
             case 'order_cancelled':
                 $this->analytics['orders_cancelled']++;
 
@@ -302,11 +326,6 @@ class AnalyticsObserver implements Observer
         }
 
         echo "ANALYTICS: {$event} - Total confirmed orders: {$this->analytics['orders_confirmed']}, Revenue: {$this->analytics['total_revenue']}€\n";
-    }
-
-    public function getAnalytics(): array
-    {
-        return $this->analytics;
     }
 }
 
@@ -325,7 +344,7 @@ class LoggingObserver implements Observer
             ];
 
             $this->logs[] = $logEntry;
-            echo "LOG: " . json_encode($logEntry) . "\n";
+            echo 'LOG: ' . json_encode($logEntry) . "\n";
         }
     }
 

@@ -1,9 +1,11 @@
 <?php
 
+declare(strict_types=1);
+
 namespace PatternsZone\Behavioral\ChainOfResponsibility;
 
 /**
- * Chain of Responsibility Pattern - Validation Chain
+ * Chain of Responsibility Pattern - Validation Chain.
  *
  * Позволяет передавать запросы по цепочке обработчиков. Каждый обработчик
  * решает, обрабатывать ли запрос или передать его дальше по цепочке.
@@ -12,7 +14,8 @@ namespace PatternsZone\Behavioral\ChainOfResponsibility;
 // Интерфейс обработчика
 interface ValidationHandler
 {
-    public function setNext(ValidationHandler $handler): ValidationHandler;
+    public function setNext(self $handler): self;
+
     public function handle(array $data): ValidationResult;
 }
 
@@ -32,7 +35,7 @@ abstract class BaseValidationHandler implements ValidationHandler
     {
         $result = $this->validate($data);
 
-        if (! $result->isValid() || $this->nextHandler === null) {
+        if (!$result->isValid() || $this->nextHandler === null) {
             return $result;
         }
 
@@ -46,7 +49,9 @@ abstract class BaseValidationHandler implements ValidationHandler
 class ValidationResult
 {
     private bool $isValid;
+
     private array $errors;
+
     private array $warnings;
 
     public function __construct(bool $isValid = true, array $errors = [], array $warnings = [])
@@ -82,12 +87,12 @@ class ValidationResult
         $this->warnings[] = $warning;
     }
 
-    public function merge(ValidationResult $other): void
+    public function merge(self $other): void
     {
         $this->errors = array_merge($this->errors, $other->getErrors());
         $this->warnings = array_merge($this->warnings, $other->getWarnings());
 
-        if (! $other->isValid()) {
+        if (!$other->isValid()) {
             $this->isValid = false;
         }
     }
@@ -108,7 +113,7 @@ class RequiredFieldsValidationHandler extends BaseValidationHandler
         $result = new ValidationResult();
 
         foreach ($this->requiredFields as $field) {
-            if (! isset($data[$field]) || empty($data[$field])) {
+            if (!isset($data[$field]) || empty($data[$field])) {
                 $result->addError("Field '{$field}' is required");
             }
         }
@@ -124,8 +129,8 @@ class EmailValidationHandler extends BaseValidationHandler
         $result = new ValidationResult();
 
         if (isset($data['email'])) {
-            if (! filter_var($data['email'], FILTER_VALIDATE_EMAIL)) {
-                $result->addError("Invalid email format");
+            if (!filter_var($data['email'], FILTER_VALIDATE_EMAIL)) {
+                $result->addError('Invalid email format');
             }
         }
 
@@ -141,8 +146,8 @@ class PhoneValidationHandler extends BaseValidationHandler
 
         if (isset($data['phone'])) {
             $phone = preg_replace('/[^0-9+]/', '', $data['phone']);
-            if (strlen($phone) < 10) {
-                $result->addError("Phone number must be at least 10 digits");
+            if (\strlen($phone) < 10) {
+                $result->addError('Phone number must be at least 10 digits');
             }
         }
 
@@ -166,24 +171,24 @@ class PasswordValidationHandler extends BaseValidationHandler
         if (isset($data['password'])) {
             $password = $data['password'];
 
-            if (strlen($password) < $this->minLength) {
+            if (\strlen($password) < $this->minLength) {
                 $result->addError("Password must be at least {$this->minLength} characters long");
             }
 
-            if (! preg_match('/[A-Z]/', $password)) {
-                $result->addError("Password must contain at least one uppercase letter");
+            if (!preg_match('/[A-Z]/', $password)) {
+                $result->addError('Password must contain at least one uppercase letter');
             }
 
-            if (! preg_match('/[a-z]/', $password)) {
-                $result->addError("Password must contain at least one lowercase letter");
+            if (!preg_match('/[a-z]/', $password)) {
+                $result->addError('Password must contain at least one lowercase letter');
             }
 
-            if (! preg_match('/[0-9]/', $password)) {
-                $result->addError("Password must contain at least one number");
+            if (!preg_match('/[0-9]/', $password)) {
+                $result->addError('Password must contain at least one number');
             }
 
-            if (! preg_match('/[^A-Za-z0-9]/', $password)) {
-                $result->addWarning("Password should contain at least one special character");
+            if (!preg_match('/[^A-Za-z0-9]/', $password)) {
+                $result->addWarning('Password should contain at least one special character');
             }
         }
 
@@ -194,6 +199,7 @@ class PasswordValidationHandler extends BaseValidationHandler
 class AgeValidationHandler extends BaseValidationHandler
 {
     private int $minAge;
+
     private int $maxAge;
 
     public function __construct(int $minAge = 13, int $maxAge = 120)
@@ -207,7 +213,7 @@ class AgeValidationHandler extends BaseValidationHandler
         $result = new ValidationResult();
 
         if (isset($data['age'])) {
-            $age = (int)$data['age'];
+            $age = (int) $data['age'];
 
             if ($age < $this->minAge) {
                 $result->addError("Age must be at least {$this->minAge} years");
@@ -231,12 +237,12 @@ class CreditCardValidationHandler extends BaseValidationHandler
         if (isset($data['credit_card'])) {
             $cardNumber = preg_replace('/[^0-9]/', '', $data['credit_card']);
 
-            if (strlen($cardNumber) < 13 || strlen($cardNumber) > 19) {
-                $result->addError("Invalid credit card number length");
+            if (\strlen($cardNumber) < 13 || \strlen($cardNumber) > 19) {
+                $result->addError('Invalid credit card number length');
             }
 
-            if (! $this->luhnCheck($cardNumber)) {
-                $result->addError("Invalid credit card number");
+            if (!$this->luhnCheck($cardNumber)) {
+                $result->addError('Invalid credit card number');
             }
         }
 
@@ -248,8 +254,8 @@ class CreditCardValidationHandler extends BaseValidationHandler
         $sum = 0;
         $alternate = false;
 
-        for ($i = strlen($number) - 1; $i >= 0; $i--) {
-            $digit = (int)$number[$i];
+        for ($i = \strlen($number) - 1; $i >= 0; $i--) {
+            $digit = (int) $number[$i];
 
             if ($alternate) {
                 $digit *= 2;
@@ -259,7 +265,7 @@ class CreditCardValidationHandler extends BaseValidationHandler
             }
 
             $sum += $digit;
-            $alternate = ! $alternate;
+            $alternate = !$alternate;
         }
 
         return ($sum % 10) === 0;
@@ -275,12 +281,12 @@ class AddressValidationHandler extends BaseValidationHandler
         if (isset($data['address'])) {
             $address = $data['address'];
 
-            if (strlen($address) < 10) {
-                $result->addError("Address must be at least 10 characters long");
+            if (\strlen($address) < 10) {
+                $result->addError('Address must be at least 10 characters long');
             }
 
-            if (! preg_match('/\d/', $address)) {
-                $result->addWarning("Address should contain a house number");
+            if (!preg_match('/\d/', $address)) {
+                $result->addWarning('Address should contain a house number');
             }
         }
 
@@ -292,6 +298,7 @@ class AddressValidationHandler extends BaseValidationHandler
 class ValidationChainBuilder
 {
     private ?ValidationHandler $firstHandler = null;
+
     private ?ValidationHandler $lastHandler = null;
 
     public function addRequiredFields(array $fields): self
@@ -343,26 +350,22 @@ class ValidationChainBuilder
         return $this->addHandler($handler);
     }
 
-    private function addHandler(ValidationHandler $handler): self
-    {
-        if ($this->firstHandler === null) {
-            $this->firstHandler = $handler;
-            $this->lastHandler = $handler;
-        } else {
-            $this->lastHandler->setNext($handler);
-            $this->lastHandler = $handler;
-        }
-
-        return $this;
-    }
-
     public function build(): ValidationHandler
     {
         if ($this->firstHandler === null) {
-            throw new \Exception("No validation handlers added to chain");
+            throw new \Exception('No validation handlers added to chain');
         }
 
         return $this->firstHandler;
+    }
+
+    private function addHandler(ValidationHandler $handler): self
+    {
+        $this->lastHandler?->setNext($handler);
+        $this->firstHandler ??= $handler;
+        $this->lastHandler = $handler;
+
+        return $this;
     }
 }
 
@@ -399,62 +402,3 @@ class ValidationChainFactory
 }
 
 // Демонстрационный класс
-class ValidationDemo
-{
-    public function demonstrateValidation(): void
-    {
-        echo "=== ДЕМОНСТРАЦИЯ ЦЕПОЧКИ ОТВЕТСТВЕННОСТИ ===\n\n";
-
-        // Тестовые данные
-        $testData = [
-            'name' => 'John Doe',
-            'email' => 'john@example.com',
-            'password' => 'Password123!',
-            'age' => 25,
-            'phone' => '+1234567890',
-            'address' => '123 Main Street, City, Country',
-            'credit_card' => '4532015112830366',
-        ];
-
-        // Валидация регистрации пользователя
-        echo "--- User Registration Validation ---\n";
-        $userChain = ValidationChainFactory::createUserRegistrationChain();
-        $userResult = $userChain->handle($testData);
-        $this->displayResult($userResult);
-
-        // Валидация заказа
-        echo "\n--- Order Validation ---\n";
-        $orderChain = ValidationChainFactory::createOrderValidationChain();
-        $orderResult = $orderChain->handle($testData);
-        $this->displayResult($orderResult);
-
-        // Валидация платежа
-        echo "\n--- Payment Validation ---\n";
-        $paymentChain = ValidationChainFactory::createPaymentValidationChain();
-        $paymentResult = $paymentChain->handle($testData);
-        $this->displayResult($paymentResult);
-    }
-
-    private function displayResult(ValidationResult $result): void
-    {
-        if ($result->isValid()) {
-            echo "✅ Validation passed\n";
-        } else {
-            echo "❌ Validation failed\n";
-        }
-
-        if (! empty($result->getErrors())) {
-            echo "Errors:\n";
-            foreach ($result->getErrors() as $error) {
-                echo "  - {$error}\n";
-            }
-        }
-
-        if (! empty($result->getWarnings())) {
-            echo "Warnings:\n";
-            foreach ($result->getWarnings() as $warning) {
-                echo "  - {$warning}\n";
-            }
-        }
-    }
-}
