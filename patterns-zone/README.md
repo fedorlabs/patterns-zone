@@ -3,6 +3,7 @@
 [![CI](https://github.com/fedorlabs/patterns-zone/actions/workflows/ci.yml/badge.svg)](https://github.com/fedorlabs/patterns-zone/actions/workflows/ci.yml)
 [![PHP 8.2+](https://img.shields.io/badge/PHP-8.2%2B-777BB4?logo=php&logoColor=white)](https://www.php.net/)
 [![23 GoF patterns](https://img.shields.io/badge/GoF%20patterns-23%2F23-brightgreen)](php/src)
+[![Tests](https://img.shields.io/badge/tests-20%20passed-brightgreen)](php/tests)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](php/LICENSE)
 
 > [README на русском](README.ru.md)
