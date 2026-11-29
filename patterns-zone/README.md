@@ -1,5 +1,10 @@
 # 🎯 Patterns Zone — Design Patterns in PHP
 
+[![CI](https://github.com/fedorlabs/patterns-zone/actions/workflows/ci.yml/badge.svg)](https://github.com/fedorlabs/patterns-zone/actions/workflows/ci.yml)
+[![PHP 8.2+](https://img.shields.io/badge/PHP-8.2%2B-777BB4?logo=php&logoColor=white)](https://www.php.net/)
+[![23 GoF patterns](https://img.shields.io/badge/GoF%20patterns-23%2F23-brightgreen)](php/src)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](php/LICENSE)
+
 > [README на русском](README.ru.md)
 
 A comprehensive, runnable demonstration of **all 23 Gang of Four design patterns** in modern PHP, shown in the context of an e-commerce application.
@@ -29,6 +34,8 @@ composer test      # run the test suite
 composer analyse   # cs-check + phpstan + tests
 composer web       # web demo at http://localhost:8000
 ```
+
+![Web interface](screenshots/web-interface.png)
 
 ### Docker (optional)
 
